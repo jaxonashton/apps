@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JFMedia App Studio | Native Apple Apps: Crescendo, WorkSuite &amp; Carson</title>
-<meta name="description" content="JFMedia App Studio builds focused native Mac apps: Crescendo for YouTube Music, WorkSuite for Google Docs, Sheets and Slides, and Carson for Google Meet.">
+<meta name="description" content="JFMedia App Studio builds focused native Mac apps: Crescendo, WorkSuite and Carson, plus the GPG for Gmail Safari extension.">
 <link rel="canonical" href="https://jaxonashton.github.io/apps/">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="theme-color" content="#0E0F12">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="JFMedia App Studio">
 <meta property="og:title" content="JFMedia App Studio | Native Apple Apps">
-<meta property="og:description" content="Focused native Mac apps from JFMedia: Crescendo for YouTube Music, WorkSuite for Google Docs, Sheets and Slides, and Carson for Google Meet.">
+<meta property="og:description" content="Focused native Mac apps from JFMedia: Crescendo for YouTube Music, WorkSuite for Google Docs, Sheets and Slides, and Carson for Google Meet, plus the GPG for Gmail Safari extension.">
 <meta property="og:url" content="https://jaxonashton.github.io/apps/">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary">
@@ -91,6 +91,19 @@
             "description": "A native Mac home for Google Meet: start or join calls from one screen, see recent meetings, and give every call its own window. In private beta.",
             "publisher": { "@id": "https://jaxonfox.media/#organization" }
           }
+        },
+        {
+          "@type": "ListItem", "position": 4,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "GPG for Gmail",
+            "url": "https://jaxonashton.github.io/gpg-for-gmail/",
+            "image": "https://jaxonashton.github.io/apps/img/gpg-for-gmail.png",
+            "applicationCategory": "SecurityApplication",
+            "operatingSystem": "macOS with Safari 27 or later",
+            "description": "A free, open-source Safari extension that decrypts PGP-encrypted messages in Gmail. It decrypts only and cannot encrypt or sign.",
+            "publisher": { "@id": "https://jaxonfox.media/#organization" }
+          }
         }
       ]
     }
@@ -104,7 +117,7 @@ body{margin:0;background:#0E0F12}
 a{color:#F2F1EE}a:hover{color:#FFFFFF}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;font:600 15px/1 Lato,system-ui,sans-serif;text-decoration:none}
 .btn:hover{filter:brightness(1.1)}
-.apps-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.apps-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 @media (max-width:820px){.apps-grid{grid-template-columns:minmax(0,1fr)}}
 .nav a{text-decoration:none;color:#A8A9B0;font:500 15px/1 Lato,system-ui,sans-serif;padding:14px 4px}
 .nav a:hover{color:#F2F1EE}
@@ -138,8 +151,8 @@ a{color:#F2F1EE}a:hover{color:#FFFFFF}
 <!-- APPS -->
 <section id="apps" style="max-width:1160px;margin:0 auto;padding:56px 32px;display:flex;flex-direction:column;gap:36px">
 <div style="display:flex;flex-direction:column;gap:12px">
-<h2 style="margin:0;font:700 40px/1.1 Lato,system-ui,sans-serif;letter-spacing:-0.02em">Three apps, one design language</h2>
-<p style="margin:0;max-width:720px;font:400 17px/1.55 Lato,system-ui,sans-serif;color:#A8A9B0">Each app has its own site with downloads, details and updates. Start here, then jump in.</p>
+<h2 style="margin:0;font:700 40px/1.1 Lato,system-ui,sans-serif;letter-spacing:-0.02em">Our apps and extensions</h2>
+<p style="margin:0;max-width:720px;font:400 17px/1.55 Lato,system-ui,sans-serif;color:#A8A9B0">Each one has its own site with downloads, details and updates. Start here, then jump in.</p>
 </div>
 
 <div class="apps-grid">
@@ -180,6 +193,18 @@ a{color:#F2F1EE}a:hover{color:#FFFFFF}
 <p style="margin:0;font:400 16px/1.6 -apple-system,BlinkMacSystemFont,&quot;SF Pro Display&quot;,&quot;Helvetica Neue&quot;,Arial,sans-serif;color:#A9A7B8;flex:1">A native Mac home for Google Meet. Start or join calls from one screen, see your recent meetings, and give every call its own window, with camera and microphone off the moment you close it.</p>
 <a class="btn" href="https://jaxonashton.github.io/carson/" style="background:linear-gradient(90deg,#19d9ff,#8a7bff 55%,#e43fd8);color:#0c0b11;align-self:flex-start;font-family:-apple-system,BlinkMacSystemFont,&quot;SF Pro Display&quot;,&quot;Helvetica Neue&quot;,Arial,sans-serif">Visit Carson</a>
 </article>
+<article style="flex:1 1 320px;min-width:0;background:#14161B;border:1px solid #262930;border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:20px">
+<img src="img/gpg-for-gmail.png" alt="GPG for Gmail extension icon" style="width:64px;height:64px;border-radius:15px;display:block">
+<div style="display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px">
+<h3 style="margin:0;font:700 28px/1.1 Lato,system-ui,sans-serif">GPG for Gmail</h3>
+<span style="font:700 12px/1 Lato,system-ui,sans-serif;color:#8AB8FF;border:1px solid #2A4A7A;border-radius:999px;padding:5px 10px">Safari extension</span>
+</div>
+<div style="font:700 15px/1.4 Lato,system-ui,sans-serif;color:#8AB8FF">Decrypt PGP email in Gmail</div>
+</div>
+<p style="margin:0;font:400 16px/1.6 Lato,system-ui,sans-serif;color:#A9ABB5;flex:1">A free, open-source Safari extension that decrypts PGP-encrypted messages in Gmail with one click. Your private key stays out of Gmail’s page, and decrypted text is shown as plain text only.</p>
+<a class="btn" href="https://jaxonashton.github.io/gpg-for-gmail/" style="background:#1A73E8;color:#FFFFFF;align-self:flex-start">Visit GPG for Gmail</a>
+</article>
 </div>
 </section>
 
@@ -217,7 +242,7 @@ a{color:#F2F1EE}a:hover{color:#FFFFFF}
 <a href="privacy/" style="color:#A8A9B0">Privacy Policy</a>
 <a href="terms/" style="color:#A8A9B0">Terms of Service</a>
 </div>
-<p style="flex-basis:100%;margin:8px 0 0;max-width:900px;font:400 13px/1.6 Lato,system-ui,sans-serif;color:#A8A9B0">Apple, Mac, macOS, iPhone and iPad are trademarks of Apple Inc. Google, Google Docs, Google Sheets, Google Slides, Google Drive, Google Meet and YouTube are trademarks of Google LLC. All other product names, logos and brands are the property of their respective owners. JFMedia is an independent developer and is not affiliated with, endorsed by or sponsored by Apple or Google. Use of these names is for identification only.</p>
+<p style="flex-basis:100%;margin:8px 0 0;max-width:900px;font:400 13px/1.6 Lato,system-ui,sans-serif;color:#A8A9B0">Apple, Mac, macOS, Safari, iPhone and iPad are trademarks of Apple Inc. Google, Gmail, Google Docs, Google Sheets, Google Slides, Google Drive, Google Meet and YouTube are trademarks of Google LLC. All other product names, logos and brands are the property of their respective owners. JFMedia is an independent developer and is not affiliated with, endorsed by or sponsored by Apple or Google. Use of these names is for identification only.</p>
 </footer>
 
 </div>

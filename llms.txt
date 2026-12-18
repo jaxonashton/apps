@@ -10,6 +10,8 @@ JFMedia's main site is https://jaxonfox.media. This page lists the apps and link
 - [WorkSuite](https://jaxonashton.github.io/worksuite/): A Mac app with a home screen that opens Google Docs, Sheets and Slides, each in its own window, with recent documents and keyboard navigation.
 - [Carson](https://jaxonashton.github.io/carson/): A native Mac home for Google Meet. Start or join calls from one screen, see recent meetings, and give every call its own window. Private beta.
 
+- [GPG for Gmail](https://jaxonashton.github.io/gpg-for-gmail/): A free, open-source Safari extension (Safari 27+) that decrypts PGP-encrypted messages in Gmail with one click. Decrypt only. Source: https://github.com/jaxonashton/GPG-For-Gmail.safariextension
+
 ## Legal
 
 - [Privacy Policy](https://jaxonashton.github.io/apps/privacy/)
