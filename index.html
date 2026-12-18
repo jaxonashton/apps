@@ -3,8 +3,100 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JFMedia — Native apps for Mac</title>
-<meta name="description" content="JFMedia builds focused native Mac apps: Crescendo, WorkSuite and Carson.">
+<title>JFMedia App Studio | Native Mac Apps: Crescendo, WorkSuite &amp; Carson</title>
+<meta name="description" content="JFMedia App Studio builds focused native Mac apps: Crescendo for YouTube Music, WorkSuite for Google Docs, Sheets and Slides, and Carson for Google Meet.">
+<link rel="canonical" href="https://jaxonashton.github.io/apps/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#0E0F12">
+<meta name="author" content="JFMedia">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JFMedia App Studio">
+<meta property="og:title" content="JFMedia App Studio | Native Mac Apps">
+<meta property="og:description" content="Focused native Mac apps from JFMedia: Crescendo for YouTube Music, WorkSuite for Google Docs, Sheets and Slides, and Carson for Google Meet.">
+<meta property="og:url" content="https://jaxonashton.github.io/apps/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="JFMedia App Studio | Native Mac Apps">
+<meta name="twitter:description" content="Focused native Mac apps from JFMedia: Crescendo, WorkSuite and Carson.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://jaxonfox.media/#organization",
+      "name": "JFMedia",
+      "alternateName": "JFMedia App Studio",
+      "url": "https://jaxonfox.media",
+      "logo": "https://jaxonashton.github.io/apps/img/jfmedia-logo.png",
+      "description": "JFMedia designs and builds focused native Mac and iOS apps."
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://jaxonashton.github.io/apps/#website",
+      "url": "https://jaxonashton.github.io/apps/",
+      "name": "JFMedia App Studio",
+      "inLanguage": "en",
+      "publisher": { "@id": "https://jaxonfox.media/#organization" }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://jaxonashton.github.io/apps/#webpage",
+      "url": "https://jaxonashton.github.io/apps/",
+      "name": "JFMedia App Studio | Native Mac Apps: Crescendo, WorkSuite & Carson",
+      "isPartOf": { "@id": "https://jaxonashton.github.io/apps/#website" },
+      "about": { "@id": "https://jaxonfox.media/#organization" },
+      "mainEntity": { "@id": "https://jaxonashton.github.io/apps/#apps" }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://jaxonashton.github.io/apps/#apps",
+      "name": "JFMedia apps",
+      "itemListElement": [
+        {
+          "@type": "ListItem", "position": 1,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "Crescendo",
+            "url": "https://jaxonashton.github.io/crescendo/",
+            "image": "https://jaxonashton.github.io/apps/img/crescendo.png",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "macOS 13 or later",
+            "description": "A native Mac app that wraps YouTube Music in its own look and controls, with a mini player, menu-bar controls, a built-in equalizer and listening stats that stay on your Mac. In private beta.",
+            "publisher": { "@id": "https://jaxonfox.media/#organization" }
+          }
+        },
+        {
+          "@type": "ListItem", "position": 2,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "WorkSuite",
+            "url": "https://jaxonashton.github.io/worksuite/",
+            "image": "https://jaxonashton.github.io/apps/img/worksuite.png",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "macOS 13 or later",
+            "description": "A Mac app with a home screen that opens Google Docs, Sheets and Slides each in its own window, with recent documents and keyboard navigation.",
+            "publisher": { "@id": "https://jaxonfox.media/#organization" }
+          }
+        },
+        {
+          "@type": "ListItem", "position": 3,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "Carson",
+            "url": "https://jaxonashton.github.io/carson/",
+            "image": "https://jaxonashton.github.io/apps/img/carson.png",
+            "applicationCategory": "CommunicationApplication",
+            "operatingSystem": "macOS 13 or later",
+            "description": "A native Mac home for Google Meet: start or join calls from one screen, see recent meetings, and give every call its own window. In private beta.",
+            "publisher": { "@id": "https://jaxonfox.media/#organization" }
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap">
 <style>
@@ -27,15 +119,15 @@ a{color:#F2F1EE}a:hover{color:#FFFFFF}
 <!-- NAV -->
 <header style="max-width:1160px;margin:0 auto;padding:20px 32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
 <a href="#top" aria-label="JFMedia App Studio home" style="display:flex;align-items:center;gap:4px;text-decoration:none"><img src="img/jfmedia-logo.png" alt="JFMedia" style="height:56px;width:auto;display:block"><span style="font:700 22px/1 Lato,system-ui,sans-serif;letter-spacing:-0.01em;color:#F2F1EE">App Studio</span></a>
-<nav class="nav" style="display:flex;flex-wrap:wrap;gap:24px">
+<nav class="nav" aria-label="Primary" style="display:flex;flex-wrap:wrap;gap:24px">
 <a href="#apps">Apps</a>
 <a href="#build">How we build</a>
 </nav>
 </header>
 
+<main>
 <!-- HERO -->
 <section id="top" style="max-width:1160px;margin:0 auto;padding:88px 32px 72px;display:flex;flex-direction:column;gap:28px">
-<div style="font:600 13px/1 Lato,system-ui,sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:#A8A9B0">App development studio</div>
 <h1 style="margin:0;max-width:880px;font:900 88px/1.02 Lato,system-ui,sans-serif;letter-spacing:-0.045em">Native apps, built with <span style="background:linear-gradient(90deg,#E8546B,#c8102e);-webkit-background-clip:text;background-clip:text;color:transparent">intention.</span></h1>
 <p style="margin:0;max-width:640px;font:400 20px/1.55 Lato,system-ui,sans-serif;color:#A8A9B0">JFMedia designs and builds focused Mac and iOS apps that feel like they belong on your device: quick, quiet, and careful about your privacy.</p>
 <div style="display:flex;flex-wrap:wrap;gap:12px;padding-top:8px">
@@ -117,6 +209,7 @@ a{color:#F2F1EE}a:hover{color:#FFFFFF}
 </div>
 </section>
 
+</main>
 <!-- FOOTER -->
 <footer style="max-width:1160px;margin:0 auto;padding:28px 32px 48px;border-top:1px solid #262930;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;font:400 14px/1.5 Lato,system-ui,sans-serif;color:#A8A9B0">
 <div>© 2026 JFMedia</div>

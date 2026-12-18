@@ -1,0 +1,19 @@
+# JFMedia App Studio
+
+> JFMedia App Studio designs and builds focused native Mac apps. Its apps are Crescendo (YouTube Music), WorkSuite (Google Docs, Sheets and Slides) and Carson (Google Meet). They share one simple design language.
+
+JFMedia's main site is https://jaxonfox.media. This page lists the apps and links to each app's own site.
+
+## Apps
+
+- [Crescendo](https://jaxonashton.github.io/crescendo/): A native Mac app that wraps YouTube Music in its own look and controls, with a Spotify-style layout, mini player, menu-bar controls, a built-in equalizer and listening stats that stay on the Mac. Private beta.
+- [WorkSuite](https://jaxonashton.github.io/worksuite/): A Mac app with a home screen that opens Google Docs, Sheets and Slides, each in its own window, with recent documents and keyboard navigation.
+- [Carson](https://jaxonashton.github.io/carson/): A native Mac home for Google Meet. Start or join calls from one screen, see recent meetings, and give every call its own window. Private beta.
+
+## Requirements
+
+- macOS 13 or later (Apple Silicon) for the apps above. Sign-in uses your own Google account.
+
+## Notes
+
+- Carson is an independent app and is not affiliated with Google. Crescendo and Carson include no analytics, ads or tracking code.
