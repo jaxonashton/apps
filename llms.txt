@@ -23,4 +23,6 @@ JFMedia's main site is https://jaxonfox.media. This page lists the apps and link
 
 ## Notes
 
+- The privacy policy and terms cover all four, including how GPG for Gmail handles your private key (stored locally on your Mac, never sent anywhere).
+
 - Carson is an independent app and is not affiliated with Google. Crescendo and Carson include no analytics, ads or tracking code.

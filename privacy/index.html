@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy | JFMedia App Studio</title>
-<meta name="description" content="How JFMedia's Mac apps Crescendo, WorkSuite and Carson, and this website, handle your information.">
+<meta name="description" content="How JFMedia's Mac apps Crescendo, WorkSuite and Carson, the GPG for Gmail Safari extension, and this website, handle your information.">
 <link rel="canonical" href="https://jaxonashton.github.io/apps/privacy/">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#0E0F12">
@@ -44,11 +44,12 @@ footer a{color:#A8A9B0}
 <div class="wrap">
 <h1>Privacy Policy</h1>
 <p class="meta">Effective December 18, 2026</p>
-<p>This policy explains how JFMedia (“we”, “us”) handles information in connection with our website at jaxonashton.github.io/apps and our Mac apps: Crescendo, WorkSuite and Carson (the “Apps”). It also applies to any future JFMedia app unless that app has its own policy.</p>
+<p>This policy explains how JFMedia (“we”, “us”) handles information in connection with our website at jaxonashton.github.io/apps and our Mac apps Crescendo, WorkSuite and Carson and our Safari extension GPG for Gmail (together, the “Apps”). It also applies to any future JFMedia app unless that app has its own policy.</p>
 
 <h2>The short version</h2>
 <ul>
 <li>We don’t run user accounts, and the Apps contain no analytics, advertising or tracking code.</li>
+<li>GPG for Gmail keeps your private key on your Mac and never sends your key, your email or your decrypted messages to us or anyone else.</li>
 <li>We don’t sell your data, and we don’t share it for advertising.</li>
 <li>What the Apps remember stays on your Mac. We can’t see it.</li>
 <li>Sign-in, music, documents and calls are handled by Google. Google’s own privacy policy covers that.</li>
@@ -60,24 +61,37 @@ footer a{color:#A8A9B0}
 <li><strong>Crescendo:</strong> your settings, pinned playlists, greeting preferences and, if you leave it on, listening statistics such as top artists and songs and time listened. You can switch statistics off or reset them in the app.</li>
 <li><strong>WorkSuite:</strong> your settings and recently opened documents (titles and times, kept locally) and, if you turn it on, work statistics that count key presses and time inside WorkSuite’s document windows. Statistics never record what you type, document titles or activity in other apps.</li>
 <li><strong>Carson:</strong> your recent meetings, and the name and photo shown in the sidebar. You can clear them by clearing recents or signing out.</li>
+<li><strong>GPG for Gmail:</strong> the private key you paste into its settings and, only if you choose to save it, your passphrase. See the GPG for Gmail section below.</li>
 </ul>
 <p>You can remove this information by clearing it in the app, signing out, or deleting the app.</p>
 
 <h2>Sign-in and Google services</h2>
-<p>The Apps show Google’s own pages inside the app window. You sign in on Google’s sign-in page, and the Apps never ask for, show or store your password. Your music, documents and calls remain on Google’s services (YouTube Music, Google Docs, Sheets, Slides, Drive, Google Meet and Google Calendar) and are governed by Google’s privacy policy and, if you use a work or school account, your organization’s rules. We are not affiliated with Google.</p>
+<p>Crescendo, WorkSuite and Carson show Google’s own pages inside the app window. You sign in on Google’s sign-in page, and the Apps never ask for, show or store your password. Your music, documents and calls remain on Google’s services (YouTube Music, Google Docs, Sheets, Slides, Drive, Google Meet and Google Calendar) and are governed by Google’s privacy policy and, if you use a work or school account, your organization’s rules. We are not affiliated with Google.</p>
 <p>To show your name, email and avatar, the Apps read them from the Google page you are signed in to. This happens on your Mac.</p>
 
 <h2>Connections the Apps make</h2>
 <ul>
 <li>To Google and YouTube, for sign-in, content and cover art.</li>
 <li>Crescendo and WorkSuite check our update server about once a day for new versions. Like any server, it may receive technical details such as your IP address and the app version in order to respond.</li>
+<li>GPG for Gmail does not connect to any server of ours, and it does not check for updates. Gmail itself loads in Safari as usual, under Google’s privacy policy.</li>
 </ul>
 
 <h2>System permissions</h2>
 <p>macOS asks before an App can use certain features. Carson asks for camera and microphone access for your calls, and they switch off when you close the call window. Crescendo’s equalizer asks for System Audio Recording access to process sound on your Mac. Audio and video are not sent to us.</p>
 
+<h2>GPG for Gmail</h2>
+<p>GPG for Gmail is a Safari extension that decrypts PGP-encrypted messages in Gmail. Because it works with your email and your private key, here is exactly what it does.</p>
+<ul>
+<li><strong>What it reads.</strong> It runs only on mail.google.com. When you click Decrypt, it looks for PGP message blocks on the page and shows the decrypted text on the page, as plain text. It does not read or store anything else from your mailbox.</li>
+<li><strong>Your private key.</strong> You paste your key into the extension’s settings. It is saved in the extension’s local storage on your Mac and used only inside the extension’s background script, away from Gmail’s page. It is not sent anywhere. If your key has a passphrase, the extension asks for it when you first decrypt and keeps it only in memory, unless you choose to save it.</li>
+<li><strong>Saved passphrase.</strong> If you choose to save your passphrase, it is stored in the same local storage, alongside your key. Anyone with access to your Mac user account and Safari’s extension data may be able to read it, so only save it on a Mac you trust. You can remove your key and passphrase at any time from the extension’s settings.</li>
+<li><strong>Your messages.</strong> Encrypted and decrypted message text is handled on your Mac. It is not sent to us or logged by the extension.</li>
+<li><strong>Permissions.</strong> Safari asks you to allow the extension on mail.google.com. It requests only the storage permission it needs to save your key.</li>
+<li><strong>Open source.</strong> You can read the code at <a href="https://github.com/jaxonashton/GPG-For-Gmail.safariextension">github.com/jaxonashton/GPG-For-Gmail.safariextension</a> and check these statements yourself.</li>
+</ul>
+
 <h2>Issue reports</h2>
-<p>If you choose to send an issue report from an App, it includes diagnostic details such as the app version, macOS version, Mac model or chip, and a log. Reports are redacted to leave out account information and content such as meeting content. You decide whether to send one, and we use reports only to find and fix problems.</p>
+<p>If you choose to send an issue report from Crescendo, WorkSuite or Carson, it includes diagnostic details such as the app version, macOS version, Mac model or chip, and a log. Reports are redacted to leave out account information and content such as meeting content. You decide whether to send one, and we use reports only to find and fix problems.</p>
 
 <h2>This website</h2>
 <p>This site is hosted on GitHub Pages. GitHub may collect standard connection information (such as IP address) when you visit; see GitHub’s privacy statement. The site loads the Lato font from Google Fonts, which means your browser contacts Google to download it. We do not use cookies, analytics or advertising on this site.</p>
