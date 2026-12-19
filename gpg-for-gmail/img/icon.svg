@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="Locked padlock" width="1024" height="1024">
+
+<defs>
+<linearGradient id="gpg-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2A3FD0"/><stop offset=".55" stop-color="#5B2BB5"/><stop offset="1" stop-color="#A2208F"/></linearGradient>
+<linearGradient id="gpg-shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B0A1A" stop-opacity="0"/><stop offset="1" stop-color="#0B0A1A" stop-opacity=".55"/></linearGradient>
+<linearGradient id="gpg-neon" gradientUnits="userSpaceOnUse" x1="300" y1="260" x2="730" y2="800"><stop offset="0" stop-color="#19d9ff"/><stop offset=".55" stop-color="#8a7bff"/><stop offset="1" stop-color="#e43fd8"/></linearGradient>
+<filter id="gpg-blur" filterUnits="userSpaceOnUse" x="-200" y="-200" width="1424" height="1424"><feGaussianBlur stdDeviation="16"/></filter>
+<clipPath id="gpg-clip"><rect x="80" y="80" width="864" height="864" rx="200"/></clipPath>
+</defs>
+<rect x="80" y="80" width="864" height="864" rx="200" fill="url(#gpg-bg)"/>
+<rect x="80" y="80" width="864" height="864" rx="200" fill="url(#gpg-shade)"/>
+<rect x="82" y="82" width="860" height="860" rx="198" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="3"/>
+<g clip-path="url(#gpg-clip)">
+<ellipse cx="512" cy="900" rx="260" ry="26" fill="#19d9ff" opacity=".10"/>
+</g>
+<g transform="translate(512 545) scale(1.2) translate(-512 -525)">
+
+<g class="shackle" stroke="url(#gpg-neon)">
+<path d="M392 470V392A120 120 0 0 1 632 392V470" fill="none" stroke-width="40" stroke-linecap="round" stroke-linejoin="round" opacity=".75" filter="url(#gpg-blur)"/>
+<path d="M392 470V392A120 120 0 0 1 632 392V470" fill="none" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g class="body" stroke="url(#gpg-neon)">
+<rect x="312" y="470" width="400" height="320" rx="60" fill="#0E0B2E" fill-opacity=".55" stroke-width="44" opacity=".75" filter="url(#gpg-blur)"/>
+<rect x="312" y="470" width="400" height="320" rx="60" fill="#0E0B2E" fill-opacity=".55" stroke-width="26"/>
+</g>
+<g class="keyhole" stroke="url(#gpg-neon)" fill="none" stroke-linecap="round">
+<circle cx="512" cy="618" r="26" stroke-width="22" opacity=".8" filter="url(#gpg-blur)"/><path d="M512 646V704" stroke-width="22" opacity=".8" filter="url(#gpg-blur)"/>
+<circle cx="512" cy="618" r="26" stroke-width="16"/><path d="M512 646V704" stroke-width="16"/>
+</g>
+
+</g>
+<path class="tw" d="M790 204 Q799.68 238.32 834 248 Q799.68 257.68 790 292 Q780.32 257.68 746 248 Q780.32 238.32 790 204Z" fill="#fff" />
+<path class="tw b" d="M250 730 Q256.6 753.4 280 760 Q256.6 766.6 250 790 Q243.4 766.6 220 760 Q243.4 753.4 250 730Z" fill="#fff" />
+<path class="tw c" d="M810 720 Q814.4 735.6 830 740 Q814.4 744.4 810 760 Q805.6 744.4 790 740 Q805.6 735.6 810 720Z" fill="#fff" />
+
+</svg>

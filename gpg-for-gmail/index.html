@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPG for Gmail | Decrypt PGP Email in Gmail with Safari 27+</title>
+<meta name="description" content="GPG for Gmail is a free, open-source Safari extension that decrypts PGP-encrypted messages in Gmail. Your private key never touches Gmail's page. For Safari 27 and later on Mac.">
+<link rel="canonical" href="https://jaxonashton.github.io/apps/gpg-for-gmail/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#0c0b11">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JFMedia App Studio">
+<meta property="og:title" content="GPG for Gmail | Decrypt PGP Email in Safari">
+<meta property="og:description" content="A free, open-source Safari extension that decrypts PGP-encrypted messages in Gmail.">
+<meta property="og:url" content="https://jaxonashton.github.io/apps/gpg-for-gmail/">
+<meta property="og:image" content="https://jaxonashton.github.io/apps/gpg-for-gmail/img/icon.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="GPG for Gmail | Decrypt PGP Email in Safari">
+<meta name="twitter:description" content="A free, open-source Safari extension that decrypts PGP-encrypted messages in Gmail.">
+<link rel="icon" href="img/icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://jaxonfox.media/#organization",
+      "name": "JFMedia",
+      "url": "https://jaxonfox.media"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "GPG for Gmail",
+      "alternateName": "GPGmail for Safari 27+",
+      "url": "https://jaxonashton.github.io/apps/gpg-for-gmail/",
+      "image": "https://jaxonashton.github.io/apps/gpg-for-gmail/img/icon.png",
+      "applicationCategory": "SecurityApplication",
+      "operatingSystem": "macOS with Safari 27 or later",
+      "softwareVersion": "2.0.0",
+      "license": "https://www.gnu.org/licenses/lgpl-3.0.html",
+      "downloadUrl": "https://github.com/jaxonashton/GPG-For-Gmail.safariextension/releases/latest",
+      "codeRepository": "https://github.com/jaxonashton/GPG-For-Gmail.safariextension",
+      "description": "A Safari Web Extension that decrypts PGP-encrypted messages in Gmail. It decrypts only and cannot encrypt or sign. An updated fork of the 2015 GPG-For-Gmail Safari extension by Keyvan Fatehi.",
+      "publisher": { "@id": "https://jaxonfox.media/#organization" }
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap">
+<style>
+html,body{min-height:100%}
+body{margin:0;background:#0E0F12;color:#F2F1EE;font-family:Lato,system-ui,sans-serif}
+a{color:#6FE3FF}a:hover{color:#B8F1FF}
+.wrap{max-width:1160px;margin:0 auto;padding:0 32px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 22px;border-radius:999px;font:700 15px/1 Lato,system-ui,sans-serif;text-decoration:none}
+.btn:hover{filter:brightness(1.1)}
+.btn.primary{background:linear-gradient(90deg,#19d9ff,#8a7bff 55%,#e43fd8);color:#0c0b11}
+.btn.primary:hover{color:#0c0b11}
+.btn.ghost{border:1px solid #3A3C44;color:#F2F1EE}
+.btn.ghost:hover{color:#fff}
+header .wrap{padding-top:20px;padding-bottom:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#F2F1EE;font:900 20px/1 Lato,system-ui,sans-serif;letter-spacing:-0.02em}
+.brand:hover{color:#fff}
+.brand img{width:40px;height:40px;border-radius:10px;display:block}
+.nav{display:flex;flex-wrap:wrap;gap:24px}
+.nav a{text-decoration:none;color:#A8A9B0;font:500 15px/1 Lato,system-ui,sans-serif;padding:14px 4px}
+.nav a:hover{color:#F2F1EE}
+section{padding:64px 0}
+.hero{display:flex;flex-wrap:wrap;align-items:center;gap:48px}
+.hero-text{flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:28px}
+.hero-art{flex:0 1 360px;min-width:240px}
+.hero-icon{width:100%;height:auto;display:block}
+h1{margin:0;max-width:900px;font:900 72px/1.02 Lato,system-ui,sans-serif;letter-spacing:-0.045em}
+h1 em{font-style:normal;background:linear-gradient(90deg,#19d9ff,#8a7bff 55%,#e43fd8);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{margin:0 0 12px;font:900 40px/1.1 Lato,system-ui,sans-serif;letter-spacing:-0.03em}
+h3{margin:0 0 8px;font:700 20px/1.25 Lato,system-ui,sans-serif}
+p{font-size:17px;line-height:1.65;color:#A9ABB5;margin:0}
+.lede{font-size:21px;max-width:680px;color:#C9CBD3}
+.eyebrow{font:700 13px/1 Lato,system-ui,sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:#19d9ff}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:32px}
+.card{background:#15171C;border:1px solid #262930;border-radius:20px;padding:28px}
+ol.steps{list-style:none;counter-reset:s;margin:32px 0 0;padding:0;display:flex;flex-direction:column;gap:16px;max-width:820px}
+ol.steps li{counter-increment:s;display:flex;gap:18px;background:#15171C;border:1px solid #262930;border-radius:20px;padding:22px 24px}
+ol.steps li::before{content:counter(s);flex:0 0 36px;height:36px;border-radius:50%;background:linear-gradient(90deg,#19d9ff,#8a7bff 55%,#e43fd8);color:#0c0b11;font:900 17px/36px Lato,system-ui,sans-serif;text-align:center}
+ol.steps p{font-size:16px}
+pre{margin:12px 0 0;background:#0A0B0E;border:1px solid #262930;border-radius:12px;padding:14px 16px;overflow-x:auto;font:400 14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:#E4E6EC}
+code{font:400 0.92em ui-monospace,SFMono-Regular,Menlo,monospace;background:#1B1E25;border-radius:6px;padding:2px 6px;color:#E4E6EC}
+pre code{background:none;padding:0}
+.note{margin-top:24px;max-width:820px;border-left:3px solid #8a7bff;padding:4px 0 4px 18px}
+footer{border-top:1px solid #262930;margin-top:24px;padding:28px 0 48px;font-size:14px;line-height:1.6;color:#A8A9B0}
+footer .row{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+footer a{color:#A8A9B0}footer a:hover{color:#F2F1EE}
+footer p{font-size:13px;color:#A8A9B0;max-width:900px;margin-top:8px}
+@media (max-width:820px){
+  h1{font-size:52px}
+  h2{font-size:32px}
+  .grid{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<a class="brand" href="#top" aria-label="GPG for Gmail home"><img src="img/icon.png" alt="">GPG for Gmail</a>
+<nav class="nav" aria-label="Primary">
+<a href="#how">How it works</a>
+<a href="#install">Install</a>
+<a href="#security">Security</a>
+</nav>
+</div>
+</header>
+
+<main>
+<section id="top" style="padding-top:56px">
+<div class="wrap hero">
+<div class="hero-text">
+<div class="eyebrow">Safari extension for Mac</div>
+<h1>Read encrypted Gmail, <em>right in Safari.</em></h1>
+<p class="lede">GPG for Gmail decrypts PGP-encrypted messages in Gmail with one click. Your private key stays out of Gmail’s page, and decrypted text is always shown as plain text.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px;padding-top:8px">
+<a class="btn primary" href="https://github.com/jaxonashton/GPG-For-Gmail.safariextension/releases/latest">Download v2.0.0</a>
+<a class="btn ghost" href="https://github.com/jaxonashton/GPG-For-Gmail.safariextension">View on GitHub</a>
+</div>
+<p style="font-size:15px">Safari 27 or later on Mac · Free and open source · Decrypts only</p>
+</div>
+<div class="hero-art">
+<svg class="hero-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="Animated padlock that unlocks with a burst of sparkles" >
+<style>
+.shackle{transform-origin:632px 470px;animation:unlock 5s cubic-bezier(.3,.7,.3,1) infinite}
+@keyframes unlock{
+0%,16%{transform:translateY(0) rotate(0)}
+21%{transform:translateY(-14px) rotate(0)}
+30%{transform:translateY(-52px) rotate(34deg)}
+36%{transform:translateY(-46px) rotate(24deg)}
+42%,70%{transform:translateY(-48px) rotate(28deg)}
+80%{transform:translateY(-30px) rotate(10deg)}
+86%{transform:translateY(8px) rotate(0)}
+89%{transform:translateY(-4px) rotate(0)}
+92%,100%{transform:translateY(0) rotate(0)}}
+.body{animation:bodyglow 5s ease-in-out infinite}
+@keyframes bodyglow{0%,16%{opacity:.55}28%{opacity:1}60%{opacity:.85}88%{opacity:.55}100%{opacity:.55}}
+.keyhole{transform-origin:512px 640px;animation:key 5s ease-in-out infinite}
+@keyframes key{0%,10%{transform:scale(1)}16%{transform:scale(1.25)}22%,100%{transform:scale(1)}}
+.p{opacity:0;transform-origin:512px 440px;animation:burst 5s cubic-bezier(.2,.7,.3,1) infinite}
+@keyframes burst{0%,27%{opacity:0;transform:translateY(0) scale(.4)}30%{opacity:1;transform:translateY(calc(var(--d)*-.15)) scale(1.1)}52%{opacity:.9;transform:translateY(calc(var(--d)*-1)) scale(.8)}62%,100%{opacity:0;transform:translateY(calc(var(--d)*-1.12)) scale(.1)}}
+.ring{opacity:0;transform-origin:512px 440px;animation:ring 5s ease-out infinite}
+.ring.r2{animation-delay:.18s}
+@keyframes ring{0%,27%{opacity:0;transform:scale(.3)}30%{opacity:.9;transform:scale(.8)}52%,100%{opacity:0;transform:scale(5.2)}}
+.tw{transform-box:fill-box;transform-origin:center;animation:tw 5s ease-in-out infinite}
+.tw.b{animation-delay:.9s}.tw.c{animation-delay:1.7s}
+@keyframes tw{0%,100%{transform:scale(.7);opacity:.65}50%{transform:scale(1);opacity:1}}
+.flash{transform-box:fill-box;transform-origin:center;opacity:0;animation:flash 5s ease-out infinite}
+@keyframes flash{0%,27%{opacity:0;transform:scale(.2) rotate(0)}31%{opacity:1;transform:scale(1.2) rotate(20deg)}46%,100%{opacity:0;transform:scale(.4) rotate(60deg)}}
+@media (prefers-reduced-motion:reduce){.shackle,.body,.keyhole,.p,.ring,.tw,.flash{animation:none}.p,.ring,.flash{opacity:0}.tw{opacity:1}}
+</style>
+<defs>
+<linearGradient id="gpg-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2A3FD0"/><stop offset=".55" stop-color="#5B2BB5"/><stop offset="1" stop-color="#A2208F"/></linearGradient>
+<linearGradient id="gpg-shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B0A1A" stop-opacity="0"/><stop offset="1" stop-color="#0B0A1A" stop-opacity=".55"/></linearGradient>
+<linearGradient id="gpg-neon" gradientUnits="userSpaceOnUse" x1="300" y1="260" x2="730" y2="800"><stop offset="0" stop-color="#19d9ff"/><stop offset=".55" stop-color="#8a7bff"/><stop offset="1" stop-color="#e43fd8"/></linearGradient>
+<filter id="gpg-blur" filterUnits="userSpaceOnUse" x="-200" y="-200" width="1424" height="1424"><feGaussianBlur stdDeviation="16"/></filter>
+<clipPath id="gpg-clip"><rect x="80" y="80" width="864" height="864" rx="200"/></clipPath>
+</defs>
+<rect x="80" y="80" width="864" height="864" rx="200" fill="url(#gpg-bg)"/>
+<rect x="80" y="80" width="864" height="864" rx="200" fill="url(#gpg-shade)"/>
+<rect x="82" y="82" width="860" height="860" rx="198" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="3"/>
+<g clip-path="url(#gpg-clip)">
+<ellipse cx="512" cy="900" rx="260" ry="26" fill="#19d9ff" opacity=".10"/>
+</g>
+<g transform="translate(512 545) scale(1.2) translate(-512 -525)">
+<circle class="ring" cx="512" cy="440" r="60" fill="none" stroke="#fff" stroke-width="10"/><circle class="ring r2" cx="512" cy="440" r="60" fill="none" stroke="#19d9ff" stroke-width="6"/>
+<g class="shackle" stroke="url(#gpg-neon)">
+<path d="M392 470V392A120 120 0 0 1 632 392V470" fill="none" stroke-width="40" stroke-linecap="round" stroke-linejoin="round" opacity=".75" filter="url(#gpg-blur)"/>
+<path d="M392 470V392A120 120 0 0 1 632 392V470" fill="none" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g class="body" stroke="url(#gpg-neon)">
+<rect x="312" y="470" width="400" height="320" rx="60" fill="#0E0B2E" fill-opacity=".55" stroke-width="44" opacity=".75" filter="url(#gpg-blur)"/>
+<rect x="312" y="470" width="400" height="320" rx="60" fill="#0E0B2E" fill-opacity=".55" stroke-width="26"/>
+</g>
+<g class="keyhole" stroke="url(#gpg-neon)" fill="none" stroke-linecap="round">
+<circle cx="512" cy="618" r="26" stroke-width="22" opacity=".8" filter="url(#gpg-blur)"/><path d="M512 646V704" stroke-width="22" opacity=".8" filter="url(#gpg-blur)"/>
+<circle cx="512" cy="618" r="26" stroke-width="16"/><path d="M512 646V704" stroke-width="16"/>
+</g>
+<g transform="rotate(0 512 440)"><circle class="p" style="--d:260px" cx="512" cy="440" r="11" fill="#19d9ff"/></g>
+<g transform="rotate(38 512 440)"><circle class="p" style="--d:210px" cx="512" cy="440" r="7" fill="#8a7bff"/></g>
+<g transform="rotate(60 512 440)"><circle class="p" style="--d:210px" cx="512" cy="440" r="11" fill="#e43fd8"/></g>
+<g transform="rotate(98 512 440)"><circle class="p" style="--d:260px" cx="512" cy="440" r="7" fill="#ffc233"/></g>
+<g transform="rotate(120 512 440)"><circle class="p" style="--d:210px" cx="512" cy="440" r="11" fill="#ffffff"/></g>
+<g transform="rotate(158 512 440)"><circle class="p" style="--d:210px" cx="512" cy="440" r="7" fill="#19d9ff"/></g>
+<g transform="rotate(180 512 440)"><circle class="p" style="--d:260px" cx="512" cy="440" r="11" fill="#e43fd8"/></g>
+<g transform="rotate(218 512 440)"><circle class="p" style="--d:210px" cx="512" cy="440" r="7" fill="#8a7bff"/></g>
+<g transform="rotate(240 512 440)"><circle class="p" style="--d:210px" cx="512" cy="440" r="11" fill="#ffc233"/></g>
+<g transform="rotate(278 512 440)"><circle class="p" style="--d:260px" cx="512" cy="440" r="7" fill="#ffffff"/></g>
+<g transform="rotate(300 512 440)"><circle class="p" style="--d:210px" cx="512" cy="440" r="11" fill="#19d9ff"/></g>
+<g transform="rotate(338 512 440)"><circle class="p" style="--d:210px" cx="512" cy="440" r="7" fill="#e43fd8"/></g>
+
+</g>
+<path class="tw" d="M790 204 Q799.68 238.32 834 248 Q799.68 257.68 790 292 Q780.32 257.68 746 248 Q780.32 238.32 790 204Z" fill="#fff" />
+<path class="tw b" d="M250 730 Q256.6 753.4 280 760 Q256.6 766.6 250 790 Q243.4 766.6 220 760 Q243.4 753.4 250 730Z" fill="#fff" />
+<path class="tw c" d="M810 720 Q814.4 735.6 830 740 Q814.4 744.4 810 760 Q805.6 744.4 790 740 Q805.6 735.6 810 720Z" fill="#fff" />
+<path class="flash" d="M512 180 Q545.0 297.0 662 330 Q545.0 363.0 512 480 Q479.0 363.0 362 330 Q479.0 297.0 512 180Z" fill="#fff" />
+</svg>
+</div>
+</div>
+</section>
+
+<section id="how">
+<div class="wrap">
+<div class="eyebrow">How it works</div>
+<h2 style="margin-top:12px">One button. Every message on the page.</h2>
+<p style="max-width:680px">Open an email in Gmail and click the blue <strong style="color:#F2F1EE">Decrypt</strong> button in the bottom-right corner. GPG for Gmail finds every PGP message block on the page and replaces it with the plaintext. The rest of the email stays as it is.</p>
+<div class="grid">
+<div class="card"><h3>Built for Safari 27+</h3><p>A modern Safari Web Extension using Manifest V3 and openpgp.js v6, rebuilt from the original 2015 extension that stopped working in Safari 12.</p></div>
+<div class="card"><h3>Survives Gmail redesigns</h3><p>It finds messages by their PGP markers, not Gmail’s internal class names, so layout changes shouldn’t break it.</p></div>
+<div class="card"><h3>Decrypt only, by design</h3><p>It reads your encrypted mail and nothing else. It can’t encrypt or sign messages.</p></div>
+</div>
+</div>
+</section>
+
+<section id="install">
+<div class="wrap">
+<div class="eyebrow">Install</div>
+<h2 style="margin-top:12px">Set up in a few minutes</h2>
+<ol class="steps">
+<li><div><h3>Download and move to Applications</h3><p>Get <strong style="color:#F2F1EE">GPGmail-2.0.0.zip</strong> from the <a href="https://github.com/jaxonashton/GPG-For-Gmail.safariextension/releases/latest">latest release</a>, unzip it and drag <strong style="color:#F2F1EE">GPGmail.app</strong> into Applications. It runs on Apple silicon and Intel Macs.</p></div></li>
+<li><div><h3>Allow the app to open</h3><p>GPGmail isn’t signed with an Apple Developer ID, so macOS blocks it the first time. Either open <strong style="color:#F2F1EE">System Settings → Privacy &amp; Security</strong> and click <strong style="color:#F2F1EE">Open Anyway</strong>, or run this once in Terminal:</p>
+<pre><code>xattr -dr com.apple.quarantine /Applications/GPGmail.app</code></pre></div></li>
+<li><div><h3>Turn it on in Safari</h3><p>Open GPGmail.app once so Safari finds the extension. In Safari, go to <strong style="color:#F2F1EE">Settings → Advanced</strong> and turn on <strong style="color:#F2F1EE">Show features for web developers</strong>. Then in <strong style="color:#F2F1EE">Settings → Developer</strong>, turn on <strong style="color:#F2F1EE">Allow unsigned extensions</strong>. Finally, in <strong style="color:#F2F1EE">Settings → Extensions</strong>, tick <strong style="color:#F2F1EE">GPGmail</strong> and allow it on <code>mail.google.com</code>.</p></div></li>
+<li><div><h3>Add your key</h3><p>In <strong style="color:#F2F1EE">Safari → Settings → Extensions → GPGmail → Settings</strong>, paste your armored private key. You can copy it with:</p>
+<pre><code>gpg --export-secret-key -a "Your Name" | pbcopy</code></pre>
+<p style="margin-top:12px">Saving your passphrase is optional. If you don’t, GPG for Gmail asks the first time you decrypt and keeps it only in memory.</p></div></li>
+</ol>
+<div class="note"><p><strong style="color:#F2F1EE">Heads up:</strong> because the app is unsigned, Safari turns “Allow unsigned extensions” off every time it quits. Repeat that step after each restart. Prefer to build it yourself? The <a href="https://github.com/jaxonashton/GPG-For-Gmail.safariextension#build-it">README</a> shows how, with just Node.js and the Xcode Command Line Tools.</p></div>
+</div>
+</section>
+
+<section id="security">
+<div class="wrap">
+<div class="eyebrow">Security</div>
+<h2 style="margin-top:12px">Careful with your key and your mail</h2>
+<div class="grid">
+<div class="card"><h3>Your key stays out of the page</h3><p>The private key lives in the extension’s background script. Gmail’s page sends ciphertext in and gets plaintext back, and the key is never printed to the browser console.</p></div>
+<div class="card"><h3>Plain text only</h3><p>Decrypted messages are always shown as text, never as HTML, so a message can’t run scripts inside Gmail.</p></div>
+<div class="card"><h3>Open and tested</h3><p>The source is public under the LGPL, and the repository includes decryption tests. Tested on Safari 27.2 and macOS 27.2 (Apple silicon).</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<h2 style="font-size:28px">Credits</h2>
+<p style="max-width:760px">This is an updated fork of <a href="https://github.com/kfatehi/GPG-For-Gmail.safariextension">GPG-For-Gmail.safariextension</a> by Keyvan Fatehi (2015). The Safari 27+ port is licensed under the <a href="https://www.gnu.org/licenses/lgpl-3.0.html">GNU LGPL v3.0 or later</a>. The original 2015 code is kept unchanged in the repository for reference and was published without a license. It bundles <a href="https://github.com/openpgpjs/openpgpjs">openpgp.js</a>, also LGPL.</p>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<div class="row">
+<div>© 2026 <a href="https://jaxonfox.media">JFMedia</a> · Part of <a href="https://jaxonashton.github.io/apps/">JFMedia App Studio</a></div>
+<div style="display:flex;flex-wrap:wrap;gap:20px"><a href="https://jaxonashton.github.io/apps/privacy/">Privacy Policy</a><a href="https://jaxonashton.github.io/apps/terms/">Terms of Service</a><a href="https://github.com/jaxonashton/GPG-For-Gmail.safariextension">Source on GitHub</a></div>
+</div>
+<p>Apple, Mac, macOS and Safari are trademarks of Apple Inc. Google and Gmail are trademarks of Google LLC. All other names are the property of their respective owners. GPG for Gmail is an independent project and is not affiliated with, endorsed by or sponsored by Apple, Google or the GnuPG Project. Use of these names is for identification only.</p>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carson — Meet in the middle.</title>
+<link rel="canonical" href="https://jaxonashton.github.io/apps/carson/">
+<meta name="description" content="Carson is a native Mac home for Google Meet. Start or join a call from one calm screen, keep your recent meetings close, and stay signed in. Not another browser tab.">
+<link rel="icon" href="icon.png">
+<style>
+  :root {
+    --cyan: #19d9ff; --violet: #8a7bff; --magenta: #e43fd8; --gold: #ffc233; --peach: #ffb89e;
+    --stage: #0c0b11; --panel: #14131b; --elevated: #1e1c28;
+    --text: #fff; --sub: #a9a7b8; --muted: #6d6b7c;
+    --grad: linear-gradient(90deg, var(--cyan), var(--violet) 55%, var(--magenta));
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--stage); color: var(--text); font: 17px/1.6 var(--font); overflow-x: hidden; }
+  a { color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+  h1, h2, h3 { margin: 0; font-weight: 800; letter-spacing: -.03em; line-height: 1.05; }
+  p { margin: 0; color: var(--sub); }
+
+  /* nav */
+  .nav { position: absolute; top: 0; left: 0; right: 0; z-index: 5; }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 84px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 800; font-size: 20px; letter-spacing: -.02em; }
+  .brand img { height: 38px; width: 38px; display: block; }
+  .nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; }
+  .nav li a { text-decoration: none; color: var(--sub); font-weight: 600; font-size: 15px; }
+  .nav li a:hover { color: #fff; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; background: var(--grad); color: #fff; text-decoration: none; font-weight: 800; font-size: 17px;
+    padding: 16px 30px; border-radius: 999px; box-shadow: 0 10px 40px -8px rgba(138,123,255,.65); }
+  .btn:hover { filter: brightness(1.1); }
+  .btn.ghost { background: transparent; box-shadow: inset 0 0 0 2px #2d2b3a; color: #fff; }
+  .btn.sm { padding: 10px 20px; font-size: 14px; }
+
+  /* hero */
+  .hero { position: relative; padding: 150px 0 0; text-align: center;
+    background: radial-gradient(900px 520px at 50% 0%, rgba(138,123,255,.28), transparent 70%), radial-gradient(700px 420px at 12% 40%, rgba(255,184,158,.12), transparent 70%), radial-gradient(600px 400px at 90% 55%, rgba(255,194,51,.07), transparent 70%); }
+  .eyebrow { display: inline-block; font-size: 13px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin-bottom: 22px; }
+  .hero h1 { font-size: 104px; letter-spacing: -.045em; }
+  .hero h1 em { font-style: normal; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero .lede { font-size: 22px; max-width: 660px; margin: 26px auto 0; color: #cdccd8; }
+  .cta { display: flex; gap: 14px; justify-content: center; margin-top: 38px; flex-wrap: wrap; }
+  .fine { font-size: 14px; color: var(--muted); margin-top: 18px; }
+
+  /* the bridge lights up, cable by cable, like a neon sign */
+  .neon { position: relative; width: 240px; height: 240px; margin: 0 auto 30px; }
+  .neon .halo { position: absolute; inset: -55%; border-radius: 50%; pointer-events: none; opacity: 0;
+    background: radial-gradient(closest-side, rgba(255,194,51,.30), rgba(138,123,255,.14) 55%, transparent); animation: on 1.4s ease 1.6s forwards; }
+  .neon svg { position: relative; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--gold); stroke-linecap: round;
+    filter: drop-shadow(0 0 5px rgba(255,194,51,.75)) drop-shadow(0 0 16px rgba(255,194,51,.35)); }
+  .neon .deck { stroke-width: 3.4; } .neon .tower { stroke-width: 3; } .neon .cable { stroke-width: 2; } .neon .hanger { stroke-width: .9; }
+  .neon .water { stroke: #fff; stroke-opacity: .16; stroke-width: .8; filter: none; }
+  .neon .deck, .neon .tower, .neon .cable { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.1s ease forwards; }
+  .neon .deck { animation-delay: .2s; } .neon .tower { animation-delay: .55s; }
+  .neon .cable { animation-delay: .9s; } .neon .c2 { animation-delay: 1.1s; } .neon .c3 { animation-delay: 1.3s; }
+  .neon .hanger { opacity: 0; animation: flick .9s steps(1, end) forwards; animation-delay: calc(1.9s + var(--i) * .09s); }
+  .neon .water { opacity: 0; animation: on 1s ease forwards; animation-delay: calc(2.3s + var(--i) * .15s); }
+  @keyframes draw { to { stroke-dashoffset: 0 } }
+  @keyframes on { to { opacity: 1 } }
+  @keyframes flick { 0% { opacity: 0 } 20% { opacity: .8 } 28% { opacity: 0 } 45% { opacity: .9 } 55% { opacity: .2 } 70%, 100% { opacity: 1 } }
+  @media (prefers-reduced-motion: reduce) { .neon * { animation: none !important; opacity: 1 !important; stroke-dashoffset: 0 !important; } .neon .water { opacity: 1 !important; } }
+
+  /* app mock */
+  .stage { margin: 72px auto 0; max-width: 1040px; position: relative; }
+  .stage::after { content: ""; position: absolute; inset: auto 0 -2px 0; height: 160px; background: linear-gradient(transparent, var(--stage)); pointer-events: none; }
+  .win { border-radius: 16px 16px 0 0; background: #0e0d12; box-shadow: 0 40px 120px -20px rgba(138,123,255,.4), 0 0 0 1px #2a2836; overflow: hidden; text-align: left; }
+  .bar { height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 16px; background: #15141c; }
+  .bar i { width: 12px; height: 12px; border-radius: 50%; background: #3a3848; display: block; }
+  .app { display: grid; grid-template-columns: 210px 1fr; height: 520px;
+    background: radial-gradient(520px 260px at 20% 0, rgba(158,97,71,.45), transparent), radial-gradient(520px 260px at 95% 0, rgba(92,66,209,.5), transparent), #0e0d12; }
+  .side { margin: 14px; border-radius: 18px; background: rgba(0,0,0,.32); padding: 16px 12px; display: flex; flex-direction: column; gap: 3px; font-size: 13.5px; font-weight: 600; color: var(--sub); }
+  .side b { color: #fff; padding: 4px 8px 12px; font-size: 14px; display: flex; align-items: center; gap: 9px; }
+  .side b img { width: 24px; height: 24px; }
+  .side span { padding: 7px 10px; border-radius: 8px; display: flex; gap: 10px; align-items: center; }
+  .side span.on { background: rgba(255,255,255,.09); color: #fff; }
+  .side span::before { content: ""; width: 16px; height: 16px; border-radius: 4px; background: var(--c, #666); flex: none; }
+  .side small { font-size: 10px; letter-spacing: .08em; color: var(--muted); padding: 12px 10px 4px; font-weight: 700; }
+  .side .chip { margin-top: auto; background: rgba(255,255,255,.06); border-radius: 12px; padding: 8px; gap: 9px; color: #fff; font-size: 12px; }
+  .side .chip::before { width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, var(--peach), #8c73ff); }
+  .main { padding: 30px 34px; overflow: hidden; }
+  .main small { font-size: 11px; color: var(--muted); }
+  .main h3 { font-size: 32px; letter-spacing: -.03em; margin: 8px 0 24px; }
+  .main h3 span { color: rgba(255,255,255,.45); font-weight: 400; }
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid rgba(255,255,255,.1); border-bottom: 1px solid rgba(255,255,255,.1); }
+  .tiles div { padding: 18px 16px; border-right: 1px solid rgba(255,255,255,.1); }
+  .tiles div:last-child { border: 0; }
+  .tiles b { display: block; font-size: 26px; letter-spacing: -.03em; }
+  .tiles span { font-size: 12px; color: var(--sub); }
+  .join { margin-top: 16px; display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,.06); border-radius: 12px; padding: 8px 8px 8px 14px; font-size: 13px; color: var(--muted); }
+  .join i { margin-left: auto; font-style: normal; font-weight: 800; color: #fff; background: var(--grad); border-radius: 999px; padding: 5px 16px; }
+  .recents { margin-top: 22px; font-size: 13px; }
+  .recents h4 { margin: 0 0 10px; font-size: 13px; }
+  .recents .row { display: grid; grid-template-columns: 90px 1fr; padding: 11px 0; border-top: 1px solid rgba(255,255,255,.08); color: #fff; font-weight: 600; }
+  .recents .row em { font-style: normal; color: #d68e7c; font-weight: 700; }
+
+  /* sections */
+  section { padding: 120px 0 0; }
+  .kicker { font-size: 13px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+  .head h2 { font-size: 56px; }
+  .head p { font-size: 20px; margin-top: 16px; max-width: 640px; }
+  .head.center p { margin-left: auto; margin-right: auto; }
+  .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 56px; }
+  .pillar { background: var(--panel); border-radius: 20px; padding: 32px; }
+  .pillar .n { font-size: 14px; font-weight: 800; color: var(--violet); letter-spacing: .1em; }
+  .pillar h3 { font-size: 26px; margin: 14px 0 10px; }
+  .pillar p { font-size: 16px; }
+  .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; margin-top: 56px; }
+  .tile { background: var(--panel); border-radius: 20px; padding: 28px; overflow: hidden; position: relative; }
+  .tile h3 { font-size: 22px; margin-bottom: 8px; }
+  .tile p { font-size: 15.5px; }
+  .s2 { grid-column: span 2; } .s3 { grid-column: span 3; } .s4 { grid-column: span 4; } .s6 { grid-column: span 6; }
+  .glow { background: radial-gradient(500px 240px at 90% 0, rgba(138,123,255,.25), transparent), var(--panel); }
+  .tag { display: inline-block; vertical-align: middle; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; background: #2a2838; color: #cfcde0; margin-left: 6px; }
+  .tag.r { background: var(--grad); color: #fff; }
+  kbd { font: 700 13px var(--font); background: #25232f; border: 1px solid #343244; border-bottom-width: 2px; border-radius: 6px; padding: 2px 8px; color: #fff; }
+  .keys { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; align-items: center; }
+  .keys span { color: var(--sub); font-size: 14px; margin-right: 10px; }
+  .devices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 56px; }
+  .device { background: var(--panel); border-radius: 20px; padding: 32px; }
+  .device h3 { font-size: 26px; margin-bottom: 10px; }
+  .device ul { margin: 18px 0 0; padding-left: 20px; color: var(--sub); font-size: 15.5px; }
+  .device li { margin-bottom: 8px; }
+
+  /* call mock: the meeting window skin */
+  .call { margin-top: 22px; border-radius: 14px; padding: 0 8px 8px; background: radial-gradient(260px 120px at 15% 0, rgba(158,97,71,.6), transparent), radial-gradient(260px 120px at 100% 0, rgba(92,66,209,.7), transparent), #0e0d12; box-shadow: 0 0 0 1px #2a2836; }
+  .call .top { height: 30px; display: flex; align-items: center; gap: 6px; padding: 0 8px; font-size: 11px; font-weight: 700; }
+  .call .top i { width: 9px; height: 9px; border-radius: 50%; background: #3a3848; }
+  .call .top i:nth-child(1) { background: #ff5f57; } .call .top i:nth-child(2) { background: #febc2e; } .call .top i:nth-child(3) { background: #28c840; }
+  .call .top b { margin-left: 8px; color: #fff; } .call .top u { text-decoration: none; color: var(--muted); font-weight: 600; }
+  .call .top s { margin-left: auto; text-decoration: none; color: var(--sub); letter-spacing: 6px; }
+  .call .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: #1a1a1d; border-radius: 10px; padding: 6px; }
+  .call .grid div { height: 74px; border-radius: 8px; background: #2a2a30; display: grid; place-items: center; }
+  .call .grid span { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 14px; color: #1a1a1d; background: var(--c); }
+
+  /* comparison */
+  .compare { margin-top: 56px; border-radius: 20px; background: var(--panel); overflow: hidden; }
+  .crow { display: grid; grid-template-columns: 1.05fr 1.5fr 1.25fr; gap: 28px; padding: 22px 32px; border-top: 1px solid #23212d; align-items: start; }
+  .crow:first-child { border-top: 0; }
+  .crow.chead { padding-top: 26px; padding-bottom: 20px; font-size: 13px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .crow.chead .us { color: var(--gold); }
+  .crow .what { font-weight: 800; font-size: 16px; letter-spacing: -.01em; }
+  .crow .them { color: var(--sub); font-size: 15.5px; }
+  .crow .us { font-size: 15.5px; color: #fff; font-weight: 600; }
+  .crow .us::before { content: "\2713"; display: inline-block; margin-right: 10px; font-weight: 800; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .crow.chead .us::before { content: none; }
+  .same { margin-top: 20px; border-radius: 20px; padding: 28px 32px; background: radial-gradient(500px 220px at 95% 0, rgba(138,123,255,.22), transparent), var(--panel); }
+  .same h3 { font-size: 22px; margin-bottom: 8px; }
+  .same p { font-size: 15.5px; max-width: 78ch; }
+  .tradeoff { margin-top: 20px; font-size: 14px; color: var(--muted); max-width: 90ch; }
+  .tradeoff b { color: var(--sub); }
+
+  .final { margin-top: 140px; padding: 120px 0; text-align: center; background: radial-gradient(700px 360px at 50% 100%, rgba(255,194,51,.14), transparent 70%), radial-gradient(700px 360px at 50% 100%, rgba(138,123,255,.28), transparent 70%); }
+  .final .mark { width: 96px; height: 96px; margin-bottom: 24px; }
+  .final h2 { font-size: 64px; margin-bottom: 18px; }
+  .final p { max-width: 520px; margin: 0 auto; }
+  .final .cta { margin-top: 32px; }
+  footer { border-top: 1px solid #1f1d29; padding: 36px 0 60px; }
+  footer p { font-size: 13px; color: var(--muted); max-width: 90ch; margin-bottom: 10px; }
+
+  @media (max-width: 900px) {
+    .hero h1 { font-size: 64px; } .head h2 { font-size: 38px; } .final h2 { font-size: 44px; }
+    .nav ul { display: none; }
+    .pillars, .devices { grid-template-columns: 1fr; }
+    .crow { grid-template-columns: 1fr; gap: 6px; padding: 20px 22px; } .crow.chead { display: none; }
+    .crow .them::before { content: "In a browser tab: "; color: var(--muted); font-weight: 700; }
+    .bento { grid-template-columns: 1fr; } .s2, .s3, .s4, .s6 { grid-column: auto; }
+    .app { grid-template-columns: 1fr; } .side { display: none; }
+    .tiles { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="nav"><div class="wrap">
+  <a class="brand" href="#"><img src="icon.png" alt="">Carson</a>
+  <ul><li><a href="#why">Why Carson</a></li><li><a href="#features">Features</a></li><li><a href="#different">What’s different</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#roadmap">Roadmap</a></li></ul>
+  <a class="btn sm" href="#download">Private beta</a>
+</div></div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="neon" aria-hidden="true">
+      <div class="halo"></div>
+      <svg viewBox="0 0 100 100" aria-hidden="true"><path class="water" style="--i:0" d="M25.0 71.5H75.0"/><path class="water" style="--i:1" d="M31.0 75.5H69.0"/><path class="water" style="--i:2" d="M37.0 79.5H63.0"/><path class="deck" pathLength="1" d="M14.0 60.0H86.0"/><path class="tower" pathLength="1" d="M34.0 60.0V28.0"/><path class="tower" pathLength="1" d="M66.0 60.0V28.0"/><path class="cable" pathLength="1" d="M14.0 58.8L34.0 28.0"/><path class="cable c2" pathLength="1" d="M34.0 28.0C43.0 58.0 57.0 58.0 66.0 28.0"/><path class="cable c3" pathLength="1" d="M66.0 28.0L86.0 58.8"/><path class="hanger" style="--i:0" d="M20.67 60.0V48.53"/><path class="hanger" style="--i:1" d="M27.33 60.0V38.27"/><path class="hanger" style="--i:2" d="M39.33 60.0V40.5"/><path class="hanger" style="--i:3" d="M44.67 60.0V48.0"/><path class="hanger" style="--i:4" d="M50.0 60.0V50.5"/><path class="hanger" style="--i:5" d="M55.33 60.0V48.0"/><path class="hanger" style="--i:6" d="M60.67 60.0V40.5"/><path class="hanger" style="--i:7" d="M72.67 60.0V38.27"/><path class="hanger" style="--i:8" d="M79.33 60.0V48.53"/></svg>
+    </div>
+    <span class="eyebrow">Google Meet, on your Mac</span>
+    <h1>Meet in the <em>middle.</em></h1>
+    <p class="lede">Carson is a native Mac home for Google Meet. Start or join a call from one calm screen, keep the meetings you were just in close by, and stay signed in. It isn’t another browser tab.</p>
+    <div class="cta">
+      <a class="btn" href="#download">Join the private beta</a>
+      <a class="btn ghost" href="#features">See what’s inside</a>
+    </div>
+    <p class="fine">macOS 13 or later · Apple Silicon · Sign in with your Google account</p>
+
+    <div class="stage">
+      <div class="win">
+        <div class="bar"><i></i><i></i><i></i></div>
+        <div class="app">
+          <div class="side">
+            <b><img src="icon.png" alt="">Carson</b>
+            <span class="on" style="--c:#8a8798">Home</span>
+            <small>MEETINGS</small>
+            <span style="--c:#40c785">New meeting</span><span style="--c:#9d85ff">Join from clipboard</span>
+            <small>GOOGLE</small>
+            <span style="--c:#4c8bf5">Calendar</span>
+            <span class="chip">Sam Rivera</span>
+          </div>
+          <div class="main">
+            <small>Thursday, December 17</small>
+            <h3>Afternoon, Sam. <span>Who are we meeting this afternoon?</span></h3>
+            <div class="tiles">
+              <div><b>New</b><span>Start an instant meeting</span></div>
+              <div><b>Paste</b><span>Join from clipboard</span></div>
+              <div><b>Calendar</b><span>Upcoming meetings</span></div>
+            </div>
+            <div class="join">Enter a meeting code or link <i>Join</i></div>
+            <div class="recents">
+              <h4>Pick up where you left off</h4>
+              <div class="row"><em>Today</em>Weekly sync</div>
+              <div class="row"><em>Today</em>Design review</div>
+              <div class="row"><em>Yesterday</em>1:1 with Jo</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="why">
+  <div class="wrap">
+    <div class="head center" style="text-align:center">
+      <div class="kicker">Why Carson</div>
+      <h2>A place to meet, not a tab to find.</h2>
+      <p>The same Google Meet, in an app that behaves like one.</p>
+    </div>
+    <div class="pillars">
+      <div class="pillar"><div class="n">01</div><h3>A real Mac app</h3><p>Its own icon, windows, menus and shortcuts. Your calls stop living in a tab you lose among forty others, or in a web app that never quite feels native.</p></div>
+      <div class="pillar"><div class="n">02</div><h3>Sign in once</h3><p>You sign in on Google’s own page, inside the app, and stay signed in. Carson adds no account of its own and never sees your password.</p></div>
+      <div class="pillar"><div class="n">03</div><h3>Friendly to start</h3><p>One home screen to start a meeting, paste a link or code, open your calendar, or hop back into a call you were just in. It greets you like a colleague would.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="head">
+      <div class="kicker">Features</div>
+      <h2>Small touches that add up.</h2>
+    </div>
+    <div class="bento">
+      <div class="tile s4 glow" style="padding:32px"><h3>Start or join in one move</h3><p style="max-width:52ch">Start an instant meeting, paste a link or a code, or join straight from what’s on your clipboard. Carson takes a bare code like <code style="color:#fff">abc-defg-hij</code> or any meet.google.com link.</p>
+        <div class="keys"><kbd>⌘N</kbd><span>New meeting</span><kbd>⌘L</kbd><span>Join from clipboard</span></div></div>
+      <div class="tile s2"><h3>Calendar, a keystroke away</h3><p>Open Google Calendar inside Carson with <kbd>⇧⌘K</kbd> to find the meeting you’re about to join.</p></div>
+
+      <div class="tile s3"><h3>Calls get the same polish</h3><p>Each call opens in its own window, set in a rounded panel over the gradient, with a slim header for the meeting name, a copy-link button, open in browser and Home.</p>
+        <div class="call"><div class="top"><i></i><i></i><i></i><b>Design review</b><u>· abc-defg-hij</u><s>🔗 ◎ ▦</s></div>
+          <div class="grid"><div><span style="--c:#ffb89e">SR</span></div><div><span style="--c:#9d85ff">JO</span></div><div><span style="--c:#40c785">AK</span></div><div><span style="--c:#ffc233">MT</span></div></div></div></div>
+      <div class="tile s3"><h3>Pick up where you left off</h3><p>The meetings you join are listed on the home screen, newest first, so you can hop back into one with a click. They’re kept on your Mac, and you can clear the list any time.</p></div>
+
+      <div class="tile s2"><h3>Hang up by closing</h3><p>Close a call’s window and it ends cleanly, camera and microphone off, then Carson takes you back Home.</p></div>
+      <div class="tile s2"><h3>Links stay civil</h3><p>Anything that isn’t a Google page opens in your default browser, so Carson stays a place for meetings.</p></div>
+      <div class="tile s2"><h3>Light, Dark or System</h3><p>The home screen follows your Mac, with a calm glow in both.</p></div>
+
+      <div class="tile s3"><h3>Sign in, switch or sign out</h3><p>A sidebar account chip shows who’s signed in and lets you switch account or sign out. The App menu shows only the option that applies.</p></div>
+      <div class="tile s3"><h3>Help, when something breaks</h3><p>Help › Report an Issue bundles the app’s log, version and Mac model into one note you can email. It never includes your Google account, cookies, meeting codes or anything said or shown in a meeting.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="different">
+  <div class="wrap">
+    <div class="head">
+      <div class="kicker">What makes us different</div>
+      <h2>Same Meet. Better home.</h2>
+      <p>Google Meet is built for the browser, so that’s where most people use it. Here is how Carson differs from a tab, or a web app made from one.</p>
+    </div>
+    <div class="compare">
+      <div class="crow chead"><div></div><div class="us">In Carson</div><div>In a browser tab</div></div>
+      <div class="crow"><div class="what">Where it lives</div><div class="us">Its own app, with a Dock icon, ⌘Tab, windows and menus.</div><div class="them">One tab among everything else you have open.</div></div>
+      <div class="crow"><div class="what">Starting a meeting</div><div class="us">New meeting is a click or ⌘N from one home screen.</div><div class="them">Open Meet first, then find the button.</div></div>
+      <div class="crow"><div class="what">Joining from a link</div><div class="us">Copy it, press ⌘L, and you’re in. Or type a code into the Join field.</div><div class="them">Click through, often via a new tab.</div></div>
+      <div class="crow"><div class="what">Finding yesterday’s meeting</div><div class="us">Right on the home screen, under where you left off.</div><div class="them">Hunt through your history or calendar.</div></div>
+      <div class="crow"><div class="what">Signing in</div><div class="us">Once. You stay signed in, with your name in the sidebar.</div><div class="them">Depends on which profile and tab you’re in.</div></div>
+      <div class="crow"><div class="what">Ending a call</div><div class="us">Close the window: camera and microphone off, back to Home.</div><div class="them">Close a tab and hope it let go of the camera.</div></div>
+      <div class="crow"><div class="what">Other links</div><div class="us">Open in your default browser, so the call stays in Carson.</div><div class="them">Replace the page you were on.</div></div>
+    </div>
+    <div class="same">
+      <h3>Exactly the same, where it counts</h3>
+      <p>Carson shows Google’s own Meet, signed in to your own Google account. Your meetings, invitations, chat and settings are the same ones, because they live with Google, not with us.</p>
+    </div>
+    <p class="tradeoff"><b>Worth knowing:</b> Carson is Mac only (Apple Silicon, macOS 13 or later) and doesn’t run browser extensions. It styles the window around a call, not Google’s own in-call controls, which stay as Google made them.</p>
+  </div>
+</section>
+
+<section id="privacy">
+  <div class="wrap">
+    <div class="head center" style="text-align:center">
+      <div class="kicker">Privacy</div>
+      <h2>Your calls stay yours.</h2>
+      <p>Carson has no account, no ads and no tracking of its own. Here is what it does with your data.</p>
+    </div>
+    <div class="bento">
+      <div class="tile s2"><h3>You sign in with Google</h3><p>On Google’s own sign-in page, inside the app. Carson never asks for, shows or stores your password.</p></div>
+      <div class="tile s2"><h3>It talks to Google</h3><p>Your calls run on Google’s service, under Google’s privacy policy and your organization’s rules. Carson changes how it looks and feels on your Mac, not who runs it.</p></div>
+      <div class="tile s2"><h3>No analytics</h3><p>There is no analytics, advertising or tracking code in the app.</p></div>
+      <div class="tile s3"><h3>What it remembers stays on your Mac</h3><p>Your recent meetings, and the name and photo shown in the sidebar, are kept in the app’s own storage on your Mac. None of it is sent anywhere, and you can clear it by signing out or clearing recents.</p></div>
+      <div class="tile s3"><h3>Camera and microphone are yours to allow</h3><p>macOS asks before Carson can use them, and they switch off when you close the call’s window.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="roadmap">
+  <div class="wrap">
+    <div class="head center" style="text-align:center">
+      <div class="kicker">Roadmap</div>
+      <h2>What’s coming.</h2>
+      <p>This is the plan today. There are no dates, and it changes with what people tell us.</p>
+    </div>
+    <div class="devices">
+      <div class="device"><h3>Now <span class="tag r">In progress</span></h3><p>What’s being worked on.</p><ul><li>A private beta with a few friends</li><li>Testing long calls and screen sharing</li></ul></div>
+      <div class="device"><h3>Up next <span class="tag">Planned</span></h3><p>Lined up after that.</p><ul><li>A signed and notarized build</li><li>Automatic updates</li><li>Joining upcoming meetings from the home screen</li></ul></div>
+      <div class="device"><h3>On the radar <span class="tag">Exploring</span></h3><p>Ideas we like. No promises yet.</p><ul><li>A menu bar icon for a quick join</li><li>Meeting-start reminders</li><li>A matching home for your other Google apps, in WorkSuite</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<div class="final" id="download">
+  <div class="wrap">
+    <img class="mark" src="icon.png" alt="">
+    <h2>Meet in the middle.</h2>
+    <p>Carson is in a private beta for Mac. If a friend sent you here, ask them for the installer.</p>
+    <div class="cta"><span class="tag r" style="font-size:14px;padding:11px 22px">Private beta · invite only</span></div>
+    <p class="fine">macOS 13 or later · Apple Silicon</p>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>Carson is an independent app and is not affiliated with, endorsed by or sponsored by Google. Google Meet and Google Calendar are trademarks of Google LLC. You sign in with your own account, so Google’s terms and your organization’s policies still apply to you. Carson only talks to Google.</p>
+    <p>Named for the Rachel Carson Bridge in Pittsburgh: a place to meet in the middle.</p>
+    <p>© 2026 Carson</p>
+  </div>
+</footer>
+</body>
+</html>

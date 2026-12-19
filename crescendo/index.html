@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crescendo — Play it again.</title>
+<link rel="canonical" href="https://jaxonashton.github.io/apps/crescendo/">
+<meta name="description" content="Crescendo is a beautiful player for YouTube Music on Mac, now in private beta. iPhone and iPad are on the way.">
+<style>
+  @font-face { font-family: "Lato"; font-weight: 400; src: url(fonts/Lato-Regular.ttf); }
+  @font-face { font-family: "Lato"; font-weight: 700; src: url(fonts/Lato-Bold.ttf); }
+  @font-face { font-family: "Lato"; font-weight: 900; src: url(fonts/Lato-Black.ttf); }
+  :root {
+    --red: #FF0033; --ember: #FF5A75; --stage: #0B0B0C; --panel: #121212; --elevated: #1F1F1F;
+    --text: #fff; --sub: #A7A7A7; --muted: #6A6A6A;
+    --font: "Lato", -apple-system, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; background: var(--stage); color: var(--text); font: 17px/1.6 var(--font); overflow-x: hidden; }
+  a { color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+  h1, h2, h3 { margin: 0; font-weight: 900; letter-spacing: -.03em; line-height: 1.05; }
+  p { margin: 0; color: var(--sub); }
+
+  /* nav */
+  .nav { position: absolute; top: 0; left: 0; right: 0; z-index: 5; }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 84px; }
+  .nav img { height: 44px; display: block; margin-left: -10px; }
+  .nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; }
+  .nav li a { text-decoration: none; color: var(--sub); font-weight: 700; font-size: 15px; }
+  .nav li a:hover { color: #fff; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; background: var(--red); color: #fff; text-decoration: none; font-weight: 900; font-size: 17px;
+    padding: 16px 30px; border-radius: 999px; box-shadow: 0 10px 40px -8px rgba(255,0,51,.6); }
+  .btn:hover { background: #ff1f48; }
+  .btn.ghost { background: transparent; box-shadow: inset 0 0 0 2px #2c2c2e; color: #fff; }
+  .btn.sm { padding: 10px 20px; font-size: 14px; }
+
+  /* hero */
+  .hero { position: relative; padding: 170px 0 0; text-align: center;
+    background: radial-gradient(900px 520px at 50% 0%, rgba(255,0,51,.30), transparent 70%), radial-gradient(700px 420px at 85% 55%, rgba(255,90,117,.10), transparent 70%); }
+  .eyebrow { display: inline-block; font-size: 13px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; color: var(--ember); margin-bottom: 22px; }
+  .hero h1 { font-size: 112px; letter-spacing: -.045em; }
+  .hero h1 em { font-style: normal; background: linear-gradient(90deg, #ff5a75, #ff0033); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero .lede { font-size: 22px; max-width: 640px; margin: 26px auto 0; color: #c9c9c9; }
+  .cta { display: flex; gap: 14px; justify-content: center; margin-top: 38px; flex-wrap: wrap; }
+  .fine { font-size: 14px; color: var(--muted); margin-top: 18px; }
+
+  /* app mock */
+  .stage { margin: 72px auto 0; max-width: 1040px; position: relative; }
+  .stage::after { content: ""; position: absolute; inset: auto 0 -2px 0; height: 160px; background: linear-gradient(transparent, var(--stage)); pointer-events: none; }
+  .shot-stage::after { display: none; }
+  .hero { padding-bottom: 96px; }
+  .shot { display: block; width: 100%; height: auto; filter: drop-shadow(0 50px 90px rgba(255,0,51,.32)) drop-shadow(0 0 1px rgba(255,255,255,.18)); }
+  .win { border-radius: 16px 16px 0 0; background: #0d0d0e; box-shadow: 0 40px 120px -20px rgba(255,0,51,.35), 0 0 0 1px #2a2a2c; overflow: hidden; text-align: left; }
+  .bar { height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 16px; background: #151517; }
+  .bar i { width: 12px; height: 12px; border-radius: 50%; background: #3a3a3c; display: block; }
+  .app { display: grid; grid-template-columns: 220px 1fr; height: 470px; }
+  .side { background: #000; padding: 18px 14px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 700; color: var(--sub); }
+  .side b { color: #fff; padding: 8px 10px; }
+  .side span { padding: 8px 10px; border-radius: 8px; display: flex; gap: 10px; align-items: center; }
+  .side span.on { background: var(--elevated); color: #fff; }
+  .side span::before { content: ""; width: 26px; height: 26px; border-radius: 6px; background: linear-gradient(140deg, var(--c1), var(--c2)); flex: none; }
+  .side hr { border: 0; height: 1px; background: #1f1f1f; margin: 10px 0; width: 100%; }
+  .main { padding: 26px 28px; background: linear-gradient(#2a0a12, #0d0d0e 260px); overflow: hidden; }
+  .main h3 { font-size: 26px; letter-spacing: -.02em; }
+  .chips { display: flex; gap: 8px; margin: 14px 0 20px; }
+  .chips u { text-decoration: none; font-size: 12.5px; font-weight: 700; padding: 6px 14px; border-radius: 999px; background: var(--elevated); color: #ddd; }
+  .chips u.on { background: #fff; color: #000; }
+  .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .card .art { aspect-ratio: 1; border-radius: 8px; background: linear-gradient(140deg, var(--c1), var(--c2)); margin-bottom: 10px; }
+  .card b { display: block; font-size: 13.5px; }
+  .card span { font-size: 12.5px; color: var(--sub); }
+  .player { position: absolute; left: 0; right: 0; bottom: 0; height: 74px; background: #000; border-top: 1px solid #1c1c1e; display: grid; grid-template-columns: 1fr 1.2fr 1fr; align-items: center; padding: 0 20px; z-index: 2; text-align: left; }
+  .np { display: flex; gap: 12px; align-items: center; }
+  .np .art { width: 46px; height: 46px; border-radius: 6px; background: linear-gradient(140deg, var(--ember), #4a0b19); }
+  .np b { display: block; font-size: 14px; line-height: 1.2; } .np span { font-size: 12px; color: var(--sub); }
+  .ctl { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .ctl .row { display: flex; align-items: center; gap: 22px; }
+  .ctl .play { width: 34px; height: 34px; border-radius: 50%; background: var(--red); display: grid; place-items: center; }
+  .ctl .play::after { content: ""; width: 11px; height: 12px; background: #fff; clip-path: polygon(0 0, 100% 50%, 0 100%); margin-left: 2px; }
+  .ctl .sk { width: 12px; height: 12px; background: #bbb; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+  .ctl .sk.l { transform: scaleX(-1); }
+  .prog { width: 100%; max-width: 380px; height: 4px; border-radius: 2px; background: #3a3a3c; position: relative; }
+  .prog::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 38%; background: var(--red); border-radius: 2px; }
+  .vol { justify-self: end; display: flex; gap: 14px; align-items: center; }
+  .vol i { display: block; width: 90px; height: 4px; border-radius: 2px; background: linear-gradient(90deg, #fff 60%, #3a3a3c 60%); }
+
+  /* sections */
+  section { padding: 120px 0 0; }
+  .kicker { font-size: 13px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; color: var(--ember); margin-bottom: 16px; }
+  .head { max-width: 720px; }
+  .head h2 { font-size: 60px; }
+  .head p { font-size: 20px; margin-top: 20px; }
+  .center { text-align: center; margin-left: auto; margin-right: auto; }
+
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .panel { background: var(--panel); border-radius: 24px; padding: 40px; position: relative; overflow: hidden; }
+  .panel.glow { background: radial-gradient(420px 300px at 20% 100%, rgba(255,0,51,.28), transparent 70%), var(--panel); }
+
+  .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 56px; }
+  .pillar { background: var(--panel); border-radius: 20px; padding: 32px; }
+  .pillar .n { font-size: 14px; font-weight: 900; color: var(--red); letter-spacing: .1em; }
+  .pillar h3 { font-size: 26px; margin: 14px 0 10px; letter-spacing: -.02em; }
+  .pillar p { font-size: 16px; }
+
+  .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; margin-top: 56px; }
+  .tile { background: var(--panel); border-radius: 20px; padding: 28px; overflow: hidden; position: relative; }
+  .tile h3 { font-size: 22px; letter-spacing: -.02em; margin-bottom: 8px; }
+  .tile p { font-size: 15.5px; }
+  .s2 { grid-column: span 2; } .s3 { grid-column: span 3; } .s4 { grid-column: span 4; } .s6 { grid-column: span 6; }
+  .tag { display: inline-block; vertical-align: middle; font-size: 10px; letter-spacing: .07em; text-transform: uppercase; font-weight: 900; padding: 3px 8px; border-radius: 999px; background: var(--elevated); color: var(--sub); margin-left: 6px; }
+  .tag.r { background: rgba(255,0,51,.16); color: var(--ember); }
+
+  .eq { display: flex; align-items: flex-end; gap: 12px; height: 110px; margin-top: 22px; }
+  .eq i { flex: 1; height: 100%; background: var(--elevated); border-radius: 7px; display: block; position: relative; }
+  .eq i::after { content: ""; position: absolute; left: -3px; right: -3px; height: 10px; border-radius: 5px; background: var(--red); bottom: var(--p); }
+  .dots { display: flex; gap: 12px; margin-top: 22px; }
+  .dots i { width: 38px; height: 38px; border-radius: 50%; display: block; box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); }
+  .dots i:first-child { outline: 2px solid #fff; outline-offset: 3px; }
+  .seg { display: flex; gap: 8px; margin-top: 22px; flex-wrap: wrap; }
+  .seg u { text-decoration: none; font-size: 14px; font-weight: 900; padding: 9px 18px; border-radius: 999px; background: var(--elevated); color: var(--sub); }
+  .seg u.on { background: var(--red); color: #fff; }
+  .marq { margin-top: 22px; font-size: 30px; font-weight: 900; letter-spacing: -.03em; white-space: nowrap; overflow: hidden;
+    -webkit-mask: linear-gradient(90deg, #000 70%, transparent); mask: linear-gradient(90deg, #000 70%, transparent); }
+  .mini { margin: 22px auto 0; width: 270px; border-radius: 14px; background: #000; box-shadow: 0 0 0 1px #2a2a2c, 0 24px 60px -16px rgba(255,0,51,.4); padding: 12px; display: grid; grid-template-columns: 52px 1fr; gap: 12px; align-items: center; }
+  .mini .art { width: 52px; height: 52px; border-radius: 8px; background: linear-gradient(140deg, var(--ember), #4a0b19); }
+  .mini b { display: block; font-size: 14px; } .mini span { font-size: 12px; color: var(--sub); }
+  .mini .row { grid-column: 1 / -1; display: flex; justify-content: center; align-items: center; gap: 20px; }
+  .mini .play { width: 30px; height: 30px; border-radius: 50%; background: var(--red); }
+  .mini .sk { width: 11px; height: 11px; background: #bbb; clip-path: polygon(0 0, 100% 50%, 0 100%); } .mini .sk.l { transform: scaleX(-1); }
+
+  /* devices */
+  .devices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 56px; }
+  .device { background: var(--panel); border-radius: 20px; padding: 32px; }
+  .device h3 { font-size: 28px; letter-spacing: -.02em; margin-bottom: 10px; }
+  .device ul { margin: 16px 0 0; padding: 0; list-style: none; }
+  .device li { color: var(--sub); font-size: 15.5px; padding: 6px 0 6px 22px; position: relative; }
+  .device li::before { content: ""; position: absolute; left: 0; top: 14px; width: 10px; height: 10px; border-radius: 50%; background: var(--red); }
+
+  /* final cta */
+  .final { margin-top: 60px; padding: 80px 0 100px; text-align: center;
+    background: radial-gradient(800px 420px at 50% 100%, rgba(255,0,51,.38), transparent 70%); }
+  .final .mark { height: 110px; margin: 0 auto 26px; display: block; }
+  .final h2 { font-size: 84px; letter-spacing: -.045em; }
+  .final p { font-size: 20px; margin: 20px auto 0; max-width: 520px; }
+  footer { border-top: 1px solid #1c1c1e; padding: 32px 0 48px; font-size: 13.5px; color: var(--muted); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  footer p { color: var(--muted); max-width: 70ch; }
+
+  /* comparison */
+  .cmpwrap { margin-top: 48px; overflow-x: auto; border-radius: 24px; background: var(--panel); }
+  .cmp { width: 100%; min-width: 820px; border-collapse: collapse; font-size: 15px; }
+  .cmp th, .cmp td { text-align: left; vertical-align: top; padding: 16px 22px; border-bottom: 1px solid #1f1f1f; color: var(--sub); line-height: 1.45; }
+  .cmp thead th { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--sub); font-weight: 900; padding-top: 24px; }
+  .cmp thead th.us { color: var(--ember); }
+  .cmp tbody th { color: #fff; font-weight: 700; width: 22%; }
+  .cmp td.us { background: rgba(255,0,51,.07); color: #fff; }
+  .cmp tr:last-child th, .cmp tr:last-child td { border-bottom: 0; }
+  .cmp .yes { color: var(--ember); font-weight: 900; }
+  .cmp .na { color: var(--muted); }
+  .cmpnote { font-size: 13.5px; color: var(--muted); margin-top: 18px; max-width: 80ch; }
+
+  @media screen and (max-width: 900px) {
+    .hero h1 { font-size: 64px; } .head h2 { font-size: 40px; } .final h2 { font-size: 52px; }
+    .split, .pillars, .devices { grid-template-columns: 1fr; }
+    .bento { grid-template-columns: 1fr; } .s2, .s3, .s4, .s6 { grid-column: auto; }
+    .app { grid-template-columns: 1fr; } .side { display: none; } .cards { grid-template-columns: repeat(2, 1fr); }
+    .nav ul { display: none; }
+  }
+  @media print { .btn, .win, .mini { box-shadow: none !important; } .btn.ghost { box-shadow: inset 0 0 0 2px #2c2c2e !important; } .win, .mini { outline: 1px solid #2a2a2c; } }
+</style>
+</head>
+<body>
+
+<div class="nav"><div class="wrap">
+  <img src="crescendo-lockup-mono-white.png" alt="crescendo">
+  <ul><li><a href="#why">Why Crescendo</a></li><li><a href="#features">Features</a></li><li><a href="#different">Compare</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#everywhere">Devices</a></li><li><a href="#roadmap">Roadmap</a></li></ul>
+  <a class="btn sm" href="#download">Private beta</a>
+</div></div>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">YouTube Music, beautifully played</span>
+    <h1>Play it <em>again.</em></h1>
+    <p class="lede">Crescendo is a fast, good-looking player for YouTube Music on your Mac, with iPhone and iPad on the way. A calm dark stage, one red light, and your music front and centre.</p>
+    <div class="cta">
+      <a class="btn" href="#download">Join the private beta</a>
+      <a class="btn ghost" href="#features">See what’s inside</a>
+    </div>
+    <p class="fine">macOS 13 or later · Apple Silicon · Sign in with your own Google account</p>
+
+    <div class="stage shot-stage">
+      <img class="shot" src="crescendo-home.png" width="2000" height="1343" alt="Crescendo on a Mac: a greeting, suggested playlists with cover art, the library down the left and the now-playing panel on the right.">
+    </div>
+  </div>
+</header>
+
+<section id="why">
+  <div class="wrap">
+    <div class="head center" style="text-align:center">
+      <div class="kicker">Why Crescendo</div>
+      <h2>The music, and nothing in its way.</h2>
+      <p>All of YouTube Music, in an app designed around listening.</p>
+    </div>
+    <div class="pillars">
+      <div class="pillar"><div class="n">01</div><h3>Made for listening</h3><p>A clean library on the left, your music in the middle, one red play button. Everything you need and nothing you don’t.</p></div>
+      <div class="pillar"><div class="n">02</div><h3>All of YouTube Music</h3><p>Your playlists, your history, your recommendations. Sign in with your own Google account and it’s all already there.</p></div>
+      <div class="pillar"><div class="n">03</div><h3>Yours to tune</h3><p>Light, Dark or System. Five accent colours, or any you can type a hex code for. A ten-band equalizer that remembers each speaker, and your choice of streaming quality.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="head">
+      <div class="kicker">Features</div>
+      <h2>Small touches that add up.</h2>
+    </div>
+    <div class="bento">
+      <div class="tile s4 panel glow" style="padding:32px"><h3>Your library, your way</h3><p style="max-width:48ch">Collapse the library to a slim icon rail, or open it into a wide grid of playlists, artists and albums. Pin your favourites to the top of the sidebar and the top bar, and they’re always one click away.</p></div>
+      <div class="tile s2"><h3>Says hello <span class="tag r">New</span></h3><p>“Good evening, Sam. Let’s jam!” A greeting that follows the time of day and learns what you play, and when. It all stays on your Mac.</p></div>
+
+      <div class="tile s4"><h3>A real equalizer <span class="tag">Mac</span> <span class="tag r">New</span></h3><p style="max-width:52ch">Ten bands, 32&nbsp;Hz to 16&nbsp;kHz, with presets. It remembers a sound for each speaker, pair of headphones or AirPlay device, and switches when you do. Volume leveling keeps loud and quiet songs at the same level.</p>
+        <div class="eq"><i style="--p:55%"></i><i style="--p:70%"></i><i style="--p:62%"></i><i style="--p:45%"></i><i style="--p:40%"></i><i style="--p:48%"></i><i style="--p:58%"></i><i style="--p:68%"></i><i style="--p:74%"></i><i style="--p:72%"></i></div></div>
+      <div class="tile s2"><h3>Make it yours</h3><p>Light, Dark or System, with five accent colours or any colour you can type a hex code for.</p>
+        <div class="dots"><i style="background:#ff0033"></i><i style="background:#1ed760"></i><i style="background:#fa243c"></i><i style="background:#ff5500"></i><i style="background:#3668ff"></i></div></div>
+
+      <div class="tile s3"><h3>Mini player <span class="tag">Mac</span></h3><p>A small floating player. Open it and the main window steps aside; close it and the window returns.</p>
+        <div class="mini"><div class="art"></div><div><b>Build It Up</b><span>The Quiet Hours</span></div><div class="row"><i class="sk l"></i><i class="play"></i><i class="sk"></i></div></div></div>
+      <div class="tile s3"><h3>Long titles, never cut off</h3><p>A song or artist wider than its space drifts slowly to the end and back, instead of ending in an ellipsis.</p>
+        <div class="marq">The Very Long and Wonderful Title of a Song You Love …</div></div>
+
+      <div class="tile s2"><h3>Always in reach <span class="tag">Mac</span></h3><p>Now-playing in the menu bar, and a Dock menu with play, skip, shuffle and repeat.</p></div>
+      <div class="tile s2"><h3>AirPlay</h3><p>Send the sound to a HomePod or any speaker. The icon lights up in your accent colour so you always know where it’s playing.</p></div>
+      <div class="tile s2"><h3>Streaming quality</h3><p>Auto, Low, Normal or High, so you can choose between sound and data.</p>
+        <div class="seg"><u>Auto</u><u>Low</u><u>Normal</u><u class="on">High</u></div></div>
+
+      <div class="tile s2"><h3>A quick welcome tour <span class="tag r">New</span></h3><p>It opens the first time you launch, and any time from Help › Welcome Tour. Turn the sound on for the intro.</p></div>
+      <div class="tile s2"><h3>Bring your playlists</h3><p>Moving over? Import playlists from a Spotify export into YouTube Music.</p></div>
+      <div class="tile s2"><h3>Keeps itself up to date <span class="tag r">New</span></h3><p>Crescendo checks for new builds once a day and offers to install them. Or choose Check for Updates… whenever you like.</p></div>
+
+      <div class="tile s3"><h3>Listening stats <span class="tag r">New</span></h3><p>Your top artists and songs, how long you’ve listened, and the times of day you play most, for the last week, month, year or all time. It’s counted on your Mac only, and you can switch it off or reset it any time in Settings.</p></div>
+      <div class="tile s3"><h3>Report it in one click <span class="tag r">New</span></h3><p>Help › Report an Issue… prepares a message with a short log. It never includes your account name or email, cookies, or what you listen to.</p></div>
+      <div class="tile s6"><h3>Widgets, Handoff, CarPlay and Siri <span class="tag">Coming later</span></h3><p>Now-playing widgets, continue listening on another device, and hands-free control are built and waiting on a signed build.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="different">
+  <div class="wrap">
+    <div class="head center" style="text-align:center">
+      <div class="kicker">What makes us different</div>
+      <h2>Made for the Mac. Kept simple.</h2>
+      <p>Google has no desktop app for YouTube Music, so there are a few ways to listen on a computer. Here is how Crescendo compares with the YouTube Music website and with Cellar, another desktop app. Cellar does some things we don’t, and we say so below.</p>
+    </div>
+    <div class="cmpwrap">
+      <table class="cmp">
+        <thead><tr><th></th><th class="us">Crescendo</th><th>Cellar</th><th>YouTube Music website</th></tr></thead>
+        <tbody>
+          <tr><th>Desktop app</th><td class="us">A native Mac app, written in Swift</td><td>An app for macOS (Apple Silicon), Windows and Linux</td><td class="na">No official desktop app. A browser tab, or the site saved as a web app</td></tr>
+          <tr><th>Equalizer</th><td class="us"><span class="yes">Yes.</span> Ten bands, remembered for each speaker or output, with volume leveling</td><td class="na">No equalizer listed. It does list volume normalization</td><td class="na">No</td></tr>
+          <tr><th>Look and feel</th><td class="us"><span class="yes">Yes.</span> A Spotify-style layout, Light, Dark or System, and any accent colour you can type a hex code for</td><td class="na">Not listed</td><td class="na">One design</td></tr>
+          <tr><th>On your Mac</th><td class="us"><span class="yes">Yes.</span> Menu-bar controls, a Dock menu and a mini player that floats above other windows</td><td>A mini player that stays on top</td><td class="na">A player bar inside the tab</td></tr>
+          <tr><th>Bring your Spotify playlists</th><td class="us"><span class="yes">Yes.</span> Built-in import</td><td class="na">Not listed</td><td class="na">No</td></tr>
+          <tr><th>Listening stats</th><td class="us"><span class="yes">Yes.</span> Kept on your Mac only, with a switch to turn them off</td><td>Yes. A profile with streaks and badges</td><td class="na">A yearly Recap</td></tr>
+          <tr><th>Your data</th><td class="us">Talks to YouTube Music and Google, plus a daily update check. No server of our own sees your session, and there’s no analytics code</td><td>Its privacy policy says part of your YouTube Music session is sent to its server to find playable streams, and that it collects pseudonymous usage statistics</td><td class="na">Google’s service, under Google’s privacy policy</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="panel glow" style="margin-top:28px;padding:48px 40px;text-align:center">
+      <div class="kicker">Mac first, on purpose</div>
+      <h2 style="font-size:clamp(34px,6vw,56px);max-width:18ch;margin:0 auto">We don’t need to be everywhere.</h2>
+      <p style="max-width:62ch;margin:22px auto 0;font-size:19px;color:#c9c9c9">Crescendo does one platform and does it well. It’s a native Mac app, so it follows your Mac’s appearance, lives in your menu bar and Dock, and shapes its sound with the Mac’s own audio system. We’d rather get every detail right on the Mac than run the same app on everything.</p>
+    </div>
+    <div class="bento" style="margin-top:28px">
+      <div class="tile s3"><h3>Where Cellar goes further</h3><p>Cellar covers more ground: Windows and Linux, Discord rich presence, Last.fm scrobbling, playlist folders, a Release Radar, AutoMix, crossfade and gapless playback, Listening Parties, friends, a command palette, and phone apps in testing. Some of these are on our roadmap. If you need them now, or you’re not on a Mac, Cellar is the better choice.</p></div>
+      <div class="tile s3"><h3>What stays the same everywhere</h3><p>All three are YouTube Music, signed in with your own Google account, so your library and playlists are the same. Free accounts play ads and Premium removes them in all three. Crescendo is Mac-only and in private beta, so it isn’t for everyone yet.</p></div>
+    </div>
+    <p class="cmpnote">Compared on 17 December 2026, using each product’s public website and, for Cellar, its privacy policy. “Not listed” means we couldn’t find the feature on Cellar’s site, not that it doesn’t exist. Cellar and Crescendo are independent projects and neither is affiliated with Google or YouTube.</p>
+  </div>
+</section>
+
+<section id="privacy">
+  <div class="wrap">
+    <div class="head center" style="text-align:center">
+      <div class="kicker">Privacy</div>
+      <h2>Your music stays yours.</h2>
+      <p>Crescendo has no account, no ads and no tracking of its own. Here is exactly what it does with your data.</p>
+    </div>
+    <div class="bento">
+      <div class="tile s2"><h3>You sign in with Google</h3><p>On Google’s own sign-in page, inside the app. Crescendo has no account system and never asks for, shows or stores your password.</p></div>
+      <div class="tile s2"><h3>It talks to very few places</h3><p>YouTube Music and Google, for your music, sign-in and cover art, plus a once-a-day check of our update server. There is no analytics, advertising or tracking code in the app.</p></div>
+      <div class="tile s2"><h3>YouTube Music is still YouTube Music</h3><p>Your listening still happens on Google’s service, under Google’s privacy policy. Crescendo changes how it looks and feels, not who runs it.</p></div>
+
+      <div class="tile s2"><h3>What it remembers stays on your Mac</h3><p>Your settings, pinned playlists, listening stats, and what the greeting learns about what you play and when are kept in the app’s own storage on your Mac. None of it is sent anywhere, and the stats can be switched off or reset in Settings.</p></div>
+      <div class="tile s2"><h3>The equalizer doesn’t record</h3><p>The first time you turn it on, macOS asks for System Audio Recording. Crescendo uses it only to shape its own sound. Nothing is saved or sent, and if you say no, the equalizer simply stays off.</p></div>
+      <div class="tile s2"><h3>Update checks are plain</h3><p>Once a day Crescendo fetches a small file to see if there’s a new build. Like any web request, the server sees your IP address and the app’s version. Crescendo sends no profile of you or your Mac.</p></div>
+
+      <div class="tile s6 panel" style="padding:32px"><h3>Reports are yours to read first</h3><p style="max-width:70ch">Help › Report an Issue… puts together a short text file: the app and macOS versions, your Mac model, display sizes, the app’s settings and a log of recent activity. It never includes your account name or email, cookies, sign-in details or what you listen to, and anything that looks like an email address or a token is removed again when the file is written. It opens as a message in your mail app, so you can read all of it, and nothing is sent until you press Send.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="roadmap">
+  <div class="wrap">
+    <div class="head center" style="text-align:center">
+      <div class="kicker">Roadmap</div>
+      <h2>What’s coming.</h2>
+      <p>Crescendo is in private beta with a small group of testers. This is the plan today. There are no dates, and it changes with what people tell us.</p>
+    </div>
+    <div class="devices">
+      <div class="device"><h3>Now <span class="tag r">In progress</span></h3><p>What’s being worked on this month.</p><ul><li>Support for YouTube’s newer player layout, so skip, AirPlay and the mini player work for everyone</li><li>Fixes from private-beta feedback</li></ul></div>
+      <div class="device"><h3>Up next <span class="tag">Planned</span></h3><p>Lined up once the current fixes land.</p><ul><li>Release Radar: new albums and singles from the artists you follow and play most</li><li>Send a report to us in one click, anonymously and only when you choose to</li></ul></div>
+      <div class="device"><h3>On the radar <span class="tag">Exploring</span></h3><p>Ideas we like. No promises yet.</p><ul><li>Discord rich presence</li><li>Last.fm scrobbling</li><li>Local playlist folders</li><li>iPhone and iPad apps</li><li>Widgets for macOS and iOS/iPadOS</li><li>Handoff, CarPlay, and Siri functionality</li><li>Apple Watch compatibility</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="everywhere">
+  <div class="wrap">
+    <div class="head center" style="text-align:center">
+      <div class="kicker">Everywhere you listen</div>
+      <h2>Mac today. iPhone and iPad next.</h2>
+      <p>One app, built natively for each device. The Mac version is in private beta now.</p>
+    </div>
+    <div class="devices">
+      <div class="device"><h3>Mac <span class="tag r">Private beta</span></h3><p>The full desktop experience.</p><ul><li>Ten-band equalizer for each output</li><li>Mini player and menu-bar now-playing</li><li>Dock menu controls</li><li>Updates itself</li></ul></div>
+      <div class="device"><h3>iPhone <span class="tag">Coming later</span></h3><p>Your library in your pocket.</p><ul><li>Home and Lock Screen widgets</li><li>Separate Wi-Fi and cellular quality</li><li>Handoff from your Mac, CarPlay and Siri</li></ul></div>
+      <div class="device"><h3>iPad <span class="tag">Coming later</span></h3><p>Room to browse.</p><ul><li>Wide library grid</li><li>Home Screen widgets</li><li>The same settings and accent colours</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<div class="final" id="download">
+  <div class="wrap">
+    <img class="mark" src="crescendo-mark.svg" alt="">
+    <h2>Turn it up.</h2>
+    <p>Crescendo is in a private beta for Mac. If a friend sent you here, ask them for the installer.</p>
+    <div class="cta"><span class="tag r" style="font-size:14px;padding:11px 22px">Private beta · invite only</span></div>
+    <p class="fine">macOS 13 or later · Apple Silicon</p>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>Crescendo is an independent app and is not affiliated with, endorsed by or sponsored by YouTube or Google. YouTube Music is a trademark of Google LLC. You sign in with your own account, so YouTube’s terms still apply to you. Apart from checking for updates, Crescendo talks only to YouTube Music and Google. It’s in private beta, and some features are still to come.</p>
+    <p>© 2026 Crescendo</p>
+  </div>
+</footer>
+</body>
+</html>
