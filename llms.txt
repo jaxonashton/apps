@@ -16,6 +16,7 @@ JFMedia's main site is https://jaxonfox.media. This page lists the apps and link
 
 - [Privacy Policy](https://jaxonashton.github.io/apps/privacy/)
 - [Terms of Service](https://jaxonashton.github.io/apps/terms/)
+- [Contact](https://jaxonashton.github.io/apps/contact/)
 
 ## Requirements
 
