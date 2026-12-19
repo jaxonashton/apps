@@ -173,6 +173,10 @@
     .tiles { grid-template-columns: 1fr; }
   }
 </style>
+<style>
+@font-face{font-family:"Lato";font-weight:400;src:url(../crescendo/fonts/Lato-Regular.ttf)}
+@font-face{font-family:"Lato";font-weight:700;src:url(../crescendo/fonts/Lato-Bold.ttf)}
+</style>
 </head>
 <body>
 <div class="nav"><div class="wrap">
@@ -339,12 +343,13 @@
   </div>
 </div>
 
-<footer>
-  <div class="wrap">
-    <p>Carson is an independent app and is not affiliated with, endorsed by or sponsored by Google. Google Meet and Google Calendar are trademarks of Google LLC. You sign in with your own account, so Google’s terms and your organization’s policies still apply to you. Carson only talks to Google.</p>
-    <p>Named for the Rachel Carson Bridge in Pittsburgh: a place to meet in the middle.</p>
-    <p>© 2026 Carson</p>
-  </div>
+<footer style="max-width:1160px;margin:0 auto;padding:28px 32px 48px;border-top:1px solid #262930;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;font:400 14px/1.5 Lato,system-ui,sans-serif;color:#A8A9B0">
+<div>© 2026 <a href="https://jaxonfox.media" style="color:#A8A9B0;text-decoration:underline;font-weight:400">JFMedia</a></div>
+<div style="display:flex;flex-wrap:wrap;gap:20px">
+<a href="https://jaxonashton.github.io/apps/privacy/" style="color:#A8A9B0;text-decoration:underline;font-weight:400">Privacy Policy</a>
+<a href="https://jaxonashton.github.io/apps/terms/" style="color:#A8A9B0;text-decoration:underline;font-weight:400">Terms of Service</a>
+</div>
+<p style="flex-basis:100%;margin:8px 0 0;max-width:900px;font:400 13px/1.6 Lato,system-ui,sans-serif;color:#A8A9B0">Apple, Mac, macOS, Safari, iPhone and iPad are trademarks of Apple Inc. Google, Gmail, Google Docs, Google Sheets, Google Slides, Google Drive, Google Meet and YouTube are trademarks of Google LLC. All other product names, logos and brands are the property of their respective owners. JFMedia is an independent developer and is not affiliated with, endorsed by or sponsored by Apple or Google. Use of these names is for identification only.</p>
 </footer>
 </body>
 </html>
