@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changelog — Crescendo</title>
+<link rel="canonical" href="https://jaxonashton.github.io/apps/crescendo/changelog">
+<meta name="description" content="What's new in Crescendo, build by build.">
+<style>
+  @font-face { font-family: "Lato"; font-weight: 400; src: url(fonts/Lato-Regular.ttf); }
+  @font-face { font-family: "Lato"; font-weight: 700; src: url(fonts/Lato-Bold.ttf); }
+  @font-face { font-family: "Lato"; font-weight: 900; src: url(fonts/Lato-Black.ttf); }
+  :root { --red: #FF0033; --ember: #FF5A75; --stage: #0B0B0C; --panel: #121212; --text: #fff; --sub: #A7A7A7; --muted: #6A6A6A;
+    --font: "Lato", -apple-system, "Helvetica Neue", Arial, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--stage); color: var(--text); font: 17px/1.6 var(--font); }
+  a { color: inherit; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 32px; }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 84px; max-width: 1120px; }
+  .nav img { height: 44px; display: block; margin-left: -10px; }
+  .nav a.back { text-decoration: none; color: var(--sub); font-weight: 700; font-size: 15px; }
+  .nav a.back:hover { color: #fff; }
+  header.top { padding: 56px 0 40px; background: radial-gradient(760px 360px at 50% -40px, rgba(255,0,51,.26), transparent 70%); text-align: center; }
+  .eyebrow { display: inline-block; font-size: 13px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; color: var(--ember); margin-bottom: 18px; }
+  h1 { margin: 0; font-weight: 900; letter-spacing: -.04em; line-height: 1.02; font-size: 72px; }
+  .lede { margin: 20px auto 0; max-width: 560px; font-size: 19px; color: #c9c9c9; }
+  ol { list-style: none; margin: 24px 0 72px; padding: 0; }
+  li.entry { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 32px; padding: 28px 0; border-top: 1px solid #1f2024; }
+  li.entry:first-child { border-top: 0; }
+  .meta .ver { font-weight: 900; font-size: 18px; letter-spacing: -.01em; }
+  .meta .date { font-size: 14px; color: var(--muted); margin-top: 2px; }
+  .meta .latest { display: inline-block; margin-top: 8px; font-size: 11px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; color: var(--ember);
+    background: rgba(255,0,51,.14); padding: 3px 9px; border-radius: 999px; }
+  .note { margin: 0; color: #d4d4d4; font-size: 18px; }
+  .foot { margin: 0 0 56px; font-size: 14px; color: var(--muted); }
+  footer { max-width: 1160px; margin: 0 auto; padding: 28px 32px 48px; border-top: 1px solid #262930; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; font: 400 14px/1.5 Lato, system-ui, sans-serif; color: #A8A9B0; }
+  footer a { color: #A8A9B0; text-decoration: underline; font-weight: 400; }
+  @media (max-width: 700px) { h1 { font-size: 48px; } li.entry { grid-template-columns: 1fr; gap: 8px; } }
+</style>
+</head>
+<body>
+<div class="nav"><div class="wrap">
+  <a href="./"><img src="crescendo-lockup-mono-white.png" alt="crescendo"></a>
+  <a class="back" href="./">Back to Crescendo</a>
+</div></div>
+<header class="top"><div class="wrap">
+  <span class="eyebrow">Changelog</span>
+  <h1>What’s new.</h1>
+  <p class="lede">Every build of Crescendo, newest first. Updates arrive on their own, so you’ll usually see these in the app before you read them here.</p>
+</div></header>
+<main class="wrap">
+<ol>
+<li class="entry"><div class="meta"><div class="ver">2026.355.868</div><div class="date">December 21, 2026</div><div class="latest">Latest</div></div><p class="note">No more stray scrollbar beside the full-screen player, the Stats page or the welcome screen.</p></li>
+<li class="entry"><div class="meta"><div class="ver">2026.355.867</div><div class="date">December 21, 2026</div></div><p class="note">The greeting on Home now arrives at a gentler pace.</p></li>
+<li class="entry"><div class="meta"><div class="ver">2026.355.866</div><div class="date">December 21, 2026</div></div><p class="note">The greeting on Home now fades in word by word, out of a soft blur.</p></li>
+<li class="entry"><div class="meta"><div class="ver">2026.355.865</div><div class="date">December 21, 2026</div></div><p class="note">Numbers on the Stats page spin into place like an odometer when it opens and when you switch periods, while the song bars grow in beside them.</p></li>
+<li class="entry"><div class="meta"><div class="ver">2026.354.862</div><div class="date">December 20, 2026</div></div><p class="note">The Stats page, the welcome screen and the full-screen player now follow your accent color.</p></li>
+<li class="entry"><div class="meta"><div class="ver">2026.354.861</div><div class="date">December 20, 2026</div></div><p class="note">A new Stats page: time listened, songs, artists and your streak, each compared with the period before, plus your top songs and artists with their covers and the hours you listen most. Open it from the chart button beside Settings, or from Window › Listening Stats (⇧⌘I).</p></li>
+<li class="entry"><div class="meta"><div class="ver">2026.354.859</div><div class="date">December 20, 2026</div></div><p class="note">A full-screen Now Playing view: the cover over a soft, blurred glow of its own colors, with the seek bar and every control. Open it from the button in the player bar or by clicking the cover in the side panel, and press Esc to close it.</p></li>
+<li class="entry"><div class="meta"><div class="ver">2026.354.858</div><div class="date">December 20, 2026</div></div><p class="note">A welcome screen for when you&#x27;re signed out, with a short look at what&#x27;s inside Crescendo. Sign in with Google, or continue without.</p></li>
+<li class="entry"><div class="meta"><div class="ver">2026.354.857</div><div class="date">December 20, 2026</div></div><p class="note">While you&#x27;re playing to an AirPlay speaker, the volume slider now dims and locks, with a note that the volume is set on the speaker.</p></li>
+<li class="entry"><div class="meta"><div class="ver">2026.352.850</div><div class="date">December 18, 2026</div></div><p class="note">Updates now come from Crescendo&#x27;s own update server and install from a disk image. This build moves earlier installs across.</p></li>
+</ol>
+<p class="foot">Crescendo is in private beta for Mac. It’s an independent project and isn’t affiliated with Google or YouTube.</p>
+</main>
+<footer>
+<div>© 2026 <a href="https://jaxonfox.media">JFMedia</a></div>
+<div style="display:flex;flex-wrap:wrap;gap:20px">
+<a href="https://jaxonashton.github.io/apps/privacy/">Privacy Policy</a>
+<a href="https://jaxonashton.github.io/apps/terms/">Terms of Service</a>
+<a href="https://jaxonashton.github.io/apps/contact/">Contact</a>
+</div>
+</footer>
+</body>
+</html>
