@@ -1,0 +1,7 @@
+# JFMedia App Studio
+# https://jaxonashton.github.io/apps/
+
+User-agent: *
+Allow: /
+
+Sitemap: https://jaxonashton.github.io/apps/sitemap.xml
