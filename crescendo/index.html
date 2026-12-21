@@ -86,6 +86,15 @@
   .vol { justify-self: end; display: flex; gap: 14px; align-items: center; }
   .vol i { display: block; width: 90px; height: 4px; border-radius: 2px; background: linear-gradient(90deg, #fff 60%, #3a3a3c 60%); }
 
+  /* stats showcase */
+  .statsplit { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.5fr); gap: 56px; align-items: center; }
+  .statsplit .head h2 { font-size: 54px; }
+  .statsplit .more { display: inline-block; margin-top: 26px; font-weight: 700; color: #fff; }
+  .statsplit .more:hover { color: var(--ember); }
+  .statshot { margin: 0; }
+  .statshot img { display: block; width: 100%; height: auto; border-radius: 18px; box-shadow: 0 40px 120px -30px rgba(255,0,51,.35), 0 0 0 1px #2a2a2c; }
+  .statshot figcaption { margin-top: 12px; font-size: 13px; color: var(--sub); }
+
   /* sections */
   section { padding: 120px 0 0; }
   .kicker { font-size: 13px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; color: var(--ember); margin-bottom: 16px; }
@@ -93,6 +102,8 @@
   .head h2 { font-size: 60px; }
   .head p { font-size: 20px; margin-top: 20px; }
   .center { text-align: center; margin-left: auto; margin-right: auto; }
+  #why .head { max-width: 920px; }
+  .head.center h2 { text-wrap: balance; }
 
   .split { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
   .panel { background: var(--panel); border-radius: 24px; padding: 40px; position: relative; overflow: hidden; }
@@ -162,6 +173,7 @@
   .cmpnote { font-size: 13.5px; color: var(--muted); margin-top: 18px; max-width: 80ch; }
 
   @media screen and (max-width: 900px) {
+    .statsplit { grid-template-columns: 1fr; gap: 32px; } .statsplit .head h2 { font-size: 40px; }
     .hero h1 { font-size: 64px; } .head h2 { font-size: 40px; } .final h2 { font-size: 52px; }
     .split, .pillars, .devices { grid-template-columns: 1fr; }
     .bento { grid-template-columns: 1fr; } .s2, .s3, .s4, .s6 { grid-column: auto; }
@@ -175,8 +187,8 @@
 
 <div class="nav"><div class="wrap">
   <img src="crescendo-lockup-mono-white.png" alt="crescendo">
-  <ul><li><a href="#why">Why Crescendo</a></li><li><a href="#features">Features</a></li><li><a href="#different">Compare</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#everywhere">Devices</a></li><li><a href="#roadmap">Roadmap</a></li></ul>
-  <a class="btn sm" href="https://tally.so/r/2jkgvL" target="_blank" rel="noopener">Join the waitlist</a>
+  <ul><li><a href="#why">Why Crescendo</a></li><li><a href="#features">Features</a></li><li><a href="#stats">Stats</a></li><li><a href="#different">Compare</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#everywhere">Devices</a></li><li><a href="#roadmap">Roadmap</a></li></ul>
+  <a class="btn sm" href="https://tally.so/r/X5Gk7g" target="_blank" rel="noopener">Join the waitlist</a>
 </div></div>
 
 <header class="hero">
@@ -185,7 +197,7 @@
     <h1>Play it <em>again.</em></h1>
     <p class="lede">Crescendo is a fast, good-looking player for YouTube Music on your Mac, with iPhone and iPad on the way. A calm dark stage, one red light, and your music front and centre.</p>
     <div class="cta">
-      <a class="btn" href="https://tally.so/r/2jkgvL" target="_blank" rel="noopener">Join the waitlist</a>
+      <a class="btn" href="https://tally.so/r/X5Gk7g" target="_blank" rel="noopener">Join the waitlist</a>
       <a class="btn ghost" href="#features">See what’s inside</a>
     </div>
     <p class="fine">macOS 13 or later · Apple Silicon · Sign in with your own Google account</p>
@@ -243,6 +255,23 @@
       <div class="tile s3"><h3>Listening stats <span class="tag r">New</span></h3><p>Your top artists and songs, how long you’ve listened, and the times of day you play most, for the last week, month, year or all time. It’s counted on your Mac only, and you can switch it off or reset it any time in Settings.</p></div>
       <div class="tile s3"><h3>Report it in one click <span class="tag r">New</span></h3><p>Help › Report an Issue… prepares a message with a short log. It never includes your account name or email, cookies, or what you listen to.</p></div>
       <div class="tile s6"><h3>Widgets, Handoff, CarPlay and Siri <span class="tag">Coming later</span></h3><p>Now-playing widgets, continue listening on another device, and hands-free control are built and waiting on a signed build.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="stats">
+  <div class="wrap">
+    <div class="statsplit">
+      <div class="head">
+        <div class="kicker">Listening stats</div>
+        <h2>Know what you actually play.</h2>
+        <p>Time listened, songs, artists and your streak, each set against the stretch before it. Under them: what’s on repeat, your top artists with their covers, and the hours you listen most.</p>
+        <p style="font-size:16px">Open it from the chart button next to Settings, or Window › Listening Stats. It’s counted on your Mac only, and you can switch it off or reset it any time.</p>
+      </div>
+      <figure class="statshot">
+        <img src="crescendo-stats.png" width="2000" height="1298" alt="Crescendo’s stats page: time listened, songs played, artists and streak for the last 30 days, a ranked list of top songs with covers, top artists, and a chart of the hours you listen." loading="lazy">
+        <figcaption>Sample listening data.</figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -337,7 +366,7 @@
     <img class="mark" src="crescendo-mark.svg" alt="">
     <h2>Turn it up.</h2>
     <p>Crescendo is in a private beta for Mac. Join the waitlist and we will email you when a spot opens up.</p>
-    <div class="cta"><a class="btn" href="https://tally.so/r/2jkgvL" target="_blank" rel="noopener">Join the waitlist</a></div>
+    <div class="cta"><a class="btn" href="https://tally.so/r/X5Gk7g" target="_blank" rel="noopener">Join the waitlist</a></div>
     <p class="fine">macOS 13 or later · Apple Silicon</p>
   </div>
 </div>
