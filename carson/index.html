@@ -29,7 +29,7 @@
     --stage: #0c0b11; --panel: #14131b; --elevated: #1e1c28;
     --text: #fff; --sub: #a9a7b8; --muted: #6d6b7c;
     --grad: linear-gradient(90deg, var(--cyan), var(--violet) 55%, var(--magenta));
-    --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+    --font: "Lato", -apple-system, "Helvetica Neue", Arial, sans-serif;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -192,6 +192,9 @@
 <style>
 @font-face{font-family:"Lato";font-weight:400;src:url(../crescendo/fonts/Lato-Regular.ttf)}
 @font-face{font-family:"Lato";font-weight:700;src:url(../crescendo/fonts/Lato-Bold.ttf)}
+@font-face{font-family:"Lato";font-weight:900;src:url(../crescendo/fonts/Lato-Black.ttf)}
+/* The drawn app windows keep the system font, as the app itself does. */
+.win,.phone{font-family:-apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif}
 </style>
 <script src="https://analytics.ahrefs.com/analytics.js" data-key="YI5WWChBziEVMXxw/VDbDQ" async></script>
 </head>
