@@ -70,7 +70,7 @@ footer a{color:#A8A9B0}
 <li>GPG for Gmail keeps your private key on your Mac and never sends your key, your email or your decrypted messages to us or anyone else.</li>
 <li>We don’t sell your data, and we don’t share it for advertising.</li>
 <li>What the Apps remember stays on your Mac. We can’t see it.</li>
-<li>The only personal information we collect is what you choose to give us when you join a private beta waitlist (see “Beta waitlist” below).</li>
+<li>The only personal information we collect is what you choose to give us when you join a private beta waitlist, and what an invite-only beta needs to let you in (see “Beta waitlist” and “Private beta access” below).</li>
 <li>Sign-in, music, documents, calls and messages are handled by Google. Google’s own privacy policy covers that.</li>
 </ul>
 
@@ -80,7 +80,7 @@ footer a{color:#A8A9B0}
 <li><strong>Crescendo:</strong> your settings, pinned playlists, greeting preferences and, if you leave it on, listening statistics such as top artists and songs and time listened. You can switch statistics off or reset them in the app.</li>
 <li><strong>WorkSuite:</strong> your settings and recently opened documents (titles and times, kept locally) and, if you turn it on, work statistics that count key presses and time inside WorkSuite’s document windows. Statistics never record what you type, document titles or activity in other apps.</li>
 <li><strong>Carson:</strong> your recent meetings, and the name and photo shown in the sidebar. You can clear them by clearing recents or signing out.</li>
-<li><strong>Hotline:</strong> your settings, recently dialed numbers, the name, email and photo shown in the sidebar, which items you marked unread (stored as scrambled codes, not names or numbers) and a diagnostic log. Signing out clears your sign-in data and recently dialed numbers.</li>
+<li><strong>Hotline:</strong> your settings, recently dialed numbers, the name, email and photo shown in the sidebar, which items you marked unread (stored as scrambled codes, not names or numbers), a diagnostic log and, in the invite-only beta, the license that shows your Mac is activated. Signing out clears your sign-in data and recently dialed numbers.</li>
 <li><strong>GPG for Gmail:</strong> the private key you paste into its settings and, only if you choose to save it, your passphrase. See the GPG for Gmail section below.</li>
 </ul>
 <p>You can remove this information by clearing it in the app, signing out, or deleting the app.</p>
@@ -94,6 +94,7 @@ footer a{color:#A8A9B0}
 <ul>
 <li>To Google and YouTube, for sign-in, content and cover art.</li>
 <li>Crescendo and WorkSuite check our update server about once a day for new versions. Like any server, it may receive technical details such as your IP address and the app version in order to respond.</li>
+<li>Hotline checks our update server about once a day for new versions. In the invite-only beta it also contacts our access server to activate your Mac, to renew its license about once a day and to download updates (see “Private beta access”).</li>
 <li>GPG for Gmail does not connect to any server of ours, and it does not check for updates. Gmail itself loads in Safari as usual, under Google’s privacy policy.</li>
 </ul>
 
@@ -121,6 +122,16 @@ footer a{color:#A8A9B0}
 <li><strong>Removing yourself.</strong> Send us a request through our <a href="https://jaxonashton.github.io/apps/contact/">Contact page</a> and we will delete your entry, including your name and email. You can also opt out of any beta email at any time.</li>
 </ul>
 
+<h2>Private beta access</h2>
+<p>Hotline’s private beta is invite-only. To run it, you activate your Mac with an invite code that is tied to your email address.</p>
+<ul>
+<li><strong>What we collect.</strong> The email address we invited; when you activate, your Mac’s name (which may include your own name), a scrambled (hashed) form of its hardware ID and the Hotline build number; and a record of when your invite was used to download or activate, including refused attempts. Your invite code is stored only in scrambled form.</li>
+<li><strong>What we don’t collect.</strong> Nothing about your Google account, calls, messages or contacts is sent to the access server.</li>
+<li><strong>Why.</strong> To give the beta only to people we invited, limit the number of Macs per invite, spot an invite that is being passed around and withdraw access when needed.</li>
+<li><strong>Who handles it.</strong> The access server and its database run on Cloudflare, and the app files are stored with Backblaze. Like any server, it receives your IP address in order to respond. These services process information for us under their own privacy policies.</li>
+<li><strong>How long we keep it.</strong> Until the Hotline beta ends, or until you ask us to delete it, which also ends your access to the beta. To ask, use our <a href="https://jaxonashton.github.io/apps/contact/">Contact page</a>.</li>
+</ul>
+
 <h2>Issue reports</h2>
 <p>If you choose to send an issue report from Crescendo, WorkSuite, Carson or Hotline, it includes diagnostic details such as the app version, macOS version, Mac model or chip, and a log. Reports are redacted to leave out account information and content such as meeting content, phone numbers, contacts and messages. You decide whether to send one, and we use reports only to find and fix problems.</p>
 
@@ -131,7 +142,7 @@ footer a{color:#A8A9B0}
 <p>The Apps and this site are not directed to children under 13, and we do not knowingly collect personal information from them. The beta waitlist is for adults.</p>
 
 <h2>Your choices and rights</h2>
-<p>Apart from beta waitlist details, we don’t hold your personal information, so there is generally nothing for us to access, correct or delete. If you joined a waitlist, or believe we hold other information about you, contact us using the details below and we will let you see it, correct it or delete it.</p>
+<p>Apart from beta waitlist and beta access details, we don’t hold your personal information, so there is generally nothing for us to access, correct or delete. If you joined a waitlist or a private beta, or believe we hold other information about you, contact us using the details below and we will let you see it, correct it or delete it.</p>
 
 <h2>Changes to this policy</h2>
 <p>If we change how the Apps handle data, we will update this page and the effective date above. A new third-party connection added to an App will be optional and described here before it ships.</p>
