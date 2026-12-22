@@ -78,6 +78,10 @@ section{padding:64px 0}
 .hero-art{flex:0 1 360px;min-width:240px}
 .hero-icon{width:100%;height:auto;display:block}
 h1{margin:0;max-width:900px;font:900 72px/1.02 Lato,system-ui,sans-serif;letter-spacing:-0.045em}
+h1 .in{display:block}
+#browser{display:inline-block;max-width:100%}
+#browser.long{font-size:.78em}
+#browser img{width:.86em;height:.86em;margin:0 .14em 0 .04em;vertical-align:-.1em;border-radius:22%}
 h1 em{font-style:normal;background:linear-gradient(90deg,#19d9ff,#8a7bff 55%,#e43fd8);-webkit-background-clip:text;background-clip:text;color:transparent}
 h2{margin:0 0 12px;font:900 40px/1.1 Lato,system-ui,sans-serif;letter-spacing:-0.03em}
 h3{margin:0 0 8px;font:700 20px/1.25 Lato,system-ui,sans-serif}
@@ -127,8 +131,8 @@ footer p{font-size:13px;color:#A8A9B0;max-width:900px;margin-top:8px}
 <section id="top" style="padding-top:56px">
 <div class="wrap hero">
 <div class="hero-text">
-<div class="eyebrow">Safari extension for Mac · Private beta</div>
-<h1>Read encrypted Gmail, <em>right in Safari.</em></h1>
+<div class="eyebrow">WebKit browser extension · Private beta</div>
+<h1 id="hero-title" aria-label="Read encrypted Gmail, right in Safari and other WebKit browsers.">Read encrypted Gmail,<span class="in" aria-hidden="true"><em>right in</em> <span id="browser"><img src="img/safari.png" alt=""><em>Safari.</em></span></span></h1>
 <p class="lede">GPG for Gmail decrypts PGP-encrypted messages in Gmail with one click. Your private key stays out of Gmail’s page, and decrypted text is always shown as plain text.</p>
 <div style="display:flex;flex-wrap:wrap;gap:12px;padding-top:8px">
 <a class="btn primary" href="https://github.com/jaxonashton/GPG-For-Gmail.safariextension/releases/latest">Download v2.0.1</a>
@@ -306,7 +310,36 @@ footer p{font-size:13px;color:#A8A9B0;max-width:900px;margin-top:8px}
 <a href="https://jaxonashton.github.io/apps/terms/" style="color:#A8A9B0;text-decoration:underline;font-weight:400">Terms of Service</a>
 <a href="https://jaxonashton.github.io/apps/contact/" style="color:#A8A9B0;text-decoration:underline;font-weight:400">Contact</a>
 </div>
-<p style="flex-basis:100%;margin:8px 0 0;max-width:900px;font:400 13px/1.6 Lato,system-ui,sans-serif;color:#A8A9B0">Apple, Mac, macOS, Safari, iPhone and iPad are trademarks of Apple Inc. Google, Gmail, Google Docs, Google Sheets, Google Slides, Google Drive, Google Meet and YouTube are trademarks of Google LLC. All other product names, logos and brands are the property of their respective owners. JFMedia is an independent developer and is not affiliated with, endorsed by or sponsored by Apple or Google. Use of these names is for identification only.</p>
+<p style="flex-basis:100%;margin:8px 0 0;max-width:900px;font:400 13px/1.6 Lato,system-ui,sans-serif;color:#A8A9B0">Apple, Mac, macOS, Safari, Safari Technology Preview, iPhone and iPad are trademarks of Apple Inc. Google, Gmail, Google Docs, Google Sheets, Google Slides, Google Drive, Google Meet and YouTube are trademarks of Google LLC. Orion is a trademark of Kagi Inc., SigmaOS is a trademark of SigmaOS, Inc., and Search is a product of Office Commun. The browser logos are trademarks of their respective companies. All other product names, logos and brands are the property of their respective owners. JFMedia is an independent developer and is not affiliated with, endorsed by or sponsored by Apple, Google, Kagi, SigmaOS or Office Commun. Use of these names is for identification only.</p>
 </footer>
+<script>
+(function () {
+  var list = [["Safari","safari"],["Safari Technology Preview","safari-technology-preview"],["Search","search"],["SigmaOS","sigmaos"],["Orion","orion"]];
+  var title = document.getElementById("hero-title"), el = document.getElementById("browser");
+  var img = el.querySelector("img"), name = el.querySelector("em"), i = 0;
+  function show(n) { img.src = "img/" + list[n][1] + ".png"; name.textContent = list[n][0] + "."; el.classList.toggle("long", list[n][0].length > 12); }
+  // Hold the headline at the height of its longest name, so the page below never jumps.
+  function reserve() {
+    title.style.minHeight = "";
+    var tallest = 0;
+    list.forEach(function (_, n) { show(n); tallest = Math.max(tallest, title.offsetHeight); });
+    show(i);
+    title.style.minHeight = tallest + "px";
+  }
+  list.forEach(function (b) { new Image().src = "img/" + b[1] + ".png"; });
+  document.fonts.ready.then(reserve);
+  addEventListener("resize", reserve);
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !el.animate) return;
+  function spin() {
+    if (document.hidden) return setTimeout(spin, 1800);
+    el.animate([{ transform: "rotateX(0deg)" }, { transform: "rotateX(90deg)" }], { duration: 260, easing: "ease-in", fill: "forwards" }).onfinish = function () {
+      i = (i + 1) % list.length;
+      show(i);
+      el.animate([{ transform: "rotateX(-90deg)" }, { transform: "rotateX(0deg)" }], { duration: 340, easing: "cubic-bezier(.2,.9,.3,1.4)", fill: "forwards" }).onfinish = function () { setTimeout(spin, 1800); };
+    };
+  }
+  setTimeout(spin, 1800);
+})();
+</script>
 </body>
 </html>
