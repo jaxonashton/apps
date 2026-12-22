@@ -48,11 +48,16 @@
   .meta .date { font-size: 14px; color: var(--muted); margin-top: 2px; }
   .meta .latest { display: inline-block; margin-top: 8px; font-size: 11px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; color: var(--ember);
     background: rgba(255,0,51,.14); padding: 3px 9px; border-radius: 999px; }
-  .note { margin: 0; color: #d4d4d4; font-size: 18px; }
+  .items { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .items li { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 14px; align-items: baseline; color: #d4d4d4; font-size: 18px; }
+  .tag { justify-self: start; font-size: 11px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; }
+  .tag.new { color: #ff5a75; background: rgba(255,0,51,.16); }
+  .tag.improved { color: #c9c9c9; background: #1f1f22; }
+  .tag.fixed { color: #9fd8b0; background: rgba(60,180,100,.16); }
   .foot { margin: 0 0 56px; font-size: 14px; color: var(--muted); }
   footer { max-width: 1160px; margin: 0 auto; padding: 28px 32px 48px; border-top: 1px solid #262930; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; font: 400 14px/1.5 Lato, system-ui, sans-serif; color: #A8A9B0; }
   footer a { color: #A8A9B0; text-decoration: underline; font-weight: 400; }
-  @media (max-width: 700px) { h1 { font-size: 48px; } li.entry { grid-template-columns: 1fr; gap: 8px; } }
+  @media (max-width: 700px) { h1 { font-size: 48px; } li.entry { grid-template-columns: 1fr; gap: 8px; } .items li { grid-template-columns: 1fr; gap: 4px; } }
 </style>
 <script src="https://analytics.ahrefs.com/analytics.js" data-key="YI5WWChBziEVMXxw/VDbDQ" async></script>
 </head>
@@ -64,20 +69,28 @@
 <header class="top"><div class="wrap">
   <span class="eyebrow">Changelog</span>
   <h1>What’s new.</h1>
-  <p class="lede">Every build of Crescendo, newest first. Updates arrive on their own, so you’ll usually see these in the app before you read them here.</p>
+  <p class="lede">Every build of Crescendo, newest first, with what’s new, what’s better and what we’ve fixed. Updates arrive on their own, so you’ll usually see these in the app before you read them here.</p>
 </div></header>
 <main class="wrap">
 <ol>
-<li class="entry"><div class="meta"><div class="ver">2026.355.868</div><div class="date">December 21, 2026</div><div class="latest">Latest</div></div><p class="note">No more stray scrollbar beside the full-screen player, the Stats page or the welcome screen.</p></li>
-<li class="entry"><div class="meta"><div class="ver">2026.355.867</div><div class="date">December 21, 2026</div></div><p class="note">The greeting on Home now arrives at a gentler pace.</p></li>
-<li class="entry"><div class="meta"><div class="ver">2026.355.866</div><div class="date">December 21, 2026</div></div><p class="note">The greeting on Home now fades in word by word, out of a soft blur.</p></li>
-<li class="entry"><div class="meta"><div class="ver">2026.355.865</div><div class="date">December 21, 2026</div></div><p class="note">Numbers on the Stats page spin into place like an odometer when it opens and when you switch periods, while the song bars grow in beside them.</p></li>
-<li class="entry"><div class="meta"><div class="ver">2026.354.862</div><div class="date">December 20, 2026</div></div><p class="note">The Stats page, the welcome screen and the full-screen player now follow your accent color.</p></li>
-<li class="entry"><div class="meta"><div class="ver">2026.354.861</div><div class="date">December 20, 2026</div></div><p class="note">A new Stats page: time listened, songs, artists and your streak, each compared with the period before, plus your top songs and artists with their covers and the hours you listen most. Open it from the chart button beside Settings, or from Window › Listening Stats (⇧⌘I).</p></li>
-<li class="entry"><div class="meta"><div class="ver">2026.354.859</div><div class="date">December 20, 2026</div></div><p class="note">A full-screen Now Playing view: the cover over a soft, blurred glow of its own colors, with the seek bar and every control. Open it from the button in the player bar or by clicking the cover in the side panel, and press Esc to close it.</p></li>
-<li class="entry"><div class="meta"><div class="ver">2026.354.858</div><div class="date">December 20, 2026</div></div><p class="note">A welcome screen for when you&#x27;re signed out, with a short look at what&#x27;s inside Crescendo. Sign in with Google, or continue without.</p></li>
-<li class="entry"><div class="meta"><div class="ver">2026.354.857</div><div class="date">December 20, 2026</div></div><p class="note">While you&#x27;re playing to an AirPlay speaker, the volume slider now dims and locks, with a note that the volume is set on the speaker.</p></li>
-<li class="entry"><div class="meta"><div class="ver">2026.352.850</div><div class="date">December 18, 2026</div></div><p class="note">Updates now come from Crescendo&#x27;s own update server and install from a disk image. This build moves earlier installs across.</p></li>
+<li class="entry"><div class="meta"><div class="ver">2026.355.868</div><div class="date">December 21, 2026</div><div class="latest">Latest</div></div><ul class="items"><li><span class="tag fixed">Fixed</span><span class="txt">No more stray scrollbar beside the full-screen player, the Stats page or the welcome screen.</span></li></ul></li>
+<li class="entry"><div class="meta"><div class="ver">2026.355.867</div><div class="date">December 21, 2026</div></div><ul class="items"><li><span class="tag improved">Improved</span><span class="txt">The greeting on Home now arrives at a gentler pace.</span></li></ul></li>
+<li class="entry"><div class="meta"><div class="ver">2026.355.866</div><div class="date">December 21, 2026</div></div><ul class="items"><li><span class="tag improved">Improved</span><span class="txt">The greeting on Home now fades in word by word, out of a soft blur.</span></li></ul></li>
+<li class="entry"><div class="meta"><div class="ver">2026.355.865</div><div class="date">December 21, 2026</div></div><ul class="items"><li><span class="tag improved">Improved</span><span class="txt">Numbers on the Stats page spin into place like an odometer when it opens and when you switch periods, while the song bars grow in beside them.</span></li></ul></li>
+<li class="entry"><div class="meta"><div class="ver">2026.354.862</div><div class="date">December 20, 2026</div></div><ul class="items"><li><span class="tag improved">Improved</span><span class="txt">The Stats page, the welcome screen and the full-screen player now follow your accent color.</span></li></ul></li>
+<li class="entry"><div class="meta"><div class="ver">2026.354.861</div><div class="date">December 20, 2026</div></div><ul class="items"><li><span class="tag new">New</span><span class="txt">A new Stats page: time listened, songs, artists and your streak, each compared with the period before, plus your top songs and artists with their covers and the hours you listen most.</span></li><li><span class="tag new">New</span><span class="txt">Open it from the chart button beside Settings, or from Window › Listening Stats (⇧⌘I).</span></li></ul></li>
+<li class="entry"><div class="meta"><div class="ver">2026.354.859</div><div class="date">December 20, 2026</div></div><ul class="items"><li><span class="tag new">New</span><span class="txt">A full-screen Now Playing view: the cover over a soft, blurred glow of its own colors, with the seek bar and every control. Open it from the button in the player bar or by clicking the cover in the side panel, and press Esc to close it.</span></li></ul></li>
+<li class="entry"><div class="meta"><div class="ver">2026.354.858</div><div class="date">December 20, 2026</div></div><ul class="items"><li><span class="tag new">New</span><span class="txt">A welcome screen for when you&#x27;re signed out, with a “What&#x27;s in Crescendo” card. Sign in with Google, or continue without.</span></li></ul></li>
+<li class="entry"><div class="meta"><div class="ver">2026.354.857</div><div class="date">December 20, 2026</div></div><ul class="items"><li><span class="tag improved">Improved</span><span class="txt">While you&#x27;re playing to an AirPlay speaker, the volume slider now dims and locks, with a note that the volume is set on the speaker.</span></li></ul></li>
+<li class="entry"><div class="meta"><div class="ver">2026.352.849 · 2026.352.850</div><div class="date">December 18, 2026</div></div><ul class="items"><li><span class="tag improved">Improved</span><span class="txt">Updates now come from the new JFMedia update server. Install this one and future updates arrive automatically.</span></li></ul></li>
+<li class="entry"><div class="meta"><div class="ver">2026.350.847</div><div class="date">December 16, 2026</div></div><ul class="items"><li><span class="tag new">New</span><span class="txt">Listening stats, in Settings.</span></li></ul></li>
+<li class="entry"><div class="meta"><div class="ver">2026.350.846</div><div class="date">December 16, 2026</div></div><ul class="items"><li><span class="tag fixed">Fixed</span><span class="txt">Skip buttons, AirPlay and the mini player now work on YouTube&#x27;s newer player layout.</span></li></ul></li>
+<li class="entry"><div class="meta"><div class="ver">2026.350.844</div><div class="date">December 16, 2026</div></div><ul class="items"><li><span class="tag fixed">Fixed</span><span class="txt">Mini player and player-bar problems on layouts that differ from the usual one.</span></li><li><span class="tag improved">Improved</span><span class="txt">Privacy details in the diagnostics report.</span></li></ul></li>
+<li class="entry"><div class="meta"><div class="ver">2026.350.842</div><div class="date">December 16, 2026</div></div><ul class="items"><li><span class="tag improved">Improved</span><span class="txt">More diagnostics for player-bar layouts that differ from the usual one.</span></li></ul></li>
+<li class="entry"><div class="meta"><div class="ver">2026.350.841</div><div class="date">December 16, 2026</div></div><ul class="items"><li><span class="tag improved">Improved</span><span class="txt">Issue reports now save to your Downloads folder when no mail app is set up.</span></li><li><span class="tag improved">Improved</span><span class="txt">Extra diagnostics to help track down missing player-bar buttons.</span></li></ul></li>
+<li class="entry"><div class="meta"><div class="ver">2026.350.840</div><div class="date">December 16, 2026</div></div><ul class="items"><li><span class="tag fixed">Fixed</span><span class="txt">Missing AirPlay, Now Playing and Mini player buttons on some player-bar layouts.</span></li></ul></li>
+<li class="entry"><div class="meta"><div class="ver">2026.350.839</div><div class="date">December 16, 2026</div></div><ul class="items"><li><span class="tag new">New</span><span class="txt">A new welcome tour, with an orchestra intro and animated bars.</span></li></ul></li>
+<li class="entry"><div class="meta"><div class="ver">2026.350.837</div><div class="date">December 16, 2026</div></div><ul class="items"><li><span class="tag new">New</span><span class="txt">The first release.</span></li></ul></li>
 </ol>
 <p class="foot">Crescendo is in private beta for Mac. It’s an independent project and isn’t affiliated with Google or YouTube.</p>
 </main>
