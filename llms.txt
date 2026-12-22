@@ -1,6 +1,6 @@
 # JFMedia App Studio
 
-> JFMedia App Studio designs and builds focused native Mac apps. Its apps are Crescendo (YouTube Music), WorkSuite (Google Docs, Sheets and Slides) and Carson (Google Meet). They share one simple design language.
+> JFMedia App Studio designs and builds focused native Mac apps. Its apps are Crescendo (YouTube Music), WorkSuite (Google Docs, Sheets and Slides) Carson (Google Meet) and Hotline (Google Voice). They share one simple design language.
 
 JFMedia's main site is https://jaxonfox.media. This page lists the apps and links to each app's own site.
 
@@ -9,6 +9,7 @@ JFMedia's main site is https://jaxonfox.media. This page lists the apps and link
 - [Crescendo](https://jaxonashton.github.io/apps/crescendo/): A native Mac app that wraps YouTube Music in its own look and controls, with a Spotify-style layout, mini player, menu-bar controls, a built-in equalizer and listening stats that stay on the Mac. Private beta.
 - [WorkSuite](https://jaxonashton.github.io/apps/worksuite/): A Mac app with a home screen that opens Google Docs, Sheets and Slides, each in its own window, with recent documents and keyboard navigation.
 - [Carson](https://jaxonashton.github.io/apps/carson/): A native Mac home for Google Meet. Start or join calls from one screen, see recent meetings, and give every call its own window. Private beta.
+- [Hotline](https://jaxonashton.github.io/apps/hotline/): A native Mac softphone for Google Voice. Dial, answer, hold and transfer calls, with messages, voicemail and contacts alongside. Unofficial. Private beta.
 
 - [GPG for Gmail](https://jaxonashton.github.io/apps/gpg-for-gmail/): A free, open-source Safari extension (Safari 27+) that decrypts PGP-encrypted messages in Gmail with one click. Decrypt only. Source: https://github.com/jaxonashton/GPG-For-Gmail.safariextension
 
@@ -24,6 +25,6 @@ JFMedia's main site is https://jaxonfox.media. This page lists the apps and link
 
 ## Notes
 
-- The privacy policy and terms cover all four, including how GPG for Gmail handles your private key (stored locally on your Mac, never sent anywhere).
+- The privacy policy and terms cover all five, including how GPG for Gmail handles your private key (stored locally on your Mac, never sent anywhere).
 
-- Carson is an independent app and is not affiliated with Google. Crescendo and Carson include no analytics, ads or tracking code.
+- Carson and Hotline are independent apps and are not affiliated with Google. Hotline is not for emergency calls. Crescendo, Carson and Hotline include no analytics, ads or tracking code.

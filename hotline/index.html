@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hotline: a real phone for your Mac | JFMedia</title>
+<link rel="canonical" href="https://jaxonashton.github.io/apps/hotline/">
+<meta name="description" content="Hotline is a native Mac softphone for Google Voice: dial, answer, hold and transfer calls, with messages, voicemail and contacts alongside. Private beta.">
+<link rel="icon" type="image/png" sizes="32x32" href="https://jaxonashton.github.io/apps/img/favicon-hotline-32.png">
+<link rel="apple-touch-icon" href="https://jaxonashton.github.io/apps/img/apple-touch-hotline.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JFMedia App Studio">
+<meta property="og:title" content="Hotline: a real phone for your Mac | JFMedia">
+<meta property="og:description" content="Hotline is a native Mac softphone for Google Voice: dial, answer, hold and transfer calls, with messages, voicemail and contacts alongside. Private beta.">
+<meta property="og:url" content="https://jaxonashton.github.io/apps/hotline/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://jaxonashton.github.io/apps/img/og-hotline.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hotline, a native Mac softphone for Google Voice">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hotline: a real phone for your Mac | JFMedia">
+<meta name="twitter:description" content="Hotline is a native Mac softphone for Google Voice: dial, answer, hold and transfer calls, with messages, voicemail and contacts alongside. Private beta.">
+<meta name="twitter:image" content="https://jaxonashton.github.io/apps/img/og-hotline.png">
+<meta name="twitter:image:alt" content="Hotline, a native Mac softphone for Google Voice">
+<style>
+  :root {
+    --cyan: #19d9ff; --violet: #8a7bff; --magenta: #e43fd8; --gold: #ffc233; --peach: #ffb89e;
+    --stage: #0c0b11; --panel: #14131b; --elevated: #1e1c28;
+    --text: #fff; --sub: #a9a7b8; --muted: #6d6b7c;
+    --grad: linear-gradient(90deg, var(--cyan), var(--violet) 55%, var(--magenta));
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--stage); color: var(--text); font: 17px/1.6 var(--font); overflow-x: hidden; }
+  a { color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+  h1, h2, h3 { margin: 0; font-weight: 800; letter-spacing: -.03em; line-height: 1.05; }
+  p { margin: 0; color: var(--sub); }
+
+  /* nav */
+  .nav { position: absolute; top: 0; left: 0; right: 0; z-index: 5; }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 84px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 800; font-size: 20px; letter-spacing: -.02em; }
+  .brand img { height: 38px; width: 38px; display: block; }
+  .nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; }
+  .nav li a { text-decoration: none; color: var(--sub); font-weight: 600; font-size: 15px; }
+  .nav li a:hover { color: #fff; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; background: var(--grad); color: #fff; text-decoration: none; font-weight: 800; font-size: 17px;
+    padding: 16px 30px; border-radius: 999px; box-shadow: 0 10px 40px -8px rgba(138,123,255,.65); }
+  .btn:hover { filter: brightness(1.1); }
+  .btn.ghost { background: transparent; box-shadow: inset 0 0 0 2px #2d2b3a; color: #fff; }
+  .btn.sm { padding: 10px 20px; font-size: 14px; }
+
+  /* hero */
+  .hero { position: relative; padding: 150px 0 0; text-align: center;
+    background: radial-gradient(900px 520px at 50% 0%, rgba(138,123,255,.28), transparent 70%), radial-gradient(700px 420px at 12% 40%, rgba(255,184,158,.12), transparent 70%), radial-gradient(600px 400px at 90% 55%, rgba(255,194,51,.07), transparent 70%); }
+  .eyebrow { display: inline-block; font-size: 13px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin-bottom: 22px; }
+  .hero h1 { font-size: 104px; letter-spacing: -.045em; }
+  .hero h1 em { font-style: normal; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero .lede { font-size: 22px; max-width: 660px; margin: 26px auto 0; color: #cdccd8; }
+  .cta { display: flex; gap: 14px; justify-content: center; margin-top: 38px; flex-wrap: wrap; }
+  .fine { font-size: 14px; color: var(--muted); margin-top: 18px; }
+
+  /* the icon rings */
+  .ring { position: relative; width: 200px; height: 200px; margin: 0 auto 34px; }
+  .ring img { position: relative; width: 100%; height: 100%; display: block; animation: shake 4s ease 1s infinite; }
+  .ring i { position: absolute; inset: 18px; border-radius: 48px; border: 2px solid var(--gold); opacity: 0; animation: wave 4s ease-out infinite; }
+  .ring i:nth-child(2) { animation-delay: 1.35s; } .ring i:nth-child(1) { animation-delay: 1s; }
+  @keyframes wave { 0% { transform: scale(1); opacity: .7 } 40%, 100% { transform: scale(1.7); opacity: 0 } }
+  @keyframes shake { 0%, 16%, 100% { transform: rotate(0) } 2%, 8% { transform: rotate(-6deg) } 5%, 11% { transform: rotate(6deg) } 14% { transform: rotate(0) } }
+  @media (prefers-reduced-motion: reduce) { .ring * { animation: none !important; } }
+
+  /* app mock */
+  .stage { margin: 72px auto 0; max-width: 1040px; position: relative; }
+  .stage::after { content: ""; position: absolute; inset: auto 0 -2px 0; height: 160px; background: linear-gradient(transparent, var(--stage)); pointer-events: none; }
+  .win { border-radius: 16px 16px 0 0; background: #0e0d12; box-shadow: 0 40px 120px -20px rgba(138,123,255,.4), 0 0 0 1px #2a2836; overflow: hidden; text-align: left; }
+  .bar { height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 16px; background: #15141c; }
+  .bar i { width: 12px; height: 12px; border-radius: 50%; background: #3a3848; display: block; }
+  .app { display: grid; grid-template-columns: 210px 1fr; height: 520px;
+    background: radial-gradient(520px 260px at 20% 0, rgba(158,97,71,.45), transparent), radial-gradient(520px 260px at 95% 0, rgba(92,66,209,.5), transparent), #0e0d12; }
+  .side { margin: 14px; border-radius: 18px; background: rgba(0,0,0,.32); padding: 16px 12px; display: flex; flex-direction: column; gap: 3px; font-size: 13.5px; font-weight: 600; color: var(--sub); }
+  .side b { color: #fff; padding: 4px 8px 12px; font-size: 14px; display: flex; align-items: center; gap: 9px; }
+  .side b img { width: 24px; height: 24px; }
+  .side span { padding: 7px 10px; border-radius: 8px; display: flex; gap: 10px; align-items: center; }
+  .side span.on { background: rgba(255,255,255,.09); color: #fff; }
+  .side span::before { content: ""; width: 16px; height: 16px; border-radius: 4px; background: var(--c, #666); flex: none; }
+  .side small { font-size: 10px; letter-spacing: .08em; color: var(--muted); padding: 12px 10px 4px; font-weight: 700; }
+  .side .chip { margin-top: auto; background: rgba(255,255,255,.06); border-radius: 12px; padding: 8px; gap: 9px; color: #fff; font-size: 12px; }
+  .side .chip::before { width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, var(--peach), #8c73ff); }
+  .main { padding: 30px 34px; overflow: hidden; }
+  .main small { font-size: 11px; color: var(--muted); }
+  .main h3 { font-size: 32px; letter-spacing: -.03em; margin: 8px 0 24px; }
+  .main h3 span { color: rgba(255,255,255,.45); font-weight: 400; }
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid rgba(255,255,255,.1); border-bottom: 1px solid rgba(255,255,255,.1); }
+  .tiles div { padding: 18px 16px; border-right: 1px solid rgba(255,255,255,.1); }
+  .tiles div:last-child { border: 0; }
+  .tiles b { display: block; font-size: 26px; letter-spacing: -.03em; }
+  .tiles span { font-size: 12px; color: var(--sub); }
+  .join { margin-top: 16px; display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,.06); border-radius: 12px; padding: 8px 8px 8px 14px; font-size: 13px; color: var(--muted); }
+  .join i { margin-left: auto; font-style: normal; font-weight: 800; color: #fff; background: var(--grad); border-radius: 999px; padding: 5px 16px; }
+  .recents { margin-top: 22px; font-size: 13px; }
+  .recents h4 { margin: 0 0 10px; font-size: 13px; }
+  .recents .row { display: grid; grid-template-columns: 90px 1fr; padding: 11px 0; border-top: 1px solid rgba(255,255,255,.08); color: #fff; font-weight: 600; }
+  .recents .row em { font-style: normal; color: #d68e7c; font-weight: 700; }
+
+  /* sections */
+  section { padding: 120px 0 0; }
+  .kicker { font-size: 13px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+  .head h2 { font-size: 56px; }
+  .head p { font-size: 20px; margin-top: 16px; max-width: 640px; }
+  .head.center p { margin-left: auto; margin-right: auto; }
+  .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 56px; }
+  .pillar { background: var(--panel); border-radius: 20px; padding: 32px; }
+  .pillar .n { font-size: 14px; font-weight: 800; color: var(--violet); letter-spacing: .1em; }
+  .pillar h3 { font-size: 26px; margin: 14px 0 10px; }
+  .pillar p { font-size: 16px; }
+  .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; margin-top: 56px; }
+  .tile { background: var(--panel); border-radius: 20px; padding: 28px; overflow: hidden; position: relative; }
+  .tile h3 { font-size: 22px; margin-bottom: 8px; }
+  .tile p { font-size: 15.5px; }
+  .s2 { grid-column: span 2; } .s3 { grid-column: span 3; } .s4 { grid-column: span 4; } .s6 { grid-column: span 6; }
+  .glow { background: radial-gradient(500px 240px at 90% 0, rgba(138,123,255,.25), transparent), var(--panel); }
+  .tag { display: inline-block; vertical-align: middle; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; background: #2a2838; color: #cfcde0; margin-left: 6px; }
+  .tag.r { background: var(--grad); color: #fff; }
+  kbd { font: 700 13px var(--font); background: #25232f; border: 1px solid #343244; border-bottom-width: 2px; border-radius: 6px; padding: 2px 8px; color: #fff; }
+  .keys { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; align-items: center; }
+  .keys span { color: var(--sub); font-size: 14px; margin-right: 10px; }
+  .devices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 56px; }
+  .device { background: var(--panel); border-radius: 20px; padding: 32px; }
+  .device h3 { font-size: 26px; margin-bottom: 10px; }
+  .device ul { margin: 18px 0 0; padding-left: 20px; color: var(--sub); font-size: 15.5px; }
+  .device li { margin-bottom: 8px; }
+
+  /* call mock: the meeting window skin */
+  .call { margin-top: 22px; border-radius: 14px; padding: 0 8px 8px; background: radial-gradient(260px 120px at 15% 0, rgba(158,97,71,.6), transparent), radial-gradient(260px 120px at 100% 0, rgba(92,66,209,.7), transparent), #0e0d12; box-shadow: 0 0 0 1px #2a2836; }
+  .call .top { height: 30px; display: flex; align-items: center; gap: 6px; padding: 0 8px; font-size: 11px; font-weight: 700; }
+  .call .top i { width: 9px; height: 9px; border-radius: 50%; background: #3a3848; }
+  .call .top i:nth-child(1) { background: #ff5f57; } .call .top i:nth-child(2) { background: #febc2e; } .call .top i:nth-child(3) { background: #28c840; }
+  .call .top b { margin-left: 8px; color: #fff; } .call .top u { text-decoration: none; color: var(--muted); font-weight: 600; }
+  .call .top s { margin-left: auto; text-decoration: none; color: var(--sub); letter-spacing: 6px; }
+  .call .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: #1a1a1d; border-radius: 10px; padding: 6px; }
+  .call .grid div { height: 74px; border-radius: 8px; background: #2a2a30; display: grid; place-items: center; }
+  .call .grid span { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 14px; color: #1a1a1d; background: var(--c); }
+
+  /* comparison */
+  .compare { margin-top: 56px; border-radius: 20px; background: var(--panel); overflow: hidden; }
+  .crow { display: grid; grid-template-columns: 1.05fr 1.5fr 1.25fr; gap: 28px; padding: 22px 32px; border-top: 1px solid #23212d; align-items: start; }
+  .crow:first-child { border-top: 0; }
+  .crow.chead { padding-top: 26px; padding-bottom: 20px; font-size: 13px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .crow.chead .us { color: var(--gold); }
+  .crow .what { font-weight: 800; font-size: 16px; letter-spacing: -.01em; }
+  .crow .them { color: var(--sub); font-size: 15.5px; }
+  .crow .us { font-size: 15.5px; color: #fff; font-weight: 600; }
+  .crow .us::before { content: "\2713"; display: inline-block; margin-right: 10px; font-weight: 800; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .crow.chead .us::before { content: none; }
+  .same { margin-top: 20px; border-radius: 20px; padding: 28px 32px; background: radial-gradient(500px 220px at 95% 0, rgba(138,123,255,.22), transparent), var(--panel); }
+  .same h3 { font-size: 22px; margin-bottom: 8px; }
+  .same p { font-size: 15.5px; max-width: 78ch; }
+  .tradeoff { margin-top: 20px; font-size: 14px; color: var(--muted); max-width: 90ch; }
+  .tradeoff b { color: var(--sub); }
+
+  .final { margin-top: 140px; padding: 120px 0; text-align: center; background: radial-gradient(700px 360px at 50% 100%, rgba(255,194,51,.14), transparent 70%), radial-gradient(700px 360px at 50% 100%, rgba(138,123,255,.28), transparent 70%); }
+  .final .mark { width: 96px; height: 96px; margin-bottom: 24px; }
+  .final h2 { font-size: 64px; margin-bottom: 18px; }
+  .final p { max-width: 520px; margin: 0 auto; }
+  .final .cta { margin-top: 32px; }
+  footer { border-top: 1px solid #1f1d29; padding: 36px 0 60px; }
+  footer p { font-size: 13px; color: var(--muted); max-width: 90ch; margin-bottom: 10px; }
+
+  @media (max-width: 900px) {
+    .hero h1 { font-size: 64px; } .head h2 { font-size: 38px; } .final h2 { font-size: 44px; }
+    .nav ul { display: none; }
+    .pillars, .devices { grid-template-columns: 1fr; }
+    .crow { grid-template-columns: 1fr; gap: 6px; padding: 20px 22px; } .crow.chead { display: none; }
+    .crow .them::before { content: "In a browser tab: "; color: var(--muted); font-weight: 700; }
+    .bento { grid-template-columns: 1fr; } .s2, .s3, .s4, .s6 { grid-column: auto; }
+    .app { grid-template-columns: 1fr; } .side { display: none; }
+    .tiles { grid-template-columns: 1fr; }
+  }
+
+  /* dial pad and call mocks */
+  .dial { display: grid; grid-template-columns: 300px 1fr; gap: 34px; padding: 22px 30px 0 20px; }
+  .number { text-align: center; font-size: 24px; font-weight: 700; padding: 6px 0 10px; border-bottom: 1px solid rgba(255,255,255,.14); }
+  .keypad { display: grid; grid-template-columns: repeat(3, 76px); gap: 9px; justify-content: center; margin: 18px 0 14px; }
+  .keypad span { height: 58px; border-radius: 14px; background: rgba(255,255,255,.06); display: grid; place-content: center; text-align: center; font-size: 21px; font-weight: 600; line-height: 1.1; }
+  .keypad small { display: block; font-size: 9px; letter-spacing: .14em; color: var(--muted); min-height: 10px; }
+  .pill { display: block; width: 200px; margin: 0 auto; text-align: center; border-radius: 999px; padding: 9px; font-weight: 800; font-size: 14px; color: #fff; background: linear-gradient(90deg, #009ef2, #bf40e6); }
+  .log h4 { margin: 8px 0 10px; font-size: 13px; }
+  .log div { display: flex; gap: 10px; padding: 13px 0; border-top: 1px solid rgba(255,255,255,.08); font-size: 13.5px; font-weight: 600; }
+  .log div em { margin-left: auto; font-style: normal; font-weight: 500; font-size: 11px; color: var(--muted); }
+  .log div.miss b { color: #ffb89e; }
+  .log b { width: 14px; color: var(--muted); }
+  .phone { margin-top: 24px; border-radius: 16px; padding: 26px 18px 22px; text-align: center; box-shadow: 0 0 0 1px #2a2836;
+    background: radial-gradient(260px 130px at 10% 0, rgba(158,97,71,.6), transparent), radial-gradient(260px 130px at 100% 0, rgba(92,66,209,.7), transparent), #0e0d12; }
+  .phone small { display: block; font-size: 10px; font-weight: 800; letter-spacing: .12em; color: var(--muted); margin-bottom: 14px; }
+  .phone .who { width: 62px; height: 62px; margin: 0 auto 12px; border-radius: 50%; display: grid; place-items: center; font-size: 24px; font-weight: 800; background: linear-gradient(135deg, var(--peach), #8c73ff); }
+  .phone b { display: block; font-size: 20px; }
+  .phone u { display: block; text-decoration: none; color: var(--sub); font-size: 13px; }
+  .phone .acts { display: flex; justify-content: center; gap: 22px; margin-top: 22px; }
+  .phone .acts span { display: grid; justify-items: center; gap: 6px; font-size: 11px; color: var(--sub); }
+  .phone .acts i { width: 46px; height: 46px; border-radius: 50%; background: rgba(255,255,255,.1); display: grid; place-items: center; font-style: normal; font-size: 17px; color: #fff; }
+  .phone .acts i.red { background: #e5484d; } .phone .acts i.green { background: #30a46c; }
+  .phone svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  @media (max-width: 900px) { .ring { width: 150px; height: 150px; } .dial { grid-template-columns: 1fr; padding: 24px 16px; } .log { display: none; } .app { height: auto; padding-bottom: 20px; } }
+</style>
+<style>
+@font-face{font-family:"Lato";font-weight:400;src:url(../crescendo/fonts/Lato-Regular.ttf)}
+@font-face{font-family:"Lato";font-weight:700;src:url(../crescendo/fonts/Lato-Bold.ttf)}
+</style>
+<script src="https://analytics.ahrefs.com/analytics.js" data-key="YI5WWChBziEVMXxw/VDbDQ" async></script>
+</head>
+<body>
+<div class="nav"><div class="wrap">
+  <a class="brand" href="#"><img src="icon.png" alt="">Hotline</a>
+  <ul><li><a href="#why">Why Hotline</a></li><li><a href="#features">Features</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#roadmap">Roadmap</a></li></ul>
+  <a class="btn sm" href="https://tally.so/r/bZOle6" target="_blank" rel="noopener">Join the waitlist</a>
+</div></div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="ring" aria-hidden="true"><i></i><i></i><img src="icon.png" alt=""></div>
+    <span class="eyebrow">Google Voice, on your Mac</span>
+    <h1>A real phone<br><em>for your Mac.</em></h1>
+    <p class="lede">Hotline is a native Mac softphone for your Google Voice number. Dial from a keypad, answer from a caller card, and keep messages, voicemail and contacts alongside. No browser tab to hunt for.</p>
+    <div class="cta">
+      <a class="btn" href="https://tally.so/r/bZOle6" target="_blank" rel="noopener">Join the waitlist</a>
+      <a class="btn ghost" href="#features">See what’s inside</a>
+    </div>
+    <p class="fine">macOS 13 or later · Apple Silicon · Needs a Google account with a Google Voice number · Unofficial, not affiliated with Google</p>
+
+    <div class="stage" aria-hidden="true">
+      <div class="win">
+        <div class="bar"><i></i><i></i><i></i></div>
+        <div class="app">
+          <div class="side">
+            <b><img src="icon.png" alt="">Hotline</b>
+            <span class="on" style="--c:#8a8798">Dial pad</span>
+            <span style="--c:#4c8bf5">Messages</span><span style="--c:#9d85ff">Voicemail</span><span style="--c:#40c785">Contacts</span>
+            <span style="--c:#6d6b7c">Do not disturb</span>
+            <span class="chip">Sam Rivera</span>
+          </div>
+          <div class="dial">
+            <div><div class="number">(415) 555-0132</div><div class="keypad"><span>1<small></small></span><span>2<small>ABC</small></span><span>3<small>DEF</small></span><span>4<small>GHI</small></span><span>5<small>JKL</small></span><span>6<small>MNO</small></span><span>7<small>PQRS</small></span><span>8<small>TUV</small></span><span>9<small>WXYZ</small></span><span>*<small></small></span><span>0<small>+</small></span><span>⌫<small></small></span></div><div class="pill">Call</div></div>
+            <div class="log">
+              <h4>Recent calls</h4>
+              <div><b>↗</b>Jo Park<em>Today</em></div>
+              <div><b>↙</b>Alex Kim<em>Today</em></div>
+              <div class="miss"><b>↙</b>(628) 555-0187<em>Yesterday</em></div>
+              <div><b>↗</b>Morgan Tate<em>Yesterday</em></div>
+              <div><b>↙</b>Front desk<em>Monday</em></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="why">
+  <div class="wrap">
+    <div class="head center" style="text-align:center">
+      <div class="kicker">Why Hotline</div>
+      <h2>Your number deserves a phone.</h2>
+      <p>The same Google Voice number, in an app that behaves like a phone.</p>
+    </div>
+    <div class="pillars">
+      <div class="pillar"><div class="n">01</div><h3>A real Mac app</h3><p>Its own icon, window and Dock badge. Close the window and Hotline stays ready to ring. Quit it to stop.</p></div>
+      <div class="pillar"><div class="n">02</div><h3>Calls on their own screen</h3><p>Dialing and answering happen on Hotline’s call screen, with the controls where you expect them.</p></div>
+      <div class="pillar"><div class="n">03</div><h3>Keep your number</h3><p>There’s no new service and no Hotline account. You sign in with Google on Google’s own page and use the number you already have.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="head">
+      <div class="kicker">Features</div>
+      <h2>Everything a desk phone should do.</h2>
+    </div>
+    <div class="bento">
+      <div class="tile s3 glow"><h3>Answer from a caller card</h3><p>Incoming calls bring up who’s calling, ready to answer.</p>
+        <div class="phone" aria-hidden="true"><small>INCOMING CALL</small><div class="who">J</div><b>Jo Park</b><u>(510) 555-0144</u>
+          <div class="acts"><span><i class="red"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></i>Decline</span><span><i class="green"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg></i>Answer</span></div></div></div>
+      <div class="tile s3"><h3>Run the call</h3><p>Mute, hold, send keypad tones for phone menus, or transfer to another number or contact.</p>
+        <div class="phone" aria-hidden="true"><small>CONNECTED</small><div class="who">A</div><b>Alex Kim</b><u>(415) 555-0199</u>
+          <div class="acts"><span><i class=""><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4"/></svg></i>Mute</span><span><i class=""><svg viewBox="0 0 24 24"><path d="M6 6h.01M12 6h.01M18 6h.01M6 12h.01M12 12h.01M18 12h.01M12 18h.01"/></svg></i>Keypad</span><span><i class=""><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></i>Hold</span><span><i class=""><svg viewBox="0 0 24 24"><path d="M5 17L17 7M9 7h8v8"/></svg></i>Transfer</span><span><i class="red"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></i>Hang up</span></div></div></div>
+      <div class="tile s2"><h3>Dial your way</h3><p>Tap the keypad, type a number, pick a recent call or dial from your clipboard.</p></div>
+      <div class="tile s2"><h3>Voicemail that plays here</h3><p>See who called and how long they talked, and play the message in Hotline.</p></div>
+      <div class="tile s2"><h3>Messages and contacts</h3><p>Your Google Voice messages and Google contacts have their own screens beside the dial pad.</p></div>
+      <div class="tile s2"><h3>Do not disturb</h3><p>One switch, tied to your Google Voice setting, so calls stop ringing.</p></div>
+      <div class="tile s2"><h3>Badges that keep count</h3><p>Unread items and unanswered calls show on the tabs and the Dock icon.</p></div>
+      <div class="tile s2"><h3>Make it yours</h3><p>Light, Dark or System, with a choice of color sets for the glow behind your calls.</p></div>
+    </div>
+    <p class="tradeoff"><b>Worth knowing:</b> Hotline is an unofficial app that works by driving Google’s own Voice pages, so a change on Google’s side can break a feature until Hotline is updated. It handles one Google account at a time. <b>Don’t rely on Hotline to reach 911 or any emergency service. Use a phone.</b></p>
+  </div>
+</section>
+
+<section id="privacy">
+  <div class="wrap">
+    <div class="head center" style="text-align:center">
+      <div class="kicker">Privacy</div>
+      <h2>Your line stays yours.</h2>
+      <p>Hotline has no account, no ads and no tracking of its own. Here is what it does with your data.</p>
+    </div>
+    <div class="bento">
+      <div class="tile s2"><h3>You sign in with Google</h3><p>On Google’s own sign-in page, inside the app. Hotline never asks for, shows or stores your password.</p></div>
+      <div class="tile s2"><h3>It talks to Google</h3><p>Calls, messages, voicemail and contacts stay on Google’s service, under Google’s privacy policy and your organization’s rules.</p></div>
+      <div class="tile s2"><h3>No analytics</h3><p>There is no analytics, advertising or tracking code in the app.</p></div>
+      <div class="tile s3"><h3>What it remembers stays on your Mac</h3><p>Recently dialed numbers, your settings and the name and photo in the sidebar. Signing out clears your sign-in and recent numbers.</p></div>
+      <div class="tile s3"><h3>Your microphone, for calls</h3><p>macOS asks before Hotline can use it, and it is used only while you’re on a call.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="roadmap">
+  <div class="wrap">
+    <div class="head center" style="text-align:center">
+      <div class="kicker">Roadmap</div>
+      <h2>What’s coming.</h2>
+      <p>This is the plan today. There are no dates, and it changes with what people tell us.</p>
+    </div>
+    <div class="devices">
+      <div class="device"><h3>Now <span class="tag r">In progress</span></h3><p>What’s being worked on.</p><ul><li>A private beta with a few testers</li><li>Testing everyday calls</li></ul></div>
+      <div class="device"><h3>Up next <span class="tag">Planned</span></h3><p>Lined up after that.</p><ul><li>A signed and notarized build</li><li>A compact, always-on-top call view</li></ul></div>
+      <div class="device"><h3>On the radar <span class="tag">Exploring</span></h3><p>Ideas we like. No promises yet.</p><ul><li>Auto-answer, off unless you turn it on</li><li>Handling phone links from other apps</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<div class="final" id="download">
+  <div class="wrap">
+    <img class="mark" src="icon.png" alt="">
+    <h2>A real phone for your Mac.</h2>
+    <p>Hotline is in a private beta. Join the waitlist and we will email you when a spot opens up.</p>
+    <div class="cta"><a class="btn" href="https://tally.so/r/bZOle6" target="_blank" rel="noopener">Join the waitlist</a></div>
+    <p class="fine">macOS 13 or later · Apple Silicon</p>
+  </div>
+</div>
+
+<footer style="max-width:1160px;margin:0 auto;padding:28px 32px 48px;border-top:1px solid #262930;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;font:400 14px/1.5 Lato,system-ui,sans-serif;color:#A8A9B0">
+<div>© 2026 <a href="https://jaxonfox.media" style="color:#A8A9B0;text-decoration:underline;font-weight:400">JFMedia</a></div>
+<div style="display:flex;flex-wrap:wrap;gap:20px">
+<a href="https://jaxonashton.github.io/apps/privacy/" style="color:#A8A9B0;text-decoration:underline;font-weight:400">Privacy Policy</a>
+<a href="https://jaxonashton.github.io/apps/terms/" style="color:#A8A9B0;text-decoration:underline;font-weight:400">Terms of Service</a>
+<a href="https://jaxonashton.github.io/apps/contact/" style="color:#A8A9B0;text-decoration:underline;font-weight:400">Contact</a>
+</div>
+<p style="flex-basis:100%;margin:8px 0 0;max-width:900px;font:400 13px/1.6 Lato,system-ui,sans-serif;color:#A8A9B0">Apple, Mac, macOS, Safari, iPhone and iPad are trademarks of Apple Inc. Google, Gmail, Google Docs, Google Sheets, Google Slides, Google Drive, Google Meet, Google Voice and YouTube are trademarks of Google LLC. All other product names, logos and brands are the property of their respective owners. JFMedia is an independent developer and is not affiliated with, endorsed by or sponsored by Apple or Google. Use of these names is for identification only.</p>
+</footer>
+</body>
+</html>
