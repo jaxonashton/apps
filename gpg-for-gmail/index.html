@@ -80,9 +80,9 @@ section{padding:64px 0}
 h1{margin:0;max-width:900px;font:900 72px/1.02 Lato,system-ui,sans-serif;letter-spacing:-0.045em}
 h1 .in{display:block}
 #hero-title{position:relative}
-#browser .w,.ghost{display:inline-block;white-space:nowrap;will-change:transform,opacity;backface-visibility:hidden}
-.ghost{position:absolute;pointer-events:none}
-#browser img,.ghost img{width:.86em;height:.86em;margin:0 .14em 0 .04em;vertical-align:-.1em;border-radius:22%}
+#browser .w,.roll-out{display:inline-block;white-space:nowrap;will-change:transform,opacity;backface-visibility:hidden}
+.roll-out{position:absolute;pointer-events:none}
+#browser img,.roll-out img{width:.86em;height:.86em;margin:0 .14em 0 .04em;vertical-align:-.1em;border-radius:22%}
 h1 em{font-style:normal;background:linear-gradient(90deg,#19d9ff,#8a7bff 55%,#e43fd8);-webkit-background-clip:text;background-clip:text;color:transparent}
 h2{margin:0 0 12px;font:900 40px/1.1 Lato,system-ui,sans-serif;letter-spacing:-0.03em}
 h3{margin:0 0 8px;font:700 20px/1.25 Lato,system-ui,sans-serif}
@@ -335,7 +335,7 @@ footer p{font-size:13px;color:#A8A9B0;max-width:900px;margin-top:8px}
   function paint() {
     var left = title.getBoundingClientRect().left, width = title.clientWidth;
     title.querySelectorAll(".grad").forEach(function (el) {
-      if (el.closest(".ghost")) return;
+      if (el.closest(".roll-out")) return;
       el.style.backgroundSize = width + "px 100%";
       el.style.backgroundPosition = (left - el.getBoundingClientRect().left) + "px 0";
     });
@@ -363,7 +363,7 @@ footer p{font-size:13px;color:#A8A9B0;max-width:900px;margin-top:8px}
     var origin = title.getBoundingClientRect();
     var ghosts = [].map.call(box.querySelectorAll(".w"), function (w) {
       var r = w.getBoundingClientRect(), g = w.cloneNode(true);
-      g.className = "w ghost";
+      g.className = "w roll-out";
       g.style.left = (r.left - origin.left) + "px"; g.style.top = (r.top - origin.top) + "px";
       return g;
     });
