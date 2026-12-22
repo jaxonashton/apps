@@ -79,8 +79,7 @@ section{padding:64px 0}
 .hero-icon{width:100%;height:auto;display:block}
 h1{margin:0;max-width:900px;font:900 72px/1.02 Lato,system-ui,sans-serif;letter-spacing:-0.045em}
 h1 .in{display:block}
-#browser{display:inline-block;max-width:100%}
-#browser.long{font-size:.78em}
+#browser{display:block;width:max-content;white-space:nowrap}
 #browser img{width:.86em;height:.86em;margin:0 .14em 0 .04em;vertical-align:-.1em;border-radius:22%}
 h1 em{font-style:normal;background:linear-gradient(90deg,#19d9ff,#8a7bff 55%,#e43fd8);-webkit-background-clip:text;background-clip:text;color:transparent}
 h2{margin:0 0 12px;font:900 40px/1.1 Lato,system-ui,sans-serif;letter-spacing:-0.03em}
@@ -317,14 +316,20 @@ footer p{font-size:13px;color:#A8A9B0;max-width:900px;margin-top:8px}
   var list = [["Safari","safari"],["Safari Technology Preview","safari-technology-preview"],["Search","search"],["SigmaOS","sigmaos"],["Orion","orion"]];
   var title = document.getElementById("hero-title"), el = document.getElementById("browser");
   var img = el.querySelector("img"), name = el.querySelector("em"), i = 0;
-  function show(n) { img.src = "img/" + list[n][1] + ".png"; name.textContent = list[n][0] + "."; el.classList.toggle("long", list[n][0].length > 12); }
-  // Hold the headline at the height of its longest name, so the page below never jumps.
+  function show(n) { img.src = "img/" + list[n][1] + ".png"; name.textContent = list[n][0] + "."; fit(); }
+  // Shrink a long name until it fits on its one line.
+  function fit() {
+    el.style.fontSize = "";
+    var room = title.clientWidth;
+    if (el.offsetWidth > room) el.style.fontSize = (room / el.offsetWidth * .98) + "em";
+  }
+  // Every line keeps its full height when a long name is shrunk, so the page below never jumps.
   function reserve() {
-    title.style.minHeight = "";
-    var tallest = 0;
-    list.forEach(function (_, n) { show(n); tallest = Math.max(tallest, title.offsetHeight); });
+    el.style.height = "";
+    show(0);
+    var full = el.offsetHeight;
     show(i);
-    title.style.minHeight = tallest + "px";
+    el.style.height = full + "px";
   }
   list.forEach(function (b) { new Image().src = "img/" + b[1] + ".png"; });
   document.fonts.ready.then(reserve);
