@@ -80,7 +80,7 @@ section{padding:64px 0}
 h1{margin:0;max-width:900px;font:900 72px/1.02 Lato,system-ui,sans-serif;letter-spacing:-0.045em}
 h1 .in{display:block}
 #hero-title{position:relative}
-#browser .w,.ghost{display:inline-block;white-space:nowrap;will-change:transform,filter,opacity}
+#browser .w,.ghost{display:inline-block;white-space:nowrap;will-change:transform,opacity;backface-visibility:hidden}
 .ghost{position:absolute;pointer-events:none}
 #browser img,.ghost img{width:.86em;height:.86em;margin:0 .14em 0 .04em;vertical-align:-.1em;border-radius:22%}
 h1 em{font-style:normal;background:linear-gradient(90deg,#19d9ff,#8a7bff 55%,#e43fd8);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -353,10 +353,13 @@ footer p{font-size:13px;color:#A8A9B0;max-width:900px;margin-top:8px}
   addEventListener("resize", reserve);
   if (matchMedia("(prefers-reduced-motion: reduce)").matches || !box.animate) return;
 
-  // The drum: a word leaves over the top as the next one comes up from underneath.
-  var REST = { transform: "perspective(6em) translateY(0) rotateX(0deg) scale(1)", filter: "blur(0px)", opacity: 1 };
-  function side(dir) { return { transform: "perspective(6em) translateY(" + (.52 * dir) + "em) rotateX(" + (-50 * dir) + "deg) scale(.7)", filter: "blur(.06em)", opacity: .1 }; }
-  function step(n, ms, landing) {
+  // The drum: one slow, continuous turn. The old name rolls up and away as the next one rolls in,
+  // both on the same curve, so they move together like two faces of one wheel.
+  var ROLL = { duration: 900, easing: "cubic-bezier(.45,.05,.25,1)", fill: "both" };
+  var REST = { transform: "perspective(8em) translateY(0em) rotateX(0deg)", opacity: 1 };
+  function side(dir) { return { transform: "perspective(8em) translateY(" + (.42 * dir) + "em) rotateX(" + (-75 * dir) + "deg)", opacity: 0 }; }
+  function spin() {
+    if (document.hidden) return setTimeout(spin, 1800);
     var origin = title.getBoundingClientRect();
     var ghosts = [].map.call(box.querySelectorAll(".w"), function (w) {
       var r = w.getBoundingClientRect(), g = w.cloneNode(true);
@@ -364,30 +367,19 @@ footer p{font-size:13px;color:#A8A9B0;max-width:900px;margin-top:8px}
       g.style.left = (r.left - origin.left) + "px"; g.style.top = (r.top - origin.top) + "px";
       return g;
     });
-    show(n);
+    i = (i + 1) % list.length;
+    show(i);
     ghosts.forEach(function (g) {
       title.appendChild(g);
-      g.animate([REST, side(-1)], { duration: Math.min(ms, 180), easing: "ease-in", fill: "forwards" }).onfinish = function () { g.remove(); };
+      g.animate([REST, { opacity: 0, offset: .6 }, side(-1)], ROLL).onfinish = function () { g.remove(); };
     });
-    box.querySelectorAll(".w").forEach(function (w) {
-      var frames = [side(1), REST];
-      if (landing) frames = [side(1), { transform: "perspective(6em) translateY(-.05em) rotateX(5deg) scale(1.03)", filter: "blur(0px)", opacity: 1, offset: .6 }, REST];
-      w.animate(frames, { duration: ms, easing: landing ? "cubic-bezier(.25,.7,.35,1)" : "linear" });
-    });
-  }
-  // A full lap through the other names, then settle on the next one.
-  function spin() {
-    if (document.hidden) return setTimeout(spin, 1800);
-    var from = i, left = list.length + 1, at = from;
-    i = (from + 1) % list.length;
-    box.querySelectorAll(".w").forEach(function (w) {
-      w.animate([REST, { transform: "perspective(6em) translateY(-.125em) rotateX(0deg) scale(.94)", filter: "blur(0px)", opacity: 1 }], { duration: 100, fill: "forwards" });
-    });
-    setTimeout(function tick() {
-      at = (at + 1) % list.length; left--;
-      if (left) { step(at, 115); setTimeout(tick, 115); }
-      else { step(i, 620, true); setTimeout(spin, 2400); }
-    }, 100);
+    var last;
+    box.querySelectorAll(".w").forEach(function (w) { last = w.animate([side(1), { opacity: 0, offset: .3 }, REST], ROLL); });
+    // Drop the fill once it lands, so the text is drawn sharply again.
+    last.onfinish = function () {
+      box.querySelectorAll(".w").forEach(function (w) { w.getAnimations().forEach(function (x) { x.cancel(); }); });
+      setTimeout(spin, 2200);
+    };
   }
   setTimeout(spin, 1800);
 })();
