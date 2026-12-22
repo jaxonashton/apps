@@ -38,10 +38,10 @@ Focused native Mac apps that feel like they belong on your device.
 | | | |
 |:---:|---|---|
 | <img src="img/crescendo.png" alt="" width="44"> | [**Crescendo**](https://jaxonashton.github.io/apps/crescendo/) | YouTube Music, made native. *Private beta* |
-| <img src="img/worksuite.png" alt="" width="44"> | [**WorkSuite**](https://jaxonashton.github.io/apps/worksuite/) | Google Docs, Sheets and Slides, as a Mac app. *Private beta* |
-| <img src="img/carson.png" alt="" width="44"> | [**Carson**](https://jaxonashton.github.io/apps/carson/) | Google Meet, on your Mac. *Private beta* |
 | <img src="img/hotline.png" alt="" width="44"> | [**Hotline**](https://jaxonashton.github.io/apps/hotline/) | Your Mac is calling. A softphone for Google Voice. *Private beta* |
-| <img src="img/gpg-for-gmail.png" alt="" width="44"> | [**GPG for Gmail**](https://jaxonashton.github.io/apps/gpg-for-gmail/) | Decrypt PGP email in Gmail. A free, open-source Safari extension. |
+| <img src="img/worksuite.png" alt="" width="44"> | [**WorkSuite**](https://jaxonashton.github.io/apps/worksuite/) | Google Docs, Sheets and Slides, as a Mac app. *Coming soon for private beta* |
+| <img src="img/carson.png" alt="" width="44"> | [**Carson**](https://jaxonashton.github.io/apps/carson/) | Google Meet, on your Mac. *Coming soon for private beta* |
+| <img src="img/gpg-for-gmail.png" alt="" width="44"> | [**GPG for Gmail**](https://jaxonashton.github.io/apps/gpg-for-gmail/) | Decrypt PGP email in Gmail. A free, open-source Safari extension. *Private beta* |
 
 ## Let’s make something
 
