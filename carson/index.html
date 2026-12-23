@@ -82,6 +82,11 @@
   @media (prefers-reduced-motion: reduce) { .neon * { animation: none !important; opacity: 1 !important; stroke-dashoffset: 0 !important; } .neon .water { opacity: 1 !important; } }
 
   /* app mock */
+  .shot { display: block; width: 100%; height: auto; }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 28px; }
+  .shots figure { margin: 0; }
+  .shots figcaption { margin-top: 10px; text-align: center; color: var(--muted); font-size: 14px; }
+  @media (max-width: 800px) { .shots { grid-template-columns: 1fr; } }
   .stage { margin: 72px auto 0; max-width: 1040px; position: relative; }
   .stage::after { content: ""; position: absolute; inset: auto 0 -2px 0; height: 160px; background: linear-gradient(transparent, var(--stage)); pointer-events: none; }
   .win { border-radius: 16px 16px 0 0; background: #0e0d12; box-shadow: 0 40px 120px -20px rgba(138,123,255,.4), 0 0 0 1px #2a2836; overflow: hidden; text-align: left; }
@@ -238,7 +243,7 @@
     </div>
     <span class="eyebrow">Google Meet, on your Mac · Coming soon for private beta</span>
     <h1>Meet in the <em>middle.</em></h1>
-    <p class="lede">Carson is a native Mac home for Google Meet. Start or join a call from one calm screen, keep the meetings you were just in close by, and stay signed in. It isn’t another browser tab.</p>
+    <p class="lede">Carson is a native Mac home for Google Meet. See what’s next on your calendar, start or join a call from one calm screen, and stay signed in. It isn’t another browser tab.</p>
     <div class="cta">
       <a class="btn" href="https://tally.so/r/BE1VD5" target="_blank" rel="noopener">Join the waitlist</a>
       <a class="btn ghost" href="#features">See what’s inside</a>
@@ -246,36 +251,7 @@
     <p class="fine">macOS 15 or later · Apple Silicon · Sign in with your Google account</p>
 
     <div class="stage">
-      <div class="win">
-        <div class="bar"><i></i><i></i><i></i></div>
-        <div class="app">
-          <div class="side">
-            <b><img width="512" height="512" src="icon.png" alt="">Carson</b>
-            <span class="on" style="--c:#8a8798">Home</span>
-            <small>MEETINGS</small>
-            <span style="--c:#40c785">New meeting</span><span style="--c:#9d85ff">Join from clipboard</span>
-            <small>GOOGLE</small>
-            <span style="--c:#4c8bf5">Calendar</span>
-            <span class="chip">Sam Rivera</span>
-          </div>
-          <div class="main">
-            <small>Thursday, December 17</small>
-            <h3>Afternoon, Sam. <span>Who are we meeting this afternoon?</span></h3>
-            <div class="tiles">
-              <div><b>New</b><span>Start an instant meeting</span></div>
-              <div><b>Paste</b><span>Join from clipboard</span></div>
-              <div><b>Calendar</b><span>Upcoming meetings</span></div>
-            </div>
-            <div class="join">Enter a meeting code or link <i>Join</i></div>
-            <div class="recents">
-              <h4>Pick up where you left off</h4>
-              <div class="row"><em>Today</em>Weekly sync</div>
-              <div class="row"><em>Today</em>Design review</div>
-              <div class="row"><em>Yesterday</em>1:1 with Jo</div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <img class="shot" src="shots/home.png" width="1600" height="1030" alt="Carson’s home screen: New, Paste and Calendar tiles, a field for a meeting code, a Next up list of scheduled meetings and the meetings you joined recently">
     </div>
   </div>
 </header>
@@ -306,17 +282,25 @@
         <div class="keys"><kbd>⌘N</kbd><span>New meeting</span><kbd>⌘L</kbd><span>Join from clipboard</span></div></div>
       <div class="tile s2"><h3>Calendar, a keystroke away</h3><p>Open Google Calendar inside Carson with <kbd>⇧⌘K</kbd> to find the meeting you’re about to join.</p></div>
 
+      <div class="tile s6"><h3>Next up, ready to join</h3><p style="max-width:70ch">Your scheduled Google Meet meetings for the coming week sit on the home screen, from Google Calendar (read-only) or the calendars on your Mac. Click one and you’re in.</p></div>
+
       <div class="tile s3"><h3>Calls get the same polish</h3><p>Each call opens in its own window, set in a rounded panel over the gradient, with a slim header for the meeting name, a copy-link button, open in browser and Home.</p>
         <div class="call"><div class="top"><i></i><i></i><i></i><b>Design review</b><u>· abc-defg-hij</u><s>🔗 ◎ ▦</s></div>
           <div class="grid"><div><span style="--c:#ffb89e">SR</span></div><div><span style="--c:#9d85ff">JO</span></div><div><span style="--c:#40c785">AK</span></div><div><span style="--c:#ffc233">MT</span></div></div></div></div>
       <div class="tile s3"><h3>Pick up where you left off</h3><p>The meetings you join are listed on the home screen, newest first, so you can hop back into one with a click. They’re kept on your Mac, and you can clear the list any time.</p></div>
 
-      <div class="tile s2"><h3>Hang up by closing</h3><p>Close a call’s window and it ends cleanly, camera and microphone off, then Carson takes you back Home.</p></div>
+      <div class="tile s2"><h3>Always back Home</h3><p>Close a call’s window and it ends cleanly, camera and microphone off. Leave a call, or open an ended or invalid meeting, and Carson brings you back too.</p></div>
       <div class="tile s2"><h3>Links stay civil</h3><p>Anything that isn’t a Google page opens in your default browser, so Carson stays a place for meetings.</p></div>
-      <div class="tile s2"><h3>Light, Dark or System</h3><p>The home screen follows your Mac, with a calm glow in both.</p></div>
+      <div class="tile s2"><h3>Make it yours</h3><p>Light, Dark or System, with a soft color gradient or frosted glass behind the window.</p></div>
 
       <div class="tile s3"><h3>Sign in, switch or sign out</h3><p>A sidebar account chip shows who’s signed in and lets you switch account or sign out. The App menu shows only the option that applies.</p></div>
       <div class="tile s3"><h3>Help, when something breaks</h3><p>Help › Report an Issue bundles the app’s log, version and Mac model into one note you can email. It never includes your Google account, cookies, meeting codes or anything said or shown in a meeting.</p></div>
+      <div class="tile s3"><h3>Updates itself</h3><p>Carson checks for new builds, verifies each one is signed by us, and installs it for you.</p></div>
+      <div class="tile s3"><h3>Settings in two tabs</h3><p>One for Carson’s look and updates, one for Google Meet: your account, Meet links and your calendar.</p></div>
+    </div>
+    <div class="shots">
+      <figure><img class="shot" src="shots/settings-carson.png" width="859" height="1000" loading="lazy" alt="Carson settings tab with appearance, window background and update options"><figcaption>Carson settings</figcaption></figure>
+      <figure><img class="shot" src="shots/settings-meet.png" width="859" height="1000" loading="lazy" alt="Google Meet settings tab with account, Meet links and Google Calendar"><figcaption>Google Meet settings</figcaption></figure>
     </div>
   </div>
 </section>
@@ -355,9 +339,9 @@
     </div>
     <div class="bento">
       <div class="tile s2"><h3>You sign in with Google</h3><p>On Google’s own sign-in page, inside the app. Carson never asks for, shows or stores your password.</p></div>
-      <div class="tile s2"><h3>It talks to Google</h3><p>Your calls run on Google’s service, under Google’s privacy policy and your organization’s rules. Carson changes how it looks and feels on your Mac, not who runs it.</p></div>
+      <div class="tile s2"><h3>It talks to Google</h3><p>Your calls run on Google’s service, under Google’s privacy policy and your organization’s rules. Apart from that, Carson only checks our download server for updates, which you can turn off.</p></div>
       <div class="tile s2"><h3>No analytics</h3><p>There is no analytics, advertising or tracking code in the app.</p></div>
-      <div class="tile s3"><h3>What it remembers stays on your Mac</h3><p>Your recent meetings, and the name and photo shown in the sidebar, are kept in the app’s own storage on your Mac. None of it is sent anywhere, and you can clear it by signing out or clearing recents.</p></div>
+      <div class="tile s3"><h3>What it remembers stays on your Mac</h3><p>Your recent meetings, and the name and photo shown in the sidebar, are kept on your Mac, and you can clear them by signing out or clearing recents. If you connect a calendar it is only read, to list your meetings, and nothing from it is sent to us.</p></div>
       <div class="tile s3"><h3>Camera and microphone are yours to allow</h3><p>macOS asks before Carson can use them, and they switch off when you close the call’s window.</p></div>
     </div>
   </div>
@@ -372,7 +356,7 @@
     </div>
     <div class="devices">
       <div class="device"><h3>Now <span class="tag r">In progress</span></h3><p>What’s being worked on.</p><ul><li>Getting ready for a private beta</li><li>Testing long calls and screen sharing</li></ul></div>
-      <div class="device"><h3>Up next <span class="tag">Planned</span></h3><p>Lined up after that.</p><ul><li>A signed and notarized build</li><li>Automatic updates</li><li>Joining upcoming meetings from the home screen</li></ul></div>
+      <div class="device"><h3>Up next <span class="tag">Planned</span></h3><p>Lined up after that.</p><ul><li>A signed and notarized build</li><li>“Next up” support for more Mac calendar apps, including Apple Calendar, Fantastical and BusyCal</li></ul></div>
       <div class="device"><h3>On the radar <span class="tag">Exploring</span></h3><p>Ideas we like. No promises yet.</p><ul><li>A menu bar icon for a quick join</li><li>Meeting-start reminders</li><li>A matching home for your other Google apps, in WorkSuite</li></ul></div>
     </div>
     <div class="cta"><a class="btn ghost" href="changelog/">View the Changelog</a></div>
