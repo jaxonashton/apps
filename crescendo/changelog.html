@@ -27,7 +27,7 @@
   @font-face { font-family: "Lato"; font-weight: 400; src: url(fonts/Lato-Regular.ttf); }
   @font-face { font-family: "Lato"; font-weight: 700; src: url(fonts/Lato-Bold.ttf); }
   @font-face { font-family: "Lato"; font-weight: 900; src: url(fonts/Lato-Black.ttf); }
-  :root { --red: #FF0033; --ember: #FF5A75; --stage: #0B0B0C; --panel: #121212; --text: #fff; --sub: #A7A7A7; --muted: #6A6A6A;
+  :root { --red: #FF0033; --ember: #FF5A75; --stage: #0B0B0C; --panel: #121212; --text: #fff; --sub: #A7A7A7; --muted: #8C8C8C;
     --font: "Lato", -apple-system, "Helvetica Neue", Arial, sans-serif; }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--stage); color: var(--text); font: 17px/1.6 var(--font); }
@@ -58,22 +58,27 @@
   footer { max-width: 1160px; margin: 0 auto; padding: 28px 32px 48px; border-top: 1px solid #262930; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; font: 400 14px/1.5 Lato, system-ui, sans-serif; color: #A8A9B0; }
   footer a { color: #A8A9B0; text-decoration: underline; font-weight: 400; }
   @media (max-width: 700px) { h1 { font-size: 48px; } li.entry { grid-template-columns: 1fr; gap: 8px; } .items li { grid-template-columns: 1fr; gap: 4px; } }
+  .skip { position: absolute; left: -9999px; top: 8px; z-index: 100; background: #fff; color: #000; padding: 10px 16px; border-radius: 8px; font-weight: 700; text-decoration: none; }
+  .skip:focus { left: 12px; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 </style>
 <script src="https://analytics.ahrefs.com/analytics.js" data-key="YI5WWChBziEVMXxw/VDbDQ" async></script>
 </head>
 <body>
-<div class="nav"><div class="wrap">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Main"><div class="wrap">
   <a href="./"><img src="crescendo-lockup-mono-white.png" alt="crescendo"></a>
   <a class="back" href="./">Back to Crescendo</a>
-</div></div>
+</div></nav>
 <header class="top"><div class="wrap">
   <span class="eyebrow">Changelog</span>
   <h1>What’s new.</h1>
   <p class="lede">Every build of Crescendo, newest first, with what’s new, what’s better and what we’ve fixed. Updates arrive on their own, so you’ll usually see these in the app before you read them here.</p>
 </div></header>
-<main class="wrap">
+<main class="wrap" id="main">
 <ol>
-<li class="entry"><div class="meta"><div class="ver">2026.357.896</div><div class="date">December 23, 2026</div><div class="latest">Latest</div></div><ul class="items"><li><span class="tag improved">Improved</span><span class="txt">Crescendo now keeps your place, so after a restart or update your song is waiting, paused, where you left it.</span></li></ul></li>
+<li class="entry"><div class="meta"><div class="ver">2026.357.898</div><div class="date">December 23, 2026</div><div class="latest">Latest</div></div><ul class="items"><li><span class="tag improved">Improved</span><span class="txt">Easier to read and use with VoiceOver and the keyboard: text on your accent color always has strong contrast, dim text is a little brighter, the player&#x27;s buttons are spoken aloud, and small buttons are easier to hit</span></li></ul></li>
+<li class="entry"><div class="meta"><div class="ver">2026.357.896</div><div class="date">December 23, 2026</div></div><ul class="items"><li><span class="tag improved">Improved</span><span class="txt">Crescendo now keeps your place, so after a restart or update your song is waiting, paused, where you left it.</span></li></ul></li>
 <li class="entry"><div class="meta"><div class="ver">2026.357.888</div><div class="date">December 23, 2026</div></div><ul class="items"><li><span class="tag fixed">Fixed</span><span class="txt">Shared badge links now show the new badge art.</span></li></ul></li>
 <li class="entry"><div class="meta"><div class="ver">2026.357.887</div><div class="date">December 23, 2026</div></div><ul class="items"><li><span class="tag new">New</span><span class="txt">Each badge now has its own emblem, in the app, in saved pictures and in shared links.</span></li></ul></li>
 <li class="entry"><div class="meta"><div class="ver">2026.357.885</div><div class="date">December 23, 2026</div></div><ul class="items"><li><span class="tag improved">Improved</span><span class="txt">A shared badge now shows its own picture on X, Threads, Bluesky and Facebook.</span></li></ul></li>

@@ -27,7 +27,7 @@
   @font-face { font-family: "Lato"; font-weight: 400; src: url(fonts/Lato-Regular.ttf); }
   @font-face { font-family: "Lato"; font-weight: 700; src: url(fonts/Lato-Bold.ttf); }
   @font-face { font-family: "Lato"; font-weight: 900; src: url(fonts/Lato-Black.ttf); }
-  :root { --red: #FF0033; --ember: #FF5A75; --stage: #0B0B0C; --panel: #121212; --text: #fff; --sub: #A7A7A7; --muted: #6A6A6A;
+  :root { --red: #FF0033; --ember: #FF5A75; --stage: #0B0B0C; --panel: #121212; --text: #fff; --sub: #A7A7A7; --muted: #8C8C8C;
     --font: "Lato", -apple-system, "Helvetica Neue", Arial, sans-serif; }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--stage); color: var(--text); font: 17px/1.6 var(--font); }
@@ -90,6 +90,9 @@
   .credit a { color: #fff; text-decoration-color: var(--ember); text-underline-offset: 3px; }
   main.wrap { padding-bottom: 24px; }
   @media (max-width: 700px) { section.block h2 { font-size: 30px; } ol.steps li { padding: 18px 18px 18px 64px; } ol.steps li::before { left: 16px; } }
+  .skip { position: absolute; left: -9999px; top: 8px; z-index: 100; background: #fff; color: #000; padding: 10px 16px; border-radius: 8px; font-weight: 700; text-decoration: none; }
+  .skip:focus { left: 12px; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 </style>
 <script src="https://analytics.ahrefs.com/analytics.js" data-key="YI5WWChBziEVMXxw/VDbDQ" async></script>
 <script type="application/ld+json">
@@ -118,17 +121,18 @@
 </script>
 </head>
 <body>
-<div class="nav"><div class="wrap">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Main"><div class="wrap">
   <a href="./"><img src="crescendo-lockup-mono-white.png" alt="crescendo"></a>
   <a class="back" href="./">Back to Crescendo</a>
-</div></div>
+</div></nav>
 <header class="top"><div class="wrap">
   <span class="eyebrow">Help</span>
   <h1>Getting started.</h1>
   <p class="lede">Everything you need to install Crescendo, a few answers to common questions, and a thank-you to the work it’s built on.</p>
   <nav class="toc" aria-label="On this page"><a href="#install">Install guide</a><a href="#faq">Questions</a><a href="#credits">Credits</a></nav>
 </div></header>
-<main class="wrap">
+<main class="wrap" id="main">
 
 <section class="block" id="install">
   <h2>Install guide</h2>
