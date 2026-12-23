@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help — Crescendo</title>
+<link rel="canonical" href="https://jaxonashton.github.io/apps/crescendo/help">
+<meta name="description" content="How to install Crescendo, answers to common questions, and credits.">
+<link rel="icon" type="image/png" sizes="32x32" href="https://jaxonashton.github.io/apps/img/favicon-crescendo-32.png">
+<link rel="apple-touch-icon" href="https://jaxonashton.github.io/apps/img/apple-touch-crescendo.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JFMedia App Studio">
+<meta property="og:title" content="Help — Crescendo">
+<meta property="og:description" content="How to install Crescendo, answers to common questions, and credits.">
+<meta property="og:url" content="https://jaxonashton.github.io/apps/crescendo/help">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://jaxonashton.github.io/apps/img/og-crescendo.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Crescendo, a player for YouTube Music on Mac">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Help — Crescendo">
+<meta name="twitter:description" content="How to install Crescendo, answers to common questions, and credits.">
+<meta name="twitter:image" content="https://jaxonashton.github.io/apps/img/og-crescendo.png">
+<meta name="twitter:image:alt" content="Crescendo, a player for YouTube Music on Mac">
+<style>
+  @font-face { font-family: "Lato"; font-weight: 400; src: url(fonts/Lato-Regular.ttf); }
+  @font-face { font-family: "Lato"; font-weight: 700; src: url(fonts/Lato-Bold.ttf); }
+  @font-face { font-family: "Lato"; font-weight: 900; src: url(fonts/Lato-Black.ttf); }
+  :root { --red: #FF0033; --ember: #FF5A75; --stage: #0B0B0C; --panel: #121212; --text: #fff; --sub: #A7A7A7; --muted: #6A6A6A;
+    --font: "Lato", -apple-system, "Helvetica Neue", Arial, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--stage); color: var(--text); font: 17px/1.6 var(--font); }
+  a { color: inherit; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 32px; }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 84px; max-width: 1120px; }
+  .nav img { height: 44px; display: block; margin-left: -10px; }
+  .nav a.back { text-decoration: none; color: var(--sub); font-weight: 700; font-size: 15px; }
+  .nav a.back:hover { color: #fff; }
+  header.top { padding: 56px 0 40px; background: radial-gradient(760px 360px at 50% -40px, rgba(255,0,51,.26), transparent 70%); text-align: center; }
+  .eyebrow { display: inline-block; font-size: 13px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; color: var(--ember); margin-bottom: 18px; }
+  h1 { margin: 0; font-weight: 900; letter-spacing: -.04em; line-height: 1.02; font-size: 72px; }
+  .lede { margin: 20px auto 0; max-width: 560px; font-size: 19px; color: #c9c9c9; }
+  li.entry { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 32px; padding: 28px 0; border-top: 1px solid #1f2024; }
+  li.entry:first-child { border-top: 0; }
+  .meta .ver { font-weight: 900; font-size: 18px; letter-spacing: -.01em; }
+  .meta .date { font-size: 14px; color: var(--muted); margin-top: 2px; }
+  .meta .latest { display: inline-block; margin-top: 8px; font-size: 11px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; color: var(--ember);
+    background: rgba(255,0,51,.14); padding: 3px 9px; border-radius: 999px; }
+  .items { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .items li { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 14px; align-items: baseline; color: #d4d4d4; font-size: 18px; }
+  .tag { justify-self: start; font-size: 11px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; }
+  .tag.new { color: #ff5a75; background: rgba(255,0,51,.16); }
+  .tag.improved { color: #c9c9c9; background: #1f1f22; }
+  .tag.fixed { color: #9fd8b0; background: rgba(60,180,100,.16); }
+  .foot { margin: 0 0 56px; font-size: 14px; color: var(--muted); }
+  footer { max-width: 1160px; margin: 0 auto; padding: 28px 32px 48px; border-top: 1px solid #262930; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; font: 400 14px/1.5 Lato, system-ui, sans-serif; color: #A8A9B0; }
+  footer a { color: #A8A9B0; text-decoration: underline; font-weight: 400; }
+  @media (max-width: 700px) { h1 { font-size: 48px; } li.entry { grid-template-columns: 1fr; gap: 8px; } .items li { grid-template-columns: 1fr; gap: 4px; } }
+
+  header.top { padding-bottom: 28px; }
+  nav.toc { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 28px 0 0; }
+  nav.toc a { text-decoration: none; font-weight: 700; font-size: 15px; color: #d4d4d4; background: #17171a; border: 1px solid #26272c; padding: 8px 16px; border-radius: 999px; }
+  nav.toc a:hover { color: #fff; border-color: #3a3b42; }
+  section.block { padding: 44px 0 8px; scroll-margin-top: 12px; }
+  section.block h2 { margin: 0 0 6px; font-weight: 900; letter-spacing: -.03em; font-size: 38px; line-height: 1.1; }
+  section.block > p.sub { margin: 0 0 26px; color: var(--sub); font-size: 18px; }
+  ol.steps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; gap: 14px; }
+  ol.steps li { counter-increment: s; position: relative; background: var(--panel); border: 1px solid #1f2024; border-radius: 16px; padding: 20px 22px 20px 72px; color: #d4d4d4; }
+  ol.steps li::before { content: counter(s); position: absolute; left: 22px; top: 18px; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+    font-weight: 900; font-size: 16px; color: var(--ember); background: rgba(255,0,51,.14); }
+  ol.steps li b { color: #fff; }
+  .note { margin: 22px 0 0; padding: 16px 20px; border-left: 3px solid var(--red); background: #111113; border-radius: 0 12px 12px 0; color: #c9c9c9; font-size: 16px; }
+  details { background: var(--panel); border: 1px solid #1f2024; border-radius: 14px; margin: 0 0 10px; }
+  details[open] { border-color: #2c2d33; }
+  summary { cursor: pointer; list-style: none; padding: 18px 54px 18px 22px; font-weight: 700; font-size: 18px; position: relative; border-radius: 14px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: ""; position: absolute; right: 24px; top: 50%; width: 9px; height: 9px; border-right: 2px solid var(--sub); border-bottom: 2px solid var(--sub);
+    transform: translateY(-70%) rotate(45deg); transition: transform .18s; }
+  details[open] summary::after { transform: translateY(-30%) rotate(-135deg); }
+  summary:focus-visible, nav.toc a:focus-visible, a:focus-visible { outline: 2px solid var(--ember); outline-offset: 3px; }
+  details .ans { padding: 0 22px 20px; color: #c9c9c9; font-size: 17px; }
+  details .ans p { margin: 0 0 10px; }
+  details .ans p:last-child { margin-bottom: 0; }
+  code, kbd { font: 600 14px/1 ui-monospace, "SF Mono", Menlo, monospace; background: #1b1b1f; border: 1px solid #2a2b31; border-radius: 6px; padding: 3px 7px; color: #e6e6e6; }
+  .credits { display: grid; gap: 12px; }
+  .credit { background: var(--panel); border: 1px solid #1f2024; border-radius: 14px; padding: 18px 22px; color: #c9c9c9; font-size: 16px; }
+  .credit h3 { margin: 0 0 4px; color: #fff; font-size: 18px; }
+  .credit p { margin: 0; }
+  .credit a { color: #fff; text-decoration-color: var(--ember); text-underline-offset: 3px; }
+  main.wrap { padding-bottom: 24px; }
+  @media (max-width: 700px) { section.block h2 { font-size: 30px; } ol.steps li { padding: 18px 18px 18px 64px; } ol.steps li::before { left: 16px; } }
+</style>
+<script src="https://analytics.ahrefs.com/analytics.js" data-key="YI5WWChBziEVMXxw/VDbDQ" async></script>
+</head>
+<body>
+<div class="nav"><div class="wrap">
+  <a href="./"><img src="crescendo-lockup-mono-white.png" alt="crescendo"></a>
+  <a class="back" href="./">Back to Crescendo</a>
+</div></div>
+<header class="top"><div class="wrap">
+  <span class="eyebrow">Help</span>
+  <h1>Getting started.</h1>
+  <p class="lede">Everything you need to install Crescendo, a few answers to common questions, and a thank-you to the work it’s built on.</p>
+  <nav class="toc" aria-label="On this page"><a href="#install">Install guide</a><a href="#faq">Questions</a><a href="#credits">Credits</a></nav>
+</div></header>
+<main class="wrap">
+
+<section class="block" id="install">
+  <h2>Install guide</h2>
+  <p class="sub">It takes about a minute. You only do the first-launch step once.</p>
+  <ol class="steps">
+    <li><b>Open the installer.</b> Double-click the file you downloaded, the one ending in <code>.dmg</code>. A small window opens with Crescendo inside.</li>
+    <li><b>Drag Crescendo into Applications.</b> Then eject the installer from the Finder sidebar and you can delete the <code>.dmg</code>.</li>
+    <li><b>Open Crescendo.</b> The first time, macOS says it can’t verify the app. That’s expected for a private beta build (more on that below). Click <b>Done</b>, not Move to Trash.</li>
+    <li><b>Allow it once.</b> Open <b>System Settings › Privacy &amp; Security</b> and scroll down to Security. Next to “Crescendo was blocked,” click <b>Open Anyway</b>, confirm with Touch ID or your password, then click <b>Open</b>.</li>
+    <li><b>Sign in and listen.</b> Sign in with your own Google account on Google’s page inside the app. A short welcome tour shows you around, and you can replay it any time from <b>Help › Welcome Tour</b>.</li>
+  </ol>
+  <p class="note"><b>Why the extra step?</b> Apple checks apps it has “notarized,” and Crescendo’s private beta builds aren’t notarized yet, so macOS asks you to confirm once. Nothing is wrong with the download. Notarization is planned for the public release, and once you’ve allowed the app, updates arrive on their own without asking again.</p>
+  <p class="note"><b>What you’ll need:</b> a Mac with Apple silicon (M1 or later) running macOS 15 or later, and a YouTube Music account.</p>
+</section>
+
+<section class="block" id="faq">
+  <h2>Questions</h2>
+  <p class="sub">Short answers to what people ask most.</p>
+
+  <details><summary>How do I get Crescendo?</summary><div class="ans">
+    <p>Crescendo is in a private beta for Mac, and access is by invitation. You can ask to join from the button on the <a href="./">home page</a>, and we’ll send an invitation as spots open up.</p>
+  </div></details>
+
+  <details><summary>Is Crescendo made by Google or YouTube?</summary><div class="ans">
+    <p>No. Crescendo is an independent project. It isn’t affiliated with, endorsed by, or sponsored by Google or YouTube. It plays YouTube Music, which is still Google’s service, in a native Mac app with its own look and features.</p>
+  </div></details>
+
+  <details><summary>Do I need a YouTube Music account?</summary><div class="ans">
+    <p>Yes, your own. Crescendo plays what your account plays: your library, your playlists, your recommendations. It doesn’t block ads, so what you hear follows your account, the same as on the YouTube Music website.</p>
+  </div></details>
+
+  <details><summary>Which Macs does it work on?</summary><div class="ans">
+    <p>Macs with Apple silicon (M1 or later) running macOS 15 or later. Intel Macs aren’t supported.</p>
+  </div></details>
+
+  <details><summary>Is my listening private?</summary><div class="ans">
+    <p>Crescendo has no account of its own, no ads and no tracking. Your settings, pinned playlists and listening stats stay on your Mac, and you can turn the stats off or reset them in Settings. Your listening itself still happens on Google’s service, under Google’s privacy policy. The full details are in the <a href="./#privacy">privacy section</a> of the home page.</p>
+  </div></details>
+
+  <details><summary>How do updates work?</summary><div class="ans">
+    <p>Crescendo checks for a new version once a day and offers to install it. You can also choose <b>Crescendo › Check for Updates…</b> whenever you like. Each release is listed on the <a href="changelog">changelog</a>.</p>
+  </div></details>
+
+  <details><summary>Why does the equalizer ask for System Audio Recording?</summary><div class="ans">
+    <p>The first time you turn the equalizer on, macOS asks for permission so Crescendo can shape its own sound. It doesn’t save or send anything it hears. If you say no, the equalizer simply stays off and everything else works as usual.</p>
+  </div></details>
+
+  <details><summary>Something isn’t working. What should I do?</summary><div class="ans">
+    <p>Choose <b>Help › Report an Issue…</b>. It puts together a short text file you can read before anything is shared: app and macOS versions, your Mac model, the app’s settings and a log of recent activity. It never includes your account name or email, your sign-in details or what you listen to. If you’d rather look at the logs yourself, <b>Help › Show Logs in Finder</b> opens the folder. You can also write to us from the <a href="https://jaxonashton.github.io/apps/contact/">contact page</a>.</p>
+  </div></details>
+
+  <details><summary>Is there an iPhone or iPad version?</summary><div class="ans">
+    <p>Not yet. Crescendo is a Mac app today, and iPhone and iPad are planned for later. We don’t have dates to share, and we’d rather get the Mac version right first.</p>
+  </div></details>
+
+  <details><summary>How do I uninstall it?</summary><div class="ans">
+    <p>Quit Crescendo, then drag it from Applications to the Trash. If you’d like to be thorough, you can also delete its logs folder, <code>~/Library/Logs/Crescendo</code>.</p>
+  </div></details>
+</section>
+
+<section class="block" id="credits">
+  <h2>Credits</h2>
+  <p class="sub">Crescendo stands on some good work by others.</p>
+  <div class="credits">
+    <div class="credit"><h3>Sparkle</h3><p>Automatic updates are powered by <a href="https://sparkle-project.org" target="_blank" rel="noopener">Sparkle</a>, an open-source framework by Andy Matuschak and its contributors, used under its open-source license.</p></div>
+    <div class="credit"><h3>Lato</h3><p>This website is set in Lato, designed by Łukasz Dziedzic of tyPoland and used under the <a href="https://openfontlicense.org" target="_blank" rel="noopener">SIL Open Font License</a>. Copyright © 2010–2011 Łukasz Dziedzic, with Reserved Font Name “Lato.”</p></div>
+    <div class="credit"><h3>YouTube Music</h3><p>The music, artwork and sign-in come from YouTube Music, a service of Google. YouTube and Google are trademarks of Google LLC. Crescendo’s name, logo and icon are our own, and Crescendo isn’t affiliated with Google or YouTube.</p></div>
+  </div>
+</section>
+
+<p class="foot" style="margin-top:48px">Crescendo is in private beta for Mac. It’s an independent project and isn’t affiliated with Google or YouTube.</p>
+</main>
+<footer>
+<div>© 2026 <a href="https://jaxonfox.media">JFMedia</a></div>
+<div style="display:flex;flex-wrap:wrap;gap:20px">
+<a href="changelog">Changelog</a>
+<a href="https://jaxonashton.github.io/apps/privacy/">Privacy Policy</a>
+<a href="https://jaxonashton.github.io/apps/terms/">Terms of Service</a>
+<a href="https://jaxonashton.github.io/apps/contact/">Contact</a>
+</div>
+</footer>
+</body>
+</html>
