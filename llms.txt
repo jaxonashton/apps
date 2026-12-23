@@ -21,7 +21,7 @@ JFMedia's main site is https://jaxonfox.media. This page lists the apps and link
 
 ## Requirements
 
-- macOS 13 or later (Apple Silicon) for the apps above. Sign-in uses your own Google account.
+- macOS 15 or later (Apple Silicon) for the apps above. Sign-in uses your own Google account.
 
 ## Notes
 
