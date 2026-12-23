@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help — Hotline</title>
+<link rel="canonical" href="https://jaxonashton.github.io/apps/hotline/help">
+<meta name="description" content="How to install Hotline, answers to common questions, and credits.">
+<link rel="icon" type="image/png" sizes="32x32" href="https://jaxonashton.github.io/apps/img/favicon-hotline-32.png">
+<link rel="apple-touch-icon" href="https://jaxonashton.github.io/apps/img/apple-touch-hotline.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JFMedia App Studio">
+<meta property="og:title" content="Help — Hotline">
+<meta property="og:description" content="How to install Hotline, answers to common questions, and credits.">
+<meta property="og:url" content="https://jaxonashton.github.io/apps/hotline/help">
+<meta property="og:image" content="https://jaxonashton.github.io/apps/img/og-hotline.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  @font-face { font-family: "Lato"; font-weight: 400; src: url(../crescendo/fonts/Lato-Regular.ttf); }
+  @font-face { font-family: "Lato"; font-weight: 700; src: url(../crescendo/fonts/Lato-Bold.ttf); }
+  @font-face { font-family: "Lato"; font-weight: 900; src: url(../crescendo/fonts/Lato-Black.ttf); }
+  :root { --red: #8a7bff; --ember: #19d9ff; --stage: #0c0b11; --panel: #14131b; --text: #fff; --sub: #a9a7b8; --muted: #6d6b7c;
+    --font: "Lato", -apple-system, "Helvetica Neue", Arial, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--stage); color: var(--text); font: 17px/1.6 var(--font); }
+  a { color: inherit; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 32px; }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 84px; max-width: 1120px; }
+  .nav a.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 900; font-size: 20px; letter-spacing: -.02em; }
+  .nav img { height: 38px; width: 38px; display: block; }
+  .nav a.back { text-decoration: none; color: var(--sub); font-weight: 700; font-size: 15px; }
+  .nav a.back:hover { color: #fff; }
+  header.top { padding: 56px 0 40px; background: radial-gradient(760px 360px at 50% -40px, rgba(138,123,255,.28), transparent 70%); text-align: center; }
+  .eyebrow { display: inline-block; font-size: 13px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; color: var(--ember); margin-bottom: 18px; }
+  h1 { margin: 0; font-weight: 900; letter-spacing: -.04em; line-height: 1.02; font-size: 72px; }
+  .lede { margin: 20px auto 0; max-width: 560px; font-size: 19px; color: #c9c9c9; }
+  li.entry { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 32px; padding: 28px 0; border-top: 1px solid #1f2024; }
+  li.entry:first-child { border-top: 0; }
+  .meta .ver { font-weight: 900; font-size: 18px; letter-spacing: -.01em; }
+  .meta .date { font-size: 14px; color: var(--muted); margin-top: 2px; }
+  .meta .latest { display: inline-block; margin-top: 8px; font-size: 11px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; color: var(--ember);
+    background: rgba(138,123,255,.18); padding: 3px 9px; border-radius: 999px; }
+  .items { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .items li { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 14px; align-items: baseline; color: #d4d4d4; font-size: 18px; }
+  .tag { justify-self: start; font-size: 11px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; }
+  .tag.new { color: #ff5a75; background: rgba(255,0,51,.16); }
+  .tag.improved { color: #c9c9c9; background: #1f1f22; }
+  .tag.fixed { color: #9fd8b0; background: rgba(60,180,100,.16); }
+  .foot { margin: 0 0 56px; font-size: 14px; color: var(--muted); }
+  footer { max-width: 1160px; margin: 0 auto; padding: 28px 32px 48px; border-top: 1px solid #262930; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; font: 400 14px/1.5 Lato, system-ui, sans-serif; color: #A8A9B0; }
+  footer a { color: #A8A9B0; text-decoration: underline; font-weight: 400; }
+  @media (max-width: 700px) { h1 { font-size: 48px; } li.entry { grid-template-columns: 1fr; gap: 8px; } .items li { grid-template-columns: 1fr; gap: 4px; } }
+
+  header.top { padding-bottom: 28px; }
+  nav.toc { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 28px 0 0; }
+  nav.toc a { text-decoration: none; font-weight: 700; font-size: 15px; color: #d4d4d4; background: #17171a; border: 1px solid #26272c; padding: 8px 16px; border-radius: 999px; }
+  nav.toc a:hover { color: #fff; border-color: #3a3b42; }
+  section.block { padding: 44px 0 8px; scroll-margin-top: 12px; }
+  section.block h2 { margin: 0 0 6px; font-weight: 900; letter-spacing: -.03em; font-size: 38px; line-height: 1.1; }
+  section.block > p.sub { margin: 0 0 26px; color: var(--sub); font-size: 18px; }
+  ol.steps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; gap: 14px; }
+  ol.steps li { counter-increment: s; position: relative; background: var(--panel); border: 1px solid #1f2024; border-radius: 16px; padding: 20px 22px 20px 72px; color: #d4d4d4; }
+  ol.steps li::before { content: counter(s); position: absolute; left: 22px; top: 18px; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+    font-weight: 900; font-size: 16px; color: var(--ember); background: rgba(138,123,255,.18); }
+  ol.steps li b { color: #fff; }
+  .note { margin: 22px 0 0; padding: 16px 20px; border-left: 3px solid var(--red); background: #111113; border-radius: 0 12px 12px 0; color: #c9c9c9; font-size: 16px; }
+  details { background: var(--panel); border: 1px solid #1f2024; border-radius: 14px; margin: 0 0 10px; }
+  details[open] { border-color: #2c2d33; }
+  summary { cursor: pointer; list-style: none; padding: 18px 54px 18px 22px; font-weight: 700; font-size: 18px; position: relative; border-radius: 14px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: ""; position: absolute; right: 24px; top: 50%; width: 9px; height: 9px; border-right: 2px solid var(--sub); border-bottom: 2px solid var(--sub);
+    transform: translateY(-70%) rotate(45deg); transition: transform .18s; }
+  details[open] summary::after { transform: translateY(-30%) rotate(-135deg); }
+  summary:focus-visible, nav.toc a:focus-visible, a:focus-visible { outline: 2px solid var(--ember); outline-offset: 3px; }
+  details .ans { padding: 0 22px 20px; color: #c9c9c9; font-size: 17px; }
+  details .ans p { margin: 0 0 10px; }
+  details .ans p:last-child { margin-bottom: 0; }
+  code, kbd { font: 600 14px/1 ui-monospace, "SF Mono", Menlo, monospace; background: #1b1b1f; border: 1px solid #2a2b31; border-radius: 6px; padding: 3px 7px; color: #e6e6e6; }
+  .credits { display: grid; gap: 12px; }
+  .credit { background: var(--panel); border: 1px solid #1f2024; border-radius: 14px; padding: 18px 22px; color: #c9c9c9; font-size: 16px; }
+  .credit h3 { margin: 0 0 4px; color: #fff; font-size: 18px; }
+  .credit p { margin: 0; }
+  .credit a { color: #fff; text-decoration-color: var(--ember); text-underline-offset: 3px; }
+  main.wrap { padding-bottom: 24px; }
+  @media (max-width: 700px) { section.block h2 { font-size: 30px; } ol.steps li { padding: 18px 18px 18px 64px; } ol.steps li::before { left: 16px; } }
+</style>
+<script src="https://analytics.ahrefs.com/analytics.js" data-key="YI5WWChBziEVMXxw/VDbDQ" async></script>
+</head>
+<body>
+<div class="nav"><div class="wrap">
+  <a class="brand" href="./"><img width="512" height="512" src="icon.png" alt="">Hotline</a>
+  <a class="back" href="./">Back to Hotline</a>
+</div></div>
+<header class="top"><div class="wrap">
+  <span class="eyebrow">Help</span>
+  <h1>Getting started.</h1>
+  <p class="lede">Everything you need to install Hotline, a few answers to common questions, and a thank-you to the work it’s built on.</p>
+  <nav class="toc" aria-label="On this page"><a href="#install">Install guide</a><a href="#faq">Questions</a><a href="#credits">Credits</a></nav>
+</div></header>
+<main class="wrap">
+
+<section class="block" id="install">
+  <h2>Install guide</h2>
+  <p class="sub">It takes a couple of minutes. You only do the first-launch step once.</p>
+  <ol class="steps">
+    <li><b>Open the installer.</b> Double-click the file you downloaded, the one ending in <code>.dmg</code>.</li>
+    <li><b>Drag Hotline into Applications.</b> Then eject the installer from the Finder sidebar.</li>
+    <li><b>Open Hotline.</b> macOS blocks it the first time. That’s expected for a private beta build (more on that below). Click <b>Done</b>, not Move to Trash.</li>
+    <li><b>Allow it once.</b> Open <b>System Settings › Privacy &amp; Security</b>, scroll down to Security, click <b>Open Anyway</b> next to Hotline and confirm.</li>
+    <li><b>Enter your invite code.</b> It’s in your invitation email, works on up to two Macs and is yours alone.</li>
+    <li><b>Sign in with Google.</b> Use the account that has your Google Voice number. You sign in on Google’s own page.</li>
+    <li><b>Allow the microphone.</b> It is used only while you’re on a call. A short welcome tour shows you around, and you can replay it from <b>Help › Welcome to Hotline</b>.</li>
+  </ol>
+  <p class="note"><b>Why the extra step?</b> Apple checks apps it has “notarized,” and Hotline’s private beta builds aren’t notarized yet, so macOS asks you to confirm once. Notarization is planned.</p>
+  <p class="note"><b>What you’ll need:</b> a Mac with Apple silicon (M1 or later) running macOS 15 or later, and a Google account with a Google Voice number.</p>
+</section>
+
+<section class="block" id="faq">
+  <h2>Questions</h2>
+  <p class="sub">Short answers to what people ask most.</p>
+
+  <details><summary>How do I get Hotline?</summary><div class="ans">
+    <p>Hotline is in a private beta for Mac, and access is by invitation. Ask to join from the button on the <a href="./">home page</a>, and we’ll send an invite code as spots open up.</p>
+  </div></details>
+
+  <details><summary>Is Hotline made by Google?</summary><div class="ans">
+    <p>No. Hotline is an independent app. It isn’t affiliated with, endorsed by or sponsored by Google. It puts Google Voice, which is still Google’s service, in a native Mac softphone.</p>
+  </div></details>
+
+  <details><summary>What do I need to use it?</summary><div class="ans">
+    <p>A Mac with Apple silicon (M1 or later) running macOS 15 or later, and a Google account that has a Google Voice number. Hotline uses one Google account at a time.</p>
+  </div></details>
+
+  <details><summary>Can I call emergency services?</summary><div class="ans">
+    <p>No. Don’t rely on Hotline to reach 911 or any emergency service. Use a phone.</p>
+  </div></details>
+
+  <details><summary>Why isn’t it ringing?</summary><div class="ans">
+    <p>Calls ring only while Hotline is running. Closing the window is fine; quitting isn’t. To have it ready after a restart, turn on <b>Open Hotline at login</b> in Settings, and use <b>Run in the background</b> to keep it in the menu bar without a Dock icon.</p>
+    <p>Check that <b>Do not disturb</b> is off. It is the same setting as in Google Voice. Then, in Settings, open the <b>Google Voice</b> tab and make sure <b>Ring on Web</b> is on under Calls.</p>
+  </div></details>
+
+  <details><summary>Why can’t the other person hear me?</summary><div class="ans">
+    <p>Hotline needs your microphone. Open Settings to see whether it’s allowed, or check <b>System Settings › Privacy &amp; Security › Microphone</b>.</p>
+  </div></details>
+
+  <details><summary>Can Hotline open phone links from other apps?</summary><div class="ans">
+    <p>Yes. In Settings, click <b>Use Hotline…</b> next to the phone links line. A phone link fills in the dial pad; it never places a call by itself.</p>
+  </div></details>
+
+  <details><summary>Does it answer calls automatically?</summary><div class="ans">
+    <p>Only if you turn on <b>Auto-answer incoming calls</b>. It answers after 3 seconds, which opens your microphone to whoever is calling.</p>
+  </div></details>
+
+  <details><summary>What happens to my messages and contacts?</summary><div class="ans">
+    <p>They stay on Google’s service, under Google’s privacy policy and your organization’s rules. Hotline has no analytics, ads or tracking. Contacts and labels are also kept on your Mac so they show right away, and signing out removes them.</p>
+    <p>During the private beta, our access server checks your invitation. It receives your invite code, your Mac’s name, a scrambled form of its hardware ID and the app’s build number, and nothing about your calls, messages or contacts. More in the <a href="./#privacy">privacy section</a>.</p>
+  </div></details>
+
+  <details><summary>How do updates work?</summary><div class="ans">
+    <p>Hotline checks for a new version once a day and offers to install it. You can also choose <b>Check for Updates…</b> from the Hotline menu. Each release is listed on the <a href="changelog">changelog</a>.</p>
+  </div></details>
+
+  <details><summary>Something isn’t working. What should I do?</summary><div class="ans">
+    <p>Choose <b>Help › Report an Issue…</b>. You can read the report before sharing it: your description, Hotline’s version, your Mac’s model and macOS version, a few settings, the recent log and any recent crash report, and never your account, phone numbers, contacts or messages. <b>Help › Show Log in Finder</b> opens the log folder. You can also write to us from the <a href="https://jaxonashton.github.io/apps/contact/">contact page</a>.</p>
+  </div></details>
+
+  <details><summary>Is there an iPhone or iPad version?</summary><div class="ans">
+    <p>No. Hotline is a Mac app.</p>
+  </div></details>
+
+  <details><summary>How do I uninstall it?</summary><div class="ans">
+    <p>Sign out, quit Hotline, then drag it from Applications to the Trash. To be thorough, also delete <code>~/Library/Logs/Hotline</code> and <code>~/Library/Application Support/Hotline</code>.</p>
+  </div></details>
+
+</section>
+
+<section class="block" id="credits">
+  <h2>Credits</h2>
+  <p class="sub">Hotline stands on some good work by others.</p>
+  <div class="credits">
+    <div class="credit"><h3>Sparkle</h3><p>Automatic updates are powered by <a href="https://sparkle-project.org" target="_blank" rel="noopener">Sparkle</a>, an open-source framework by Andy Matuschak and its contributors, used under its <a href="https://github.com/sparkle-project/Sparkle/blob/2.x/LICENSE" target="_blank" rel="noopener">open-source license</a>.</p></div>
+    <div class="credit"><h3>Lato</h3><p>This website is set in Lato, designed by Łukasz Dziedzic of tyPoland and used under the SIL Open Font License. Copyright © 2010–2011 Łukasz Dziedzic, with Reserved Font Name “Lato.” <a href="../crescendo/fonts/OFL.txt">Read the full license</a>.</p></div>
+    <div class="credit"><h3>Google Voice</h3><p>Calls, messages, voicemail, contacts and sign-in come from Google’s services. Google and Google Voice are trademarks of Google LLC. Hotline’s name and icon are our own, and Hotline isn’t affiliated with Google.</p></div>
+  </div>
+</section>
+
+<p class="foot" style="margin-top:48px">Hotline is in private beta for Mac. It’s an independent app and isn’t affiliated with Google.</p>
+</main>
+<footer>
+<div>© 2026 <a href="https://jaxonfox.media">JFMedia</a></div>
+<div style="display:flex;flex-wrap:wrap;gap:20px">
+<a href="changelog">Changelog</a>
+<a href="https://jaxonashton.github.io/apps/privacy/">Privacy Policy</a>
+<a href="https://jaxonashton.github.io/apps/terms/">Terms of Service</a>
+<a href="https://jaxonashton.github.io/apps/contact/">Contact</a>
+</div>
+</footer>
+</body>
+</html>
