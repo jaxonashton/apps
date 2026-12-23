@@ -1,5 +1,6 @@
-// JFMedia App Studio navigation, shared by the app pages:
-// an app switcher under the app's name, and a shelf of the other apps above the footer.
+// Shared by the JFMedia app pages:
+// an app switcher under the app's name, a shelf of the other apps above the footer,
+// and a pop-up for the waitlist form.
 // Each page includes it with <script src="../studio-nav.js" defer></script>.
 (function () {
   var root = new URL(".", document.currentScript.src);
@@ -36,9 +37,62 @@
     ".jf-app:hover{color:#fff}.jf-app:hover img{transform:translateY(-4px)}",
     ".jf-more{display:inline-block;margin-top:28px;color:#b4b3bd;text-decoration:none;font:400 14px/1.4 Lato,system-ui,sans-serif}",
     ".jf-more:hover{color:#fff;text-decoration:underline}",
-    "@media (prefers-reduced-motion:reduce){.jf-switch::after,.jf-app img{transition:none}}"
+    ".jf-pop{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:12px;box-sizing:border-box;border:0;background:rgba(6,5,10,.72);opacity:0;transition:opacity .3s ease}",
+    ".jf-pop[open]{display:flex;align-items:center;justify-content:center}",
+    ".jf-pop::backdrop{background:transparent}",
+    ".jf-pop.jf-in{opacity:1}",
+    ".jf-card{display:flex;flex-direction:column;width:100%;max-width:640px;height:100%;max-height:720px;overflow:hidden;background:#fff;border-radius:20px;box-shadow:0 40px 100px rgba(0,0,0,.6);transform:translateY(14px) scale(.98);transition:transform .35s cubic-bezier(.2,.8,.2,1)}",
+    ".jf-in .jf-card{transform:none}",
+    ".jf-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 12px 10px 24px;border-bottom:1px solid #ececef;font:400 13px/1.4 Lato,system-ui,sans-serif}",
+    ".jf-bar a{color:#6b6b73;text-decoration:underline}",
+    ".jf-bar button{width:36px;height:36px;padding:0;border:0;border-radius:50%;background:#f1f1f3;color:#111;font:400 22px/1 system-ui,sans-serif;cursor:pointer}",
+    ".jf-bar button:hover{background:#e4e4e8}",
+    ".jf-body{position:relative;flex:1;min-height:0}",
+    ".jf-body p{position:absolute;inset:40px 0 auto;margin:0;text-align:center;color:#6b6b73;font:400 14px/1.4 Lato,system-ui,sans-serif}",
+    ".jf-loaded .jf-body p{display:none}",
+    ".jf-body iframe{position:relative;width:100%;height:100%;border:0;padding:0 24px;box-sizing:border-box}",
+    "@media (prefers-reduced-motion:reduce){.jf-switch::after,.jf-app img,.jf-pop,.jf-card{transition:none}}"
   ].join("\n");
   document.head.appendChild(css);
+
+  // The waitlist: Tally links open the form in a pop-up on this page. Nothing is loaded from Tally until then,
+  // and the links still work as links (new tab, modified clicks, or a browser without <dialog>).
+  var forms = {};
+  function popup(id, href) {
+    if (forms[id]) return forms[id];
+    var dialog = make("dialog", "jf-pop"), card = make("div", "jf-card"), bar = make("div", "jf-bar");
+    var out = make("a", "", "Open in a new tab"), shut = make("button", "", "×"), body = make("div", "jf-body"), frame = make("iframe");
+    dialog.setAttribute("aria-label", "Join the " + here[1] + " waitlist");
+    out.href = href; out.target = "_blank"; out.rel = "noopener";
+    shut.type = "button"; shut.setAttribute("aria-label", "Close"); shut.autofocus = true;
+    frame.title = "Join the " + here[1] + " waitlist";
+    frame.src = "https://tally.so/embed/" + id + "?alignLeft=1";
+    frame.addEventListener("load", function () { card.classList.add("jf-loaded"); });
+    bar.appendChild(out); bar.appendChild(shut);
+    body.appendChild(make("p", "", "Loading the form…")); body.appendChild(frame);
+    card.appendChild(bar); card.appendChild(body); dialog.appendChild(card);
+    document.body.appendChild(dialog);
+    function close() {
+      dialog.classList.remove("jf-in");
+      setTimeout(function () { if (!dialog.classList.contains("jf-in")) { dialog.close(); document.documentElement.style.overflow = ""; } }, 300);
+    }
+    shut.addEventListener("click", close);
+    dialog.addEventListener("click", function (e) { if (e.target === dialog) close(); });
+    dialog.addEventListener("cancel", function (e) { e.preventDefault(); close(); });
+    // Kept after closing, so anything half-typed is still there next time.
+    return (forms[id] = dialog);
+  }
+  document.addEventListener("click", function (e) {
+    var link = e.target.closest && e.target.closest('a[href^="https://tally.so/r/"]');
+    if (!link || link.closest(".jf-pop") || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var dialog = popup(link.getAttribute("href").split("/r/")[1].split(/[?#]/)[0], link.href);
+    if (!dialog.showModal) return;
+    e.preventDefault();
+    if (!dialog.open) dialog.showModal();
+    document.documentElement.style.overflow = "hidden";
+    dialog.offsetWidth; // start the fade from transparent
+    dialog.classList.add("jf-in");
+  });
 
   // The switcher: the page's own logo or name becomes a button.
   var brand = document.querySelector(".nav .brand, header .brand, .nav > .wrap > img");
