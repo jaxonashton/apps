@@ -111,6 +111,7 @@
   .statshot { margin: 0; }
   .statshot img { display: block; width: 100%; height: auto; border-radius: 18px; box-shadow: 0 40px 120px -30px rgba(255,0,51,.35), 0 0 0 1px #2a2a2c; }
   .statshot figcaption { margin-top: 12px; font-size: 13px; color: var(--sub); }
+  .statsplit.badges { margin-top: 96px; }
 
   /* sections */
   section { padding: 120px 0 0; }
@@ -274,7 +275,7 @@
       <div class="tile s2"><h3>Bring your playlists</h3><p>Moving over? Import playlists from a Spotify export into YouTube Music.</p></div>
       <div class="tile s2"><h3>Keeps itself up to date <span class="tag r">New</span></h3><p>Crescendo checks for new builds once a day and offers to install them. Or choose Check for Updates… whenever you like.</p></div>
 
-      <div class="tile s3"><h3>Listening stats <span class="tag r">New</span></h3><p>Your top artists and songs, how long you’ve listened, and the times of day you play most, for the last week, month, year or all time. It’s counted on your Mac only, and you can switch it off or reset it any time in Settings.</p></div>
+      <div class="tile s3"><h3>Listening stats <span class="tag r">New</span></h3><p>Your top artists and songs, how long you’ve listened, and the times of day you play most, for the last week, month, year or all time, with badges to earn along the way. It’s counted on your Mac only, and you can switch it off or reset it any time in Settings.</p></div>
       <div class="tile s3"><h3>Report it in one click <span class="tag r">New</span></h3><p>Help › Report an Issue… prepares a message with a short log. It never includes your account name or email, cookies, or what you listen to.</p></div>
       <div class="tile s6"><h3>Widgets, Handoff, CarPlay and Siri <span class="tag">Coming later</span></h3><p>Now-playing widgets, continue listening on another device, and hands-free control are coming in a later update.</p></div>
     </div>
@@ -292,6 +293,18 @@
       </div>
       <figure class="statshot">
         <img src="crescendo-stats.png" width="2000" height="1298" alt="Crescendo’s stats page: time listened, songs played, artists and streak for the last 30 days, a ranked list of top songs with covers, top artists, and a chart of the hours you listen." loading="lazy">
+        <figcaption>Sample listening data.</figcaption>
+      </figure>
+    </div>
+    <div class="statsplit badges">
+      <div class="head">
+        <div class="kicker">Badges <span class="tag r">New</span></div>
+        <h2>Listening that builds.</h2>
+        <p>Nine badges mark the way, each growing from piano to fortissimo: streaks, hours, songs and artists, late nights, early mornings, weekends, and the song you couldn’t stop playing.</p>
+        <p style="font-size:16px">A streak allows one rest day in any seven. When you earn a level, save its picture or share it on X, Threads, Bluesky or Facebook. Badges are kept on your Mac, and nothing is posted unless you choose to share it.</p>
+      </div>
+      <figure class="statshot">
+        <img src="crescendo-badges.png" width="2000" height="1800" alt="Crescendo’s badge shelf: nine badges, among them Keeping Time, Long Play, Repertoire and Night Owl, each showing its level, progress toward the next and a Share button." loading="lazy">
         <figcaption>Sample listening data.</figcaption>
       </figure>
     </div>
@@ -314,7 +327,7 @@
           <tr><th>Look and feel</th><td class="us"><span class="yes">Yes.</span> A Spotify-style layout, Light, Dark or System, and any accent color you can type a hex code for</td><td class="na">Not listed</td><td class="na">One design</td></tr>
           <tr><th>On your Mac</th><td class="us"><span class="yes">Yes.</span> Menu-bar controls, a Dock menu and a mini player that floats above other windows</td><td>A mini player that stays on top</td><td class="na">A player bar inside the tab</td></tr>
           <tr><th>Bring your Spotify playlists</th><td class="us"><span class="yes">Yes.</span> Built-in import</td><td class="na">Not listed</td><td class="na">No</td></tr>
-          <tr><th>Listening stats</th><td class="us"><span class="yes">Yes.</span> Kept on your Mac only, with a switch to turn them off</td><td>Yes. A profile with streaks and badges</td><td class="na">A yearly Recap</td></tr>
+          <tr><th>Listening stats</th><td class="us"><span class="yes">Yes.</span> With streaks and badges, kept on your Mac only, and a switch to turn them off</td><td>Yes. A profile with streaks and badges</td><td class="na">A yearly Recap</td></tr>
           <tr><th>Your data</th><td class="us">Talks to YouTube Music and Google, plus a daily update check. No server of our own sees your session, and there’s no analytics code</td><td>Its privacy policy says part of your YouTube Music session is sent to its server to find playable streams, and that it collects pseudonymous usage statistics</td><td class="na">Google’s service, under Google’s privacy policy</td></tr>
         </tbody>
       </table>
