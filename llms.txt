@@ -11,7 +11,7 @@ JFMedia's main site is https://jaxonfox.media. This page lists the apps and link
 - [Carson](https://jaxonashton.github.io/apps/carson/): A native Mac home for Google Meet. Start or join calls from one screen, see recent meetings, and give every call its own window. Coming soon for private beta.
 - [Hotline](https://jaxonashton.github.io/apps/hotline/): A native Mac softphone for Google Voice. Dial, answer, hold and transfer calls, with messages, voicemail and contacts alongside. Unofficial. Private beta.
 
-- [GPG for Gmail](https://jaxonashton.github.io/apps/gpg-for-gmail/): A free, open-source Safari extension (Safari 27+) that decrypts PGP-encrypted messages in Gmail with one click. Decrypt only. Private beta; not yet signed by Apple. Source: https://github.com/jaxonashton/GPG-For-Gmail.safariextension
+- [GPG for Gmail](https://jaxonashton.github.io/apps/gpg-for-gmail/): A free, open-source Safari extension (Safari 27+) that decrypts PGP-encrypted messages in Gmail with one click. Decrypt only. Private beta; not yet signed by Apple. Source: https://github.com/jaxonashton/GPG-for-Gmail
 
 ## Legal
 
