@@ -270,7 +270,7 @@ footer p{font-size:13px;color:#A8A9B0;max-width:900px;margin-top:8px}
 <div class="eyebrow">Roadmap</div>
 <h2 style="margin-top:12px">What’s coming</h2>
 <p style="max-width:680px">This is the plan today. There are no dates, and it changes with what people tell us.</p>
-<div class="grid">
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))">
 <div class="card"><h3>Now <span class="tag r">In testing</span></h3><p>Built, and being tried out in Gmail before the next release.</p>
 <ul>
 <li>Chrome and other Chromium-based browsers, such as Edge and Brave: in review at the Chrome Web Store</li>
@@ -285,11 +285,6 @@ footer p{font-size:13px;color:#A8A9B0;max-width:900px;margin-top:8px}
 <ul>
 <li>A signed and notarized Mac app, so Safari’s “Allow unsigned extensions” step goes away</li>
 <li>Automatic updates for the Safari version</li>
-</ul></div>
-<div class="card"><h3>On the radar <span class="tag">Exploring</span></h3><p>Ideas we like. No promises yet.</p>
-<ul>
-<li>iCloud Mail on the web</li>
-<li>An extension for the Apple Mail app</li>
 </ul></div>
 </div>
 <div class="note"><p><strong style="color:#F2F1EE">Not planned:</strong> sending PGP/MIME. Gmail’s compose window can’t produce it, so encrypted mail will go out as inline PGP, with attachments encrypted separately.</p></div>
