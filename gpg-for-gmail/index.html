@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GPG for Gmail | Decrypt PGP Email in Gmail with Safari 27+</title>
-<meta name="description" content="GPG for Gmail is a free, open-source Safari extension that decrypts PGP-encrypted messages in Gmail. Your private key never touches Gmail's page. For Safari 27 and later on Mac.">
+<meta name="description" content="A free, open-source Safari extension that decrypts PGP-encrypted messages in Gmail. Your private key never touches Gmail's page. Safari 27+ on Mac.">
 <link rel="icon" type="image/png" sizes="32x32" href="https://jaxonashton.github.io/apps/img/favicon-gpg-32.png">
 <link rel="apple-touch-icon" href="https://jaxonashton.github.io/apps/img/apple-touch-gpg.png">
 <meta property="og:type" content="website">
@@ -94,6 +94,7 @@ p{font-size:17px;line-height:1.65;color:#A9ABB5;margin:0}
 ol.steps{list-style:none;counter-reset:s;margin:32px 0 0;padding:0;display:flex;flex-direction:column;gap:16px;max-width:820px}
 ol.steps li{counter-increment:s;display:flex;gap:18px;background:#15171C;border:1px solid #262930;border-radius:20px;padding:22px 24px}
 ol.steps li::before{content:counter(s);flex:0 0 36px;height:36px;border-radius:50%;background:linear-gradient(90deg,#19d9ff,#8a7bff 55%,#e43fd8);color:#0c0b11;font:900 17px/36px Lato,system-ui,sans-serif;text-align:center}
+ol.steps li>div{min-width:0}
 ol.steps p{font-size:16px}
 pre{margin:12px 0 0;background:#0A0B0E;border:1px solid #262930;border-radius:12px;padding:14px 16px;overflow-x:auto;font:400 14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:#E4E6EC}
 code{font:400 0.92em ui-monospace,SFMono-Regular,Menlo,monospace;background:#1B1E25;border-radius:6px;padding:2px 6px;color:#E4E6EC}
@@ -118,7 +119,7 @@ footer p{font-size:13px;color:#A8A9B0;max-width:900px;margin-top:8px}
 <body>
 <header>
 <div class="wrap">
-<a class="brand" href="#top" aria-label="GPG for Gmail home"><img src="img/icon.png" alt="">GPG for Gmail</a>
+<a class="brand" href="#top" aria-label="GPG for Gmail home"><img width="512" height="512" src="img/icon.png" alt="">GPG for Gmail</a>
 <nav class="nav" aria-label="Primary">
 <a href="#how">How it works</a>
 <a href="#install">Install</a>
@@ -133,7 +134,7 @@ footer p{font-size:13px;color:#A8A9B0;max-width:900px;margin-top:8px}
 <div class="wrap hero">
 <div class="hero-text">
 <div class="eyebrow">WebKit browser extension · Private beta</div>
-<h1 id="hero-title" aria-label="Read encrypted Gmail, right in Safari and other WebKit browsers.">Read encrypted Gmail,<span class="in" aria-hidden="true"><em class="grad">right in</em> <span id="browser"><span class="w"><img src="img/safari.png" alt=""><em class="grad">Safari.</em></span></span></span></h1>
+<h1 id="hero-title" aria-label="Read encrypted Gmail, right in Safari and other WebKit browsers.">Read encrypted Gmail,<span class="in" aria-hidden="true"><em class="grad">right in</em> <span id="browser"><span class="w"><img width="256" height="256" src="img/safari.png" alt=""><em class="grad">Safari.</em></span></span></span></h1>
 <p class="lede">GPG for Gmail decrypts PGP-encrypted messages in Gmail with one click. Your private key stays out of Gmail’s page, and decrypted text is always shown as plain text.</p>
 <div style="display:flex;flex-wrap:wrap;gap:12px;padding-top:8px">
 <a class="btn primary" href="https://github.com/jaxonashton/GPG-for-Gmail/releases/latest">Download v2.0.1</a>
