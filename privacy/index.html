@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy | JFMedia App Studio</title>
-<meta name="description" content="How JFMedia's Mac apps Crescendo, WorkSuite, Carson and Hotline, the GPG for Gmail Safari extension, and this website, handle your information.">
+<meta name="description" content="How JFMedia's Mac apps Crescendo, WorkSuite, Carson and Hotline, the GPG for Gmail browser extension, and this website, handle your information.">
 <link rel="icon" type="image/png" sizes="32x32" href="https://jaxonashton.github.io/apps/img/favicon-jf-32.png">
 <link rel="apple-touch-icon" href="https://jaxonashton.github.io/apps/img/apple-touch-jf.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="JFMedia App Studio">
 <meta property="og:title" content="Privacy Policy | JFMedia App Studio">
-<meta property="og:description" content="How JFMedia's Mac apps Crescendo, WorkSuite, Carson and Hotline, the GPG for Gmail Safari extension, and this website, handle your information.">
+<meta property="og:description" content="How JFMedia's Mac apps Crescendo, WorkSuite, Carson and Hotline, the GPG for Gmail browser extension, and this website, handle your information.">
 <meta property="og:url" content="https://jaxonashton.github.io/apps/privacy/">
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://jaxonashton.github.io/apps/img/og-logo.png">
@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="JFMedia App Studio">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Privacy Policy | JFMedia App Studio">
-<meta name="twitter:description" content="How JFMedia's Mac apps Crescendo, WorkSuite, Carson and Hotline, the GPG for Gmail Safari extension, and this website, handle your information.">
+<meta name="twitter:description" content="How JFMedia's Mac apps Crescendo, WorkSuite, Carson and Hotline, the GPG for Gmail browser extension, and this website, handle your information.">
 <meta name="twitter:image" content="https://jaxonashton.github.io/apps/img/og-logo.png">
 <meta name="twitter:image:alt" content="JFMedia App Studio">
 <link rel="canonical" href="https://jaxonashton.github.io/apps/privacy/">
@@ -62,12 +62,12 @@ footer a{color:#A8A9B0}
 <div class="wrap">
 <h1>Privacy Policy</h1>
 <p class="meta">Effective December 22, 2026</p>
-<p>This policy explains how JFMedia (“we”, “us”) handles information in connection with our website at jaxonashton.github.io/apps and our Mac apps Crescendo, WorkSuite, Carson and Hotline and our Safari extension GPG for Gmail (together, the “Apps”). It also applies to any future JFMedia app unless that app has its own policy.</p>
+<p>This policy explains how JFMedia (“we”, “us”) handles information in connection with our website at jaxonashton.github.io/apps and our Mac apps Crescendo, WorkSuite, Carson and Hotline and our browser extension GPG for Gmail (together, the “Apps”). It also applies to any future JFMedia app unless that app has its own policy.</p>
 
 <h2>The short version</h2>
 <ul>
 <li>We don’t run user accounts, and the Apps contain no analytics, advertising or tracking code.</li>
-<li>GPG for Gmail keeps your private key on your Mac and never sends your key, your email or your decrypted messages to us or anyone else.</li>
+<li>GPG for Gmail keeps your private key on your computer and never sends your key, your email or your decrypted messages to us or anyone else.</li>
 <li>We don’t sell your data, and we don’t share it for advertising.</li>
 <li>What the Apps remember stays on your Mac. We can’t see it.</li>
 <li>The only personal information we collect is what you choose to give us when you join a private beta waitlist, and what an invite-only beta needs to let you in (see “Beta waitlist” and “Private beta access” below).</li>
@@ -96,20 +96,21 @@ footer a{color:#A8A9B0}
 <li>Crescendo and WorkSuite check our update server about once a day for new versions. Like any server, it may receive technical details such as your IP address and the app version in order to respond.</li>
 <li>In its invite-only beta, the Crescendo Mac app also contacts our access server to activate your Mac, to renew its license about once a day and to download updates (see “Private beta access”).</li>
 <li>Hotline checks our update server about once a day for new versions. In the invite-only beta it also contacts our access server to activate your Mac, to renew its license about once a day and to download updates (see “Private beta access”).</li>
-<li>GPG for Gmail does not connect to any server of ours, and it does not check for updates. Gmail itself loads in Safari as usual, under Google’s privacy policy.</li>
+<li>GPG for Gmail does not connect to any server of ours. In Safari, version 2.0.1 and later asks GitHub for the latest version number when you open the extension’s welcome or settings page, at most once a day. That request contains nothing about you, your key or your email, but like any website GitHub receives technical details such as your IP address and browser type. The version for Chrome and other Chromium browsers does not make this check. Gmail itself loads in your browser as usual, under Google’s privacy policy.</li>
 </ul>
 
 <h2>System permissions</h2>
 <p>macOS asks before an App can use certain features. Carson asks for camera and microphone access for your calls, and they switch off when you close the call window. Hotline asks for microphone access for your calls. Crescendo’s equalizer asks for System Audio Recording access to process sound on your Mac. Audio and video are not sent to us.</p>
 
 <h2>GPG for Gmail</h2>
-<p>GPG for Gmail is a Safari extension that decrypts PGP-encrypted messages in Gmail. Because it works with your email and your private key, here is exactly what it does.</p>
+<p>GPG for Gmail is an extension for Safari, and for Chrome and other Chromium browsers, that decrypts PGP-encrypted messages in Gmail. Because it works with your email and your private key, here is exactly what it does.</p>
 <ul>
 <li><strong>What it reads.</strong> It runs only on mail.google.com. When you click Decrypt, it looks for PGP message blocks on the page and shows the decrypted text on the page, as plain text. It does not read or store anything else from your mailbox.</li>
-<li><strong>Your private key.</strong> You paste your key into the extension’s settings. It is saved in the extension’s local storage on your Mac and used only inside the extension’s background script, away from Gmail’s page. It is not sent anywhere. If your key has a passphrase, the extension asks for it when you first decrypt and keeps it only in memory, unless you choose to save it.</li>
-<li><strong>Saved passphrase.</strong> If you choose to save your passphrase, it is stored in the same local storage, alongside your key. Anyone with access to your Mac user account and Safari’s extension data may be able to read it, so only save it on a Mac you trust. You can remove your key and passphrase at any time from the extension’s settings.</li>
-<li><strong>Your messages.</strong> Encrypted and decrypted message text is handled on your Mac. It is not sent to us or logged by the extension.</li>
-<li><strong>Permissions.</strong> Safari asks you to allow the extension on mail.google.com. It requests only the storage permission it needs to save your key.</li>
+<li><strong>Your private key.</strong> You paste your key into the extension’s settings. It is saved in the extension’s local storage on your computer and used only inside the extension’s background script, away from Gmail’s page. It is not sent anywhere. If your key has a passphrase, the extension asks for it when you decrypt, unless you choose to save it. After that it keeps your unlocked key in memory only, never on disk: in Safari until the browser unloads the extension, and in Chromium browsers until an hour passes without use or you quit the browser.</li>
+<li><strong>Saved passphrase.</strong> If you choose to save your passphrase, it is stored in the same local storage, alongside your key. Anyone with access to your computer account and your browser’s extension data may be able to read it, so only save it on a computer you trust. You can remove your key and passphrase at any time from the extension’s settings.</li>
+<li><strong>Your messages.</strong> Encrypted and decrypted message text is handled on your computer. It is not sent to us or anyone else, and the extension does not save or log it.</li>
+<li><strong>Permissions.</strong> The extension needs access to mail.google.com to find and decrypt messages, and the storage permission to save your key. The Safari version also has access to api.github.com for the update check described above.</li>
+<li><strong>Limits on use.</strong> The extension uses your email content and key only to decrypt messages for you. We don’t sell or transfer them, use them for advertising or credit decisions, or let anyone read them. Its use of information follows the <a href="https://developer.chrome.com/docs/webstore/program-policies/policies">Chrome Web Store User Data Policy</a>, including the Limited Use requirements.</li>
 <li><strong>Open source.</strong> You can read the code at <a href="https://github.com/jaxonashton/GPG-For-Gmail.safariextension">github.com/jaxonashton/GPG-For-Gmail.safariextension</a> and check these statements yourself.</li>
 </ul>
 
