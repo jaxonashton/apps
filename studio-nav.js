@@ -41,16 +41,16 @@
     ".jf-pop[open]{display:flex;align-items:center;justify-content:center}",
     ".jf-pop::backdrop{background:transparent}",
     ".jf-pop.jf-in{opacity:1}",
-    ".jf-card{display:flex;flex-direction:column;width:100%;max-width:640px;height:100%;max-height:720px;overflow:hidden;background:#fff;border-radius:20px;box-shadow:0 40px 100px rgba(0,0,0,.6);transform:translateY(14px) scale(.98);transition:transform .35s cubic-bezier(.2,.8,.2,1)}",
+    ".jf-card{display:flex;flex-direction:column;width:100%;max-width:640px;height:100%;max-height:720px;overflow:hidden;background:#171717;border:1px solid #2c2c31;border-radius:20px;box-shadow:0 40px 100px rgba(0,0,0,.6);transform:translateY(14px) scale(.98);transition:transform .35s cubic-bezier(.2,.8,.2,1)}",
     ".jf-in .jf-card{transform:none}",
-    ".jf-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 12px 10px 24px;border-bottom:1px solid #ececef;font:400 13px/1.4 Lato,system-ui,sans-serif}",
-    ".jf-bar a{color:#6b6b73;text-decoration:underline}",
-    ".jf-bar button{width:36px;height:36px;padding:0;border:0;border-radius:50%;background:#f1f1f3;color:#111;font:400 22px/1 system-ui,sans-serif;cursor:pointer}",
-    ".jf-bar button:hover{background:#e4e4e8}",
+    ".jf-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 12px 10px 24px;border-bottom:1px solid #2c2c31;font:400 13px/1.4 Lato,system-ui,sans-serif}",
+    ".jf-bar a{color:#9d9ca6;text-decoration:underline}",
+    ".jf-bar button{width:36px;height:36px;padding:0;border:0;border-radius:50%;background:#26262b;color:#e8e8ea;font:400 22px/1 system-ui,sans-serif;cursor:pointer}",
+    ".jf-bar button:hover{background:#33333a}",
     ".jf-body{position:relative;flex:1;min-height:0}",
-    ".jf-body p{position:absolute;inset:40px 0 auto;margin:0;text-align:center;color:#6b6b73;font:400 14px/1.4 Lato,system-ui,sans-serif}",
+    ".jf-body p{position:absolute;inset:40px 0 auto;margin:0;text-align:center;color:#9d9ca6;font:400 14px/1.4 Lato,system-ui,sans-serif}",
     ".jf-loaded .jf-body p{display:none}",
-    ".jf-body iframe{position:relative;width:100%;height:100%;border:0;padding:0 24px;box-sizing:border-box}",
+    ".jf-body iframe{position:relative;width:100%;height:100%;border:0;padding:0 24px;box-sizing:border-box;color-scheme:light;filter:invert(.91) hue-rotate(180deg)}",
     "@media (prefers-reduced-motion:reduce){.jf-switch::after,.jf-app img,.jf-pop,.jf-card{transition:none}}"
   ].join("\n");
   document.head.appendChild(css);
