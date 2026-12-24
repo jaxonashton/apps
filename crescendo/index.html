@@ -70,6 +70,12 @@
   .stage::after { content: ""; position: absolute; inset: auto 0 -2px 0; height: 160px; background: linear-gradient(transparent, var(--stage)); pointer-events: none; }
   .shot-stage::after { display: none; }
   .hero { padding-bottom: 96px; }
+  .film-play { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; color: #fff; font: inherit; }
+  .film-btn { position: absolute; left: 50%; top: 50%; width: 92px; height: 92px; margin: -46px 0 0 -46px; border-radius: 50%; background: var(--red); display: flex; align-items: center; justify-content: center; padding-left: 5px; box-shadow: 0 14px 50px -6px rgba(255,0,51,.7); transition: transform .2s, background .2s; }
+  .film-play:hover .film-btn, .film-play:focus-visible .film-btn { transform: scale(1.08); background: #ff1f48; }
+  .film-play:focus-visible { outline: 3px solid var(--ember); outline-offset: 6px; border-radius: 16px; }
+  .film-cap { position: absolute; left: 50%; bottom: 7%; transform: translateX(-50%); background: rgba(0,0,0,.72); padding: 9px 18px; border-radius: 999px; font-weight: 800; font-size: 15px; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  .film-video { display: block; width: 100%; aspect-ratio: 16/9; background: #000; border-radius: 16px; box-shadow: 0 50px 90px -20px rgba(255,0,51,.35), 0 0 0 1px #2a2a2c; }
   .shot { display: block; width: 100%; height: auto; filter: drop-shadow(0 50px 90px rgba(255,0,51,.32)) drop-shadow(0 0 1px rgba(255,255,255,.18)); }
   .win { border-radius: 16px 16px 0 0; background: #0d0d0e; box-shadow: 0 40px 120px -20px rgba(255,0,51,.35), 0 0 0 1px #2a2a2c; overflow: hidden; text-align: left; }
   .bar { height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 16px; background: #151517; }
@@ -255,8 +261,20 @@
     <p class="fine">macOS 15 or later · Apple Silicon · Sign in with your own Google account</p>
 
     <div class="stage shot-stage">
-      <img class="shot" src="crescendo-home.webp" width="2000" height="1343" alt="Crescendo on a Mac: a greeting, suggested playlists with cover art, the library down the left and the now-playing panel on the right.">
+      <button type="button" class="film-play" id="filmPlay" aria-label="Play the Crescendo film (45 seconds, with music)">
+        <img class="shot" src="crescendo-home.webp" width="2000" height="1343" alt="Crescendo on a Mac: a greeting, suggested playlists with cover art, the library down the left and the now-playing panel on the right.">
+        <span class="film-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M8 5.5v13l11-6.5z" fill="#fff"/></svg></span>
+        <span class="film-cap">Watch the film · 0:45</span>
+      </button>
     </div>
+    <script>
+    document.getElementById('filmPlay').addEventListener('click', function () {
+      var b = this, v = document.createElement('video');
+      v.className = 'film-video'; v.src = 'crescendo-film.mp4'; v.controls = true; v.autoplay = true; v.playsInline = true; v.preload = 'auto';
+      v.setAttribute('aria-label', 'Crescendo film: YouTube Music, made for your Mac. Screens and listening data are sample data.');
+      b.replaceWith(v); v.play().catch(function () {});
+    });
+    </script>
   </div>
 </header>
 
