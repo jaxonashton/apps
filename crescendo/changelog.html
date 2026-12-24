@@ -49,11 +49,12 @@
   .meta .latest { display: inline-block; margin-top: 8px; font-size: 11px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; color: var(--ember);
     background: rgba(255,0,51,.14); padding: 3px 9px; border-radius: 999px; }
   .items { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-  .items li { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 14px; align-items: baseline; color: #d4d4d4; font-size: 18px; }
+  .items li { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 14px; align-items: baseline; color: #d4d4d4; font-size: 18px; }
   .tag { justify-self: start; font-size: 11px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; }
   .tag.new { color: #ff5a75; background: rgba(255,0,51,.16); }
   .tag.improved { color: #c9c9c9; background: #1f1f22; }
   .tag.fixed { color: #9fd8b0; background: rgba(60,180,100,.16); }
+  .tag.known { color: #f0c987; background: rgba(240,170,60,.16); }
   .foot { margin: 0 0 56px; font-size: 14px; color: var(--muted); }
   footer { max-width: 1160px; margin: 0 auto; padding: 28px 32px 48px; border-top: 1px solid #262930; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; font: 400 14px/1.5 Lato, system-ui, sans-serif; color: #A8A9B0; }
   footer a { color: #A8A9B0; text-decoration: underline; font-weight: 400; }
@@ -73,11 +74,12 @@
 <header class="top"><div class="wrap">
   <span class="eyebrow">Changelog</span>
   <h1>What’s new.</h1>
-  <p class="lede">Every build of Crescendo, newest first, with what’s new, what’s better and what we’ve fixed. Updates arrive on their own, so you’ll usually see these in the app before you read them here.</p>
+  <p class="lede">Every build of Crescendo, newest first, with what’s new, what’s better, what we’ve fixed and what we’re still working on. Updates arrive on their own, so you’ll usually see these in the app before you read them here.</p>
 </div></header>
 <main class="wrap" id="main">
 <ol>
-<li class="entry"><div class="meta"><div class="ver">2026.357.900</div><div class="date">December 23, 2026</div><div class="latest">Latest</div></div><ul class="items"><li><span class="tag new">New</span><span class="txt">Help › Run Self-Check compares the page in front of you with what Crescendo relies on and tells you plainly if YouTube Music has changed something</span></li></ul></li>
+<li class="entry"><div class="meta"><div class="ver">2026.358.902</div><div class="date">December 24, 2026</div><div class="latest">Latest</div></div><ul class="items"><li><span class="tag new">New</span><span class="txt">Crescendo now works with YouTube Music&#x27;s newer player bar, with AirPlay, Now Playing, the mini player and full screen right in it</span></li><li><span class="tag improved">Improved</span><span class="txt">long song and artist names scroll in the newer player bar too</span></li><li><span class="tag known">Known Issues</span><span class="txt">the newer player bar is new to us, so if repeat or like looks off in full screen, please use Help › Report an Issue</span></li></ul></li>
+<li class="entry"><div class="meta"><div class="ver">2026.357.900</div><div class="date">December 23, 2026</div></div><ul class="items"><li><span class="tag new">New</span><span class="txt">Help › Run Self-Check compares the page in front of you with what Crescendo relies on and tells you plainly if YouTube Music has changed something</span></li></ul></li>
 <li class="entry"><div class="meta"><div class="ver">2026.357.898</div><div class="date">December 23, 2026</div></div><ul class="items"><li><span class="tag improved">Improved</span><span class="txt">Easier to read and use with VoiceOver and the keyboard: text on your accent color always has strong contrast, dim text is a little brighter, the player&#x27;s buttons are spoken aloud, and small buttons are easier to hit</span></li></ul></li>
 <li class="entry"><div class="meta"><div class="ver">2026.357.896</div><div class="date">December 23, 2026</div></div><ul class="items"><li><span class="tag improved">Improved</span><span class="txt">Crescendo now keeps your place, so after a restart or update your song is waiting, paused, where you left it.</span></li></ul></li>
 <li class="entry"><div class="meta"><div class="ver">2026.357.888</div><div class="date">December 23, 2026</div></div><ul class="items"><li><span class="tag fixed">Fixed</span><span class="txt">Shared badge links now show the new badge art.</span></li></ul></li>
