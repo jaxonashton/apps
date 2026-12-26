@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://www.jaxonfox.media"><b>jaxonfox.media</b></a> ·
-  <a href="https://jaxonashton.github.io/apps/"><b>App Studio</b></a> ·
+  <a href="https://jfmedia.app/"><b>App Studio</b></a> ·
   <a href="https://www.jaxonfox.media/contact"><b>Get in touch</b></a>
 </p>
 
@@ -37,11 +37,11 @@ Focused native Mac apps that feel like they belong on your device.
 
 | | | |
 |:---:|---|---|
-| <img src="img/crescendo.png" alt="" width="44"> | [**Crescendo**](https://jaxonashton.github.io/apps/crescendo/) | YouTube Music, made native. *Private beta* |
-| <img src="img/hotline.png" alt="" width="44"> | [**Hotline**](https://jaxonashton.github.io/apps/hotline/) | Your Mac is calling. A softphone for Google Voice. *Private beta* |
-| <img src="img/worksuite.png" alt="" width="44"> | [**WorkSuite**](https://jaxonashton.github.io/apps/worksuite/) | Google Docs, Sheets and Slides, as a Mac app. *Coming soon for private beta* |
-| <img src="img/carson.png" alt="" width="44"> | [**Carson**](https://jaxonashton.github.io/apps/carson/) | Google Meet, on your Mac. *Coming soon for private beta* |
-| <img src="img/gpg-for-gmail.png" alt="" width="44"> | [**GPG for Gmail**](https://jaxonashton.github.io/apps/gpg-for-gmail/) | Decrypt PGP email in Gmail. A free, open-source Safari extension. *Private beta* |
+| <img src="img/crescendo.png" alt="" width="44"> | [**Crescendo**](https://jfmedia.app/crescendo/) | YouTube Music, made native. *Private beta* |
+| <img src="img/hotline.png" alt="" width="44"> | [**Hotline**](https://jfmedia.app/hotline/) | Your Mac is calling. A softphone for Google Voice. *Private beta* |
+| <img src="img/worksuite.png" alt="" width="44"> | [**WorkSuite**](https://jfmedia.app/worksuite/) | Google Docs, Sheets and Slides, as a Mac app. *Coming soon for private beta* |
+| <img src="img/carson.png" alt="" width="44"> | [**Carson**](https://jfmedia.app/carson/) | Google Meet, on your Mac. *Coming soon for private beta* |
+| <img src="img/gpg-for-gmail.png" alt="" width="44"> | [**GPG for Gmail**](https://jfmedia.app/gpg-for-gmail/) | Decrypt PGP email in Gmail. A free, open-source Safari extension. *Private beta* |
 
 ## Let’s make something
 
@@ -53,4 +53,4 @@ Got a story, an idea, or something you can’t quite put into words yet? That’
 
 ---
 
-<sub>© 2026 JFMedia. The apps are independent and not affiliated with, endorsed by or sponsored by Apple or Google. Product names are trademarks of their respective owners. <a href="https://jaxonashton.github.io/apps/privacy/">Privacy</a> · <a href="https://jaxonashton.github.io/apps/terms/">Terms</a></sub>
+<sub>© 2026 JFMedia. The apps are independent and not affiliated with, endorsed by or sponsored by Apple or Google. Product names are trademarks of their respective owners. <a href="https://jfmedia.app/privacy/">Privacy</a> · <a href="https://jfmedia.app/terms/">Terms</a></sub>

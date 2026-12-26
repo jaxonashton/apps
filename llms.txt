@@ -6,18 +6,18 @@ JFMedia's main site is https://jaxonfox.media. This page lists the apps and link
 
 ## Apps
 
-- [Crescendo](https://jaxonashton.github.io/apps/crescendo/): A native Mac app that wraps YouTube Music in its own look and controls, with a Spotify-style layout, mini player, menu-bar controls, a built-in equalizer and listening stats that stay on the Mac. Private beta.
-- [WorkSuite](https://jaxonashton.github.io/apps/worksuite/): A Mac app with a home screen that opens Google Docs, Sheets and Slides, each in its own window, with recent documents and keyboard navigation. Coming soon for private beta.
-- [Carson](https://jaxonashton.github.io/apps/carson/): A native Mac home for Google Meet. Start or join calls from one screen, see recent meetings, and give every call its own window. Coming soon for private beta.
-- [Hotline](https://jaxonashton.github.io/apps/hotline/): A native Mac softphone for Google Voice. Dial, answer, hold and transfer calls, with messages, voicemail and contacts alongside. Unofficial. Private beta.
+- [Crescendo](https://jfmedia.app/crescendo/): A native Mac app that wraps YouTube Music in its own look and controls, with a Spotify-style layout, mini player, menu-bar controls, a built-in equalizer and listening stats that stay on the Mac. Private beta.
+- [WorkSuite](https://jfmedia.app/worksuite/): A Mac app with a home screen that opens Google Docs, Sheets and Slides, each in its own window, with recent documents and keyboard navigation. Coming soon for private beta.
+- [Carson](https://jfmedia.app/carson/): A native Mac home for Google Meet. Start or join calls from one screen, see recent meetings, and give every call its own window. Coming soon for private beta.
+- [Hotline](https://jfmedia.app/hotline/): A native Mac softphone for Google Voice. Dial, answer, hold and transfer calls, with messages, voicemail and contacts alongside. Unofficial. Private beta.
 
-- [GPG for Gmail](https://jaxonashton.github.io/apps/gpg-for-gmail/): A free, open-source extension for Chrome (Chrome Web Store: https://chromewebstore.google.com/detail/gpg-for-gmail/bjifnfneiohpgcjndhiomgjehfpllfhn), Firefox 140+ (Firefox Add-ons: https://addons.mozilla.org/addon/gpg-for-gmail/) and Safari 27+ that decrypts PGP-encrypted messages in Gmail and iCloud Mail with one click. Decrypt only. Public release for Chrome and Firefox; public beta for Safari. iCloud Mail is new in version 2.1.0; Chrome gets it once Google approves the update. The Safari version is not yet signed by Apple. Source: https://github.com/jaxonashton/GPG-for-Gmail
+- [GPG for Gmail](https://jfmedia.app/gpg-for-gmail/): A free, open-source extension for Chrome (Chrome Web Store: https://chromewebstore.google.com/detail/gpg-for-gmail/bjifnfneiohpgcjndhiomgjehfpllfhn), Firefox 140+ (Firefox Add-ons: https://addons.mozilla.org/addon/gpg-for-gmail/) and Safari 27+ that decrypts PGP-encrypted messages in Gmail and iCloud Mail with one click. Decrypt only. Public release for Chrome and Firefox; public beta for Safari. iCloud Mail is new in version 2.1.0; Chrome gets it once Google approves the update. The Safari version is not yet signed by Apple. Source: https://github.com/jaxonashton/GPG-for-Gmail
 
 ## Legal
 
-- [Privacy Policy](https://jaxonashton.github.io/apps/privacy/)
-- [Terms of Service](https://jaxonashton.github.io/apps/terms/)
-- [Contact](https://jaxonashton.github.io/apps/contact/)
+- [Privacy Policy](https://jfmedia.app/privacy/)
+- [Terms of Service](https://jfmedia.app/terms/)
+- [Contact](https://jfmedia.app/contact/)
 
 ## Requirements
 
