@@ -4,7 +4,7 @@
 // Each page includes it with <script src="../studio-nav.js" defer></script>.
 (function () {
   var root = new URL(".", document.currentScript.src);
-  var apps = [["crescendo", "Crescendo"], ["hotline", "Hotline"], ["gpg-for-gmail", "GPG for Gmail"], ["worksuite", "WorkSuite"], ["carson", "Carson"]];
+  var apps = [["crescendo", "Crescendo"], ["hotline", "Hotline"], ["gpg-for-gmail", "GPG for All"], ["worksuite", "WorkSuite"], ["carson", "Carson"]];
   var here = apps.filter(function (a) { return location.pathname.indexOf("/" + a[0] + "/") > -1; })[0];
   if (!here) return;
   function url(path) { return new URL(path, root).href; }
