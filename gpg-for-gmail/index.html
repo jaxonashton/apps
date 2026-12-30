@@ -46,8 +46,8 @@
       "operatingSystem": "macOS with Safari 27 or later; Chrome 120 or later; Firefox 140 or later",
       "softwareVersion": "2.2.0",
       "license": "https://www.gnu.org/licenses/lgpl-3.0.html",
-      "downloadUrl": ["https://chromewebstore.google.com/detail/gpg-for-gmail/bjifnfneiohpgcjndhiomgjehfpllfhn", "https://addons.mozilla.org/addon/gpg-for-gmail/", "https://github.com/jaxonashton/GPG-for-Gmail/releases/latest"],
-      "sameAs": "https://github.com/jaxonashton/GPG-for-Gmail",
+      "downloadUrl": ["https://chromewebstore.google.com/detail/gpg-for-gmail/bjifnfneiohpgcjndhiomgjehfpllfhn", "https://addons.mozilla.org/addon/gpg-for-gmail/", "https://github.com/jaxonashton/GPG-for-All/releases/latest"],
+      "sameAs": "https://github.com/jaxonashton/GPG-for-All",
       "description": "A browser extension for Chrome, Firefox and Safari that decrypts PGP-encrypted messages and PGP/MIME email in Gmail, iCloud Mail, Outlook and Yahoo Mail. It decrypts only and cannot encrypt or sign. An updated fork of the 2015 GPG-For-Gmail Safari extension by Keyvan Fatehi.",
       "publisher": { "@id": "https://jaxonfox.media/#organization" }
     }
@@ -141,8 +141,8 @@ footer p{font-size:13px;color:#A8A9B0;max-width:900px;margin-top:8px}
 <div style="display:flex;flex-wrap:wrap;gap:12px;padding-top:8px">
 <a class="btn primary" href="https://chromewebstore.google.com/detail/gpg-for-gmail/bjifnfneiohpgcjndhiomgjehfpllfhn">Add to Chrome</a>
 <a class="btn primary" href="https://addons.mozilla.org/addon/gpg-for-gmail/">Add to Firefox</a>
-<a class="btn primary" href="https://github.com/jaxonashton/GPG-for-Gmail/releases/latest">Download for Safari</a>
-<a class="btn ghost" href="https://github.com/jaxonashton/GPG-for-Gmail">View on GitHub</a>
+<a class="btn primary" href="https://github.com/jaxonashton/GPG-for-All/releases/latest">Download for Safari</a>
+<a class="btn ghost" href="https://github.com/jaxonashton/GPG-for-All">View on GitHub</a>
 </div>
 <p style="font-size:15px">Free and open source · Decrypts only · Chrome 120 or later, Firefox 140 or later, or Safari 27 or later on Mac (not yet signed by Apple)</p>
 <p style="font-size:15px"><strong style="color:#F2F1EE">New:</strong> Outlook, Yahoo Mail and PGP/MIME email, in version 2.2.0.</p>
@@ -250,7 +250,7 @@ footer p{font-size:13px;color:#A8A9B0;max-width:900px;margin-top:8px}
 <p style="max-width:680px"><a href="https://addons.mozilla.org/addon/gpg-for-gmail/">Add GPG for All to Firefox</a> from Firefox Add-ons, then add your key on the settings page. It needs Firefox 140 or later. Firefox installs updates for you.</p>
 <h3 style="margin-top:40px">Safari</h3>
 <ol class="steps">
-<li><div><h3>Download and move to Applications</h3><p>Get <strong style="color:#F2F1EE">GPGmail-2.2.0.dmg</strong> from the <a href="https://github.com/jaxonashton/GPG-for-Gmail/releases/latest">latest release</a>, open it and drag <strong style="color:#F2F1EE">GPGmail.app</strong> into Applications. Runs on Apple silicon.</p></div></li>
+<li><div><h3>Download and move to Applications</h3><p>Get <strong style="color:#F2F1EE">GPGmail-2.2.0.dmg</strong> from the <a href="https://github.com/jaxonashton/GPG-for-All/releases/latest">latest release</a>, open it and drag <strong style="color:#F2F1EE">GPGmail.app</strong> into Applications. Runs on Apple silicon.</p></div></li>
 <li><div><h3>Allow the app to open</h3><p>GPGmail isn’t signed with an Apple Developer ID, so macOS blocks it the first time. Either open <strong style="color:#F2F1EE">System Settings → Privacy &amp; Security</strong> and click <strong style="color:#F2F1EE">Open Anyway</strong>, or run this once in Terminal:</p>
 <pre><code>xattr -dr com.apple.quarantine /Applications/GPGmail.app</code></pre></div></li>
 <li><div><h3>Turn it on in Safari</h3><p>Open GPGmail.app once so Safari finds the extension. In Safari, go to <strong style="color:#F2F1EE">Settings → Advanced</strong> and turn on <strong style="color:#F2F1EE">Show features for web developers</strong>. Then in <strong style="color:#F2F1EE">Settings → Developer</strong>, turn on <strong style="color:#F2F1EE">Allow unsigned extensions</strong>. Finally, in <strong style="color:#F2F1EE">Settings → Extensions</strong>, tick <strong style="color:#F2F1EE">GPGmail</strong> and allow it on each email site you use, such as <code>mail.google.com</code>, <code>www.icloud.com</code>, <code>outlook.live.com</code> or <code>mail.yahoo.com</code>.</p></div></li>
@@ -258,7 +258,7 @@ footer p{font-size:13px;color:#A8A9B0;max-width:900px;margin-top:8px}
 <pre><code>gpg --export-secret-key -a "Your Name" | pbcopy</code></pre>
 <p style="margin-top:12px">Saving your passphrase is optional. If you don’t, GPG for All asks the first time you decrypt and keeps it only in memory.</p></div></li>
 </ol>
-<div class="note"><p><strong style="color:#F2F1EE">Heads up:</strong> because the app is unsigned, Safari turns “Allow unsigned extensions” off every time it quits. Repeat that step after each restart. Prefer to build it yourself? The <a href="https://github.com/jaxonashton/GPG-for-Gmail#build-it-for-safari">README</a> shows how, with just Node.js and the Xcode Command Line Tools.</p></div>
+<div class="note"><p><strong style="color:#F2F1EE">Heads up:</strong> because the app is unsigned, Safari turns “Allow unsigned extensions” off every time it quits. Repeat that step after each restart. Prefer to build it yourself? The <a href="https://github.com/jaxonashton/GPG-for-All#build-it-for-safari">README</a> shows how, with just Node.js and the Xcode Command Line Tools.</p></div>
 <div class="note"><p><strong style="color:#F2F1EE">Not just Safari:</strong> GPG for All should work in any WebKit-based browser that lets you add Safari or web extensions. Examples of WebKit browsers are Safari, Safari Technology Preview, Search, SigmaOS and Orion. Of these, it has only been tested in Safari, and the steps above are for Safari, so installing it elsewhere will differ. </p>
 <p><strong style="color:#F2F1EE">Not just Chrome:</strong> the Chrome version should also work in other Chromium-based browsers, such as Chromium, Microsoft Edge, Opera, Vivaldi, Brave and Helium, usually from the same Chrome Web Store page. Ungoogled Chromium needs <a href="https://ungoogled-software.github.io/ungoogled-chromium-wiki/faq">a few extra steps</a> first. So far it has only been tested in Chrome.</p></div>
 </div>
@@ -289,7 +289,7 @@ footer p{font-size:13px;color:#A8A9B0;max-width:900px;margin-top:8px}
 <div class="card"><h3>On the radar <span class="tag">Exploring</span></h3><p>Ideas we like. No promises yet.</p>
 <!-- roadmap:radar --><!-- /roadmap:radar -->
 <ul>
-<li><a href="https://github.com/jaxonashton/GPG-for-Gmail/issues/new/choose">User feedback for features and fixes</a></li>
+<li><a href="https://github.com/jaxonashton/GPG-for-All/issues/new/choose">User feedback for features and fixes</a></li>
 </ul></div>
 <div class="card" style="grid-column:1/-1"><h3>More email services <span class="tag r">Coming soon</span></h3><p>Decrypting in more than Gmail, iCloud Mail, Outlook and Yahoo Mail, one service at a time.</p>
 <!-- roadmap:services --><ul><li>Fastmail</li><li>Zoho Mail</li><li>Self-hosted webmail, such as Roundcube</li></ul><!-- /roadmap:services --></div>
