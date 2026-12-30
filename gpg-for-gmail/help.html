@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPG for All Help | Create, Add, Back Up and Delete Your PGP Key</title>
+<meta name="description" content="How to create a PGP key, add it to GPG for All, back it up and delete it.">
+<link rel="icon" type="image/png" sizes="32x32" href="https://jfmedia.app/img/favicon-gpg-32.png">
+<link rel="apple-touch-icon" href="https://jfmedia.app/img/apple-touch-gpg.png">
+<link rel="canonical" href="https://jfmedia.app/gpg-for-gmail/help">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0c0b11">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap">
+<style>
+html,body{min-height:100%}
+body{margin:0;background:#0E0F12;color:#F2F1EE;font-family:Lato,system-ui,sans-serif}
+a{color:#6FE3FF}a:hover{color:#B8F1FF}
+.wrap{max-width:1160px;margin:0 auto;padding:0 32px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 22px;border-radius:999px;font:700 15px/1 Lato,system-ui,sans-serif;text-decoration:none}
+.btn:hover{filter:brightness(1.1)}
+.btn.primary{background:linear-gradient(90deg,#19d9ff,#8a7bff 55%,#e43fd8);color:#0c0b11}
+.btn.primary:hover{color:#0c0b11}
+.btn.ghost{border:1px solid #3A3C44;color:#F2F1EE}
+.btn.ghost:hover{color:#fff}
+header .wrap{padding-top:20px;padding-bottom:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#F2F1EE;font:900 20px/1 Lato,system-ui,sans-serif;letter-spacing:-0.02em}
+.brand:hover{color:#fff}
+.brand img{width:40px;height:40px;border-radius:10px;display:block}
+.nav{display:flex;flex-wrap:wrap;gap:24px}
+.nav a{text-decoration:none;color:#A8A9B0;font:500 15px/1 Lato,system-ui,sans-serif;padding:14px 4px}
+.nav a:hover{color:#F2F1EE}
+section{padding:64px 0}
+.hero{display:flex;flex-wrap:wrap;align-items:center;gap:48px}
+.hero-text{flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:28px}
+.hero-art{flex:0 1 360px;min-width:240px}
+.hero-icon{width:100%;height:auto;display:block}
+h1{margin:0;max-width:900px;font:900 72px/1.02 Lato,system-ui,sans-serif;letter-spacing:-0.045em}
+h1 .in{display:block}
+#hero-title{position:relative}
+#browser .w,.roll-out{display:inline-block;white-space:nowrap;will-change:transform,opacity;backface-visibility:hidden}
+.roll-out{position:absolute;pointer-events:none}
+#browser img,.roll-out img{width:.86em;height:.86em;margin:0 .14em 0 .04em;vertical-align:-.1em;border-radius:22%}
+h1 em{font-style:normal;background:linear-gradient(90deg,#19d9ff,#8a7bff 55%,#e43fd8);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{margin:0 0 12px;font:900 40px/1.1 Lato,system-ui,sans-serif;letter-spacing:-0.03em}
+h3{margin:0 0 8px;font:700 20px/1.25 Lato,system-ui,sans-serif}
+p{font-size:17px;line-height:1.65;color:#A9ABB5;margin:0}
+.lede{font-size:21px;max-width:680px;color:#C9CBD3}
+.eyebrow{font:700 13px/1 Lato,system-ui,sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:#19d9ff}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:32px}
+.card{background:#15171C;border:1px solid #262930;border-radius:20px;padding:28px}
+ol.steps{list-style:none;counter-reset:s;margin:32px 0 0;padding:0;display:flex;flex-direction:column;gap:16px;max-width:820px}
+ol.steps li{counter-increment:s;display:flex;gap:18px;background:#15171C;border:1px solid #262930;border-radius:20px;padding:22px 24px}
+ol.steps li::before{content:counter(s);flex:0 0 36px;height:36px;border-radius:50%;background:linear-gradient(90deg,#19d9ff,#8a7bff 55%,#e43fd8);color:#0c0b11;font:900 17px/36px Lato,system-ui,sans-serif;text-align:center}
+ol.steps li>div{min-width:0}
+ol.steps p{font-size:16px}
+pre{margin:12px 0 0;background:#0A0B0E;border:1px solid #262930;border-radius:12px;padding:14px 16px;overflow-x:auto;font:400 14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:#E4E6EC}
+code{font:400 0.92em ui-monospace,SFMono-Regular,Menlo,monospace;background:#1B1E25;border-radius:6px;padding:2px 6px;color:#E4E6EC}
+pre code{background:none;padding:0}
+.tag{display:inline-block;margin-left:8px;padding:3px 10px;border:1px solid #3A3C44;border-radius:999px;font:700 12px/1.4 Lato,system-ui,sans-serif;letter-spacing:0.02em;color:#A8A9B0;vertical-align:middle}
+.tag.r{border-color:#8a7bff;color:#C9C2FF}
+.card ul{margin:14px 0 0;padding-left:20px;color:#A9ABB5;font-size:16px;line-height:1.6}
+.card li+li{margin-top:8px}
+.note{margin-top:24px;max-width:820px;border-left:3px solid #8a7bff;padding:4px 0 4px 18px}
+footer{border-top:1px solid #262930;margin-top:24px;padding:28px 0 48px;font-size:14px;line-height:1.6;color:#A8A9B0}
+footer .row{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+footer a{color:#A8A9B0}footer a:hover{color:#F2F1EE}
+footer p{font-size:13px;color:#A8A9B0;max-width:900px;margin-top:8px}
+@media (max-width:820px){
+  h1{font-size:52px}
+  h2{font-size:32px}
+  .grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:350px){h1{font-size:40px}}
+</style>
+<script src="https://analytics.ahrefs.com/analytics.js" data-key="DjvnnPEcNFSHHWEDKMmG1A" async></script>
+</head>
+<body>
+<header>
+<div class="wrap">
+<a class="brand" href="./" aria-label="GPG for All home"><img width="512" height="512" src="img/icon.png" alt="">GPG for All</a>
+<nav class="nav" aria-label="Primary">
+<a href="#create">Create</a>
+<a href="#backup">Back up</a>
+<a href="#share">Share</a>
+<a href="#add">Add</a>
+<a href="#delete">Delete</a>
+</nav>
+</div>
+</header>
+<main>
+<section style="padding:48px 0 8px"><div class="wrap"><h1 style="font-size:44px">Help with your key</h1></div></section>
+<section id="start" style="padding:40px 0">
+<div class="wrap">
+<div class="eyebrow">Before you start</div>
+<h2 style="margin-top:12px">What a key is</h2>
+<p style="max-width:680px">Your key comes in two halves. The <strong style="color:#F2F1EE">public key</strong> is safe to share: people use it to encrypt mail to you and to check what you sign. The <strong style="color:#F2F1EE">private key</strong> opens your mail, so never send it to anyone.</p><p style="max-width:680px"><br>Everything below happens in the settings. <strong style="color:#F2F1EE">Chrome or Firefox:</strong> click the GPG for All button in the toolbar (it may be under the puzzle-piece menu). <strong style="color:#F2F1EE">Safari:</strong> choose Safari → Settings → Extensions → GPGmail → Settings.</p>
+</div>
+</section>
+<section id="create" style="padding:40px 0">
+<div class="wrap">
+<div class="eyebrow">Create</div>
+<h2 style="margin-top:12px">Make a new key</h2>
+<p style="max-width:680px">Skip to <a href="#add">Add a key</a> if you already have one.</p><ol class="steps">
+<li><div><h3>Fill in the form</h3><p style="margin-top:12px">Under <strong style="color:#F2F1EE">No key yet? Create one</strong>, enter your name and email address.</p></div></li>
+<li><div><h3>Choose a passphrase</h3><p style="margin-top:12px">Use at least 10 characters that you don’t use anywhere else. It locks your private key, and nobody can reset it for you.</p><p style="margin-top:12px">Leave <strong style="color:#F2F1EE">Save the passphrase in this browser</strong> unticked to be asked each time. A saved passphrase is stored unencrypted.</p></div></li>
+<li><div><h3>Create it</h3><p style="margin-top:12px">Click <strong style="color:#F2F1EE">Create my key</strong>. Then back it up before you use it.</p></div></li>
+</ol>
+</div>
+</section>
+<section id="backup" style="padding:40px 0">
+<div class="wrap">
+<div class="eyebrow">Back up</div>
+<h2 style="margin-top:12px">Keep a copy somewhere safe</h2>
+<p style="max-width:680px"><strong style="color:#F2F1EE">At first, your browser holds the only copy of your key. If you lose it or forget the passphrase, mail encrypted to it can’t be opened again.</strong></p><ol class="steps">
+<li><div><h3>Get your backup files</h3><p style="margin-top:12px">Click <strong style="color:#F2F1EE">Back it up</strong>, or find <strong style="color:#F2F1EE">Back up your key</strong>. Enter your passphrase and click <strong style="color:#F2F1EE">Get backup files</strong>.</p></div></li>
+<li><div><h3>Save both</h3><p style="margin-top:12px">Click <strong style="color:#F2F1EE">Save my key file</strong>, then <strong style="color:#F2F1EE">Save my revocation certificate</strong>. The certificate cancels your key if it’s lost or stolen, so keep the two apart. A password manager or an offline drive is a good place.</p></div></li>
+<li><div><h3>Confirm</h3><p style="margin-top:12px">When the key file is safely stored, click <strong style="color:#F2F1EE">I have the backup file</strong>.</p></div></li>
+</ol><div class="note"><p>You can also keep one password-locked file with your settings and the public keys you saved. Under <strong style="color:#F2F1EE">Sync and backup</strong>, choose a password, tick <strong style="color:#F2F1EE">Include my private key</strong> if you want it in there, and click <strong style="color:#F2F1EE">Save backup file</strong>.</p></div>
+</div>
+</section>
+<section id="share" style="padding:40px 0">
+<div class="wrap">
+<div class="eyebrow">Share</div>
+<h2 style="margin-top:12px">Let people write to you</h2>
+<ol class="steps">
+<li><div><h3>Send it yourself</h3><p style="margin-top:12px">Click <strong style="color:#F2F1EE">Copy my public key</strong> and send it to the people who will write to you.</p></div></li>
+<li><div><h3>Or publish it</h3><p style="margin-top:12px">Click <strong style="color:#F2F1EE">Publish my public key</strong> to list it on keys.openpgp.org, then open the link in the email they send you. Anyone can then find your key and the name on it by your email address, and this is hard to take back.</p></div></li>
+</ol>
+</div>
+</section>
+<section id="add" style="padding:40px 0">
+<div class="wrap">
+<div class="eyebrow">Retrieve and add</div>
+<h2 style="margin-top:12px">Use a key you already have</h2>
+<ol class="steps">
+<li><div><h3>Get the private key</h3><p style="margin-top:12px">Export it from the app that holds it, or from your backup. With GnuPG:</p><pre><code>gpg --armor --output my-private-key.asc --export-secret-keys you@example.com</code></pre></div></li>
+<li><div><h3>Add it</h3><p style="margin-top:12px">Choose the file next to <strong style="color:#F2F1EE">Choose a key file, or paste the key below</strong>, or paste the block that starts <code>-----BEGIN PGP PRIVATE KEY BLOCK-----</code> into <strong style="color:#F2F1EE">Armored private key</strong>. Then click <strong style="color:#F2F1EE">Save key</strong>.</p></div></li>
+<li><div><h3>Tidy up</h3><p style="margin-top:12px">Delete any spare copy of the file, and copy other text if you used the clipboard.</p></div></li>
+</ol>
+</div>
+</section>
+<section id="move" style="padding:40px 0">
+<div class="wrap">
+<div class="eyebrow">New computer</div>
+<h2 style="margin-top:12px">Bring your key with you</h2>
+<ol class="steps">
+<li><div><h3>Restore your backup</h3><p style="margin-top:12px">Under <strong style="color:#F2F1EE">Restore from a backup file</strong>, choose the file, enter its password and click <strong style="color:#F2F1EE">Restore</strong>. If you only saved a key file, add it as above.</p></div></li>
+<li><div><h3>Sync the rest (Chrome and Firefox)</h3><p style="margin-top:12px">Tick <strong style="color:#F2F1EE">Sync my email services and saved public keys with my browser account</strong>. Your private key and passphrase are never synced.</p></div></li>
+</ol>
+</div>
+</section>
+<section id="delete" style="padding:40px 0">
+<div class="wrap">
+<div class="eyebrow">Delete</div>
+<h2 style="margin-top:12px">Remove your key</h2>
+<ol class="steps">
+<li><div><h3>Back up first</h3><p style="margin-top:12px">Without a backup, mail encrypted to this key can never be opened again.</p></div></li>
+<li><div><h3>Remove it</h3><p style="margin-top:12px">Click <strong style="color:#F2F1EE">Remove saved key</strong> and confirm. Do this before uninstalling, or on a computer you’re giving away. Backup files you saved aren’t deleted.</p></div></li>
+</ol>
+</div>
+</section>
+<section style="padding:0"><div class="wrap"><div class="note"><p><strong style="color:#F2F1EE">Lost or stolen key?</strong> Removing it doesn’t stop others using it. You need GnuPG, your key file and your revocation certificate: import both with <code>gpg --import</code>, then send your revoked public key to the people who write to you. If you published it, run <code>gpg --keyserver hkps://keys.openpgp.org --send-keys</code> followed by your key’s fingerprint.</p></div></div></section>
+<section id="more" style="padding:40px 0">
+<div class="wrap">
+<div class="eyebrow">Still stuck</div>
+<h2 style="margin-top:12px">Get help</h2>
+<p style="max-width:680px"><a href="https://github.com/jaxonashton/GPG-for-Gmail/issues/new/choose">Open an issue on GitHub</a> or use the <a href="https://jfmedia.app/contact/">contact page</a>. Never send your private key, passphrase or a decrypted email.</p>
+</div>
+</section>
+</main>
+<footer style="max-width:1160px;margin:0 auto;padding:28px 32px 48px;border-top:1px solid #262930;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;font:400 14px/1.5 Lato,system-ui,sans-serif;color:#A8A9B0">
+<div>© 2026 <a href="https://jaxonfox.media" style="color:#A8A9B0;text-decoration:underline;font-weight:400">JFMedia</a></div>
+<div style="display:flex;flex-wrap:wrap;gap:20px">
+<a href="https://jfmedia.app/privacy/" style="color:#A8A9B0;text-decoration:underline;font-weight:400">Privacy Policy</a>
+<a href="https://jfmedia.app/terms/" style="color:#A8A9B0;text-decoration:underline;font-weight:400">Terms of Service</a>
+<a href="https://jfmedia.app/contact/" style="color:#A8A9B0;text-decoration:underline;font-weight:400">Contact</a>
+</div>
+<p style="flex-basis:100%;margin:8px 0 0;max-width:900px;font:400 13px/1.6 Lato,system-ui,sans-serif;color:#A8A9B0">Apple, Mac, macOS, Safari, Safari Technology Preview, iPhone, iPad and iCloud are trademarks of Apple Inc. Google, Chrome, Gmail, Google Docs, Google Sheets, Google Slides, Google Drive, Google Meet and YouTube are trademarks of Google LLC. Firefox is a trademark of the Mozilla Foundation. Orion is a trademark of Kagi Inc., SigmaOS is a trademark of SigmaOS, Inc., and Search is a product of Office Commun. Microsoft Edge and Outlook are trademarks of Microsoft Corporation. Yahoo is a trademark of Yahoo. Opera, Vivaldi, Brave and Helium are names or trademarks of their respective owners. The browser logos are trademarks of their respective companies. All other product names, logos and brands are the property of their respective owners. JFMedia is an independent developer and is not affiliated with, endorsed by or sponsored by Apple, Google, Microsoft, Kagi, SigmaOS, Office Commun or any other browser maker. Use of these names is for identification only.</p>
+</footer>
+</body>
+</html>
