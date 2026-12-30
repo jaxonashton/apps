@@ -71,6 +71,9 @@ footer p{font-size:13px;color:#A8A9B0;max-width:900px;margin-top:8px}
   .grid{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:350px){h1{font-size:40px}}
+[hidden]{display:none!important}
+button.btn{background:none;cursor:pointer}
+button.btn[aria-pressed="true"]{background:linear-gradient(90deg,#19d9ff,#8a7bff 55%,#e43fd8);color:#0c0b11;border-color:transparent}
 </style>
 <script src="https://analytics.ahrefs.com/analytics.js" data-key="DjvnnPEcNFSHHWEDKMmG1A" async></script>
 </head>
@@ -88,12 +91,12 @@ footer p{font-size:13px;color:#A8A9B0;max-width:900px;margin-top:8px}
 </div>
 </header>
 <main>
-<section style="padding:48px 0 8px"><div class="wrap"><h1 style="font-size:44px">Help with your key</h1></div></section>
+<section style="padding:48px 0 8px"><div class="wrap"><h1 style="font-size:44px">Help with your key</h1><div id="pick" role="group" aria-label="Your browser" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px"><button type="button" class="btn ghost" data-pick="safari">Safari</button><button type="button" class="btn ghost" data-pick="chrome">Chrome</button><button type="button" class="btn ghost" data-pick="firefox">Firefox</button></div></div></section>
 <section id="start" style="padding:40px 0">
 <div class="wrap">
 <div class="eyebrow">Before you start</div>
 <h2 style="margin-top:12px">What a key is</h2>
-<p style="max-width:680px">Your key comes in two halves. The <strong style="color:#F2F1EE">public key</strong> is safe to share: people use it to encrypt mail to you and to check what you sign. The <strong style="color:#F2F1EE">private key</strong> opens your mail, so never send it to anyone.</p><p style="max-width:680px"><br>Everything below happens in the settings. <strong style="color:#F2F1EE">Chrome or Firefox:</strong> click the GPG for All button in the toolbar (it may be under the puzzle-piece menu). <strong style="color:#F2F1EE">Safari:</strong> choose Safari → Settings → Extensions → GPGmail → Settings.</p>
+<p style="max-width:680px">Your key comes in two halves. The <strong style="color:#F2F1EE">public key</strong> is safe to share: people use it to encrypt mail to you and to check what you sign. The <strong style="color:#F2F1EE">private key</strong> opens your mail, so never send it to anyone.</p><p data-b="safari" style="max-width:680px;margin-top:16px">Everything below happens in the settings. In Safari, choose <strong style="color:#F2F1EE">Safari → Settings → Extensions → GPGmail → Settings</strong>. You need Safari 27 or later on a Mac.</p><p data-b="safari" style="max-width:680px;margin-top:16px">GPGmail isn’t signed by Apple yet. If it’s missing after you restart Safari, turn <strong style="color:#F2F1EE">Allow unsigned extensions</strong> back on under <strong style="color:#F2F1EE">Settings → Developer</strong>.</p><p data-b="chrome" style="max-width:680px;margin-top:16px">Everything below happens in the settings. In Chrome, click the <strong style="color:#F2F1EE">GPG for All</strong> button in the toolbar. If you don’t see it, click the puzzle-piece button, then pin it. You need Chrome 120 or later.</p><p data-b="firefox" style="max-width:680px;margin-top:16px">Everything below happens in the settings. In Firefox, click the <strong style="color:#F2F1EE">GPG for All</strong> button in the toolbar. If you don’t see it, look under the puzzle-piece button. You need Firefox 140 or later.</p>
 </div>
 </section>
 <section id="create" style="padding:40px 0">
@@ -145,7 +148,9 @@ footer p{font-size:13px;color:#A8A9B0;max-width:900px;margin-top:8px}
 <h2 style="margin-top:12px">Bring your key with you</h2>
 <ol class="steps">
 <li><div><h3>Restore your backup</h3><p style="margin-top:12px">Under <strong style="color:#F2F1EE">Restore from a backup file</strong>, choose the file, enter its password and click <strong style="color:#F2F1EE">Restore</strong>. If you only saved a key file, add it as above.</p></div></li>
-<li><div><h3>Sync the rest (Chrome and Firefox)</h3><p style="margin-top:12px">Tick <strong style="color:#F2F1EE">Sync my email services and saved public keys with my browser account</strong>. Your private key and passphrase are never synced.</p></div></li>
+<li data-b="chrome"><div><h3>Sync the rest</h3><p style="margin-top:12px">Tick <strong style="color:#F2F1EE">Sync my email services and saved public keys with my browser account</strong>. They travel through your Google account. Your private key and passphrase are never synced.</p></div></li>
+<li data-b="firefox"><div><h3>Sync the rest</h3><p style="margin-top:12px">Tick <strong style="color:#F2F1EE">Sync my email services and saved public keys with my browser account</strong>. They travel through your Mozilla account. Your private key and passphrase are never synced.</p></div></li>
+<li data-b="safari"><div><h3>Move the rest</h3><p style="margin-top:12px">Safari doesn’t sync these. Your backup file carries your email services and saved public keys to the new computer.</p></div></li>
 </ol>
 </div>
 </section>
@@ -177,5 +182,21 @@ footer p{font-size:13px;color:#A8A9B0;max-width:900px;margin-top:8px}
 </div>
 <p style="flex-basis:100%;margin:8px 0 0;max-width:900px;font:400 13px/1.6 Lato,system-ui,sans-serif;color:#A8A9B0">Apple, Mac, macOS, Safari, Safari Technology Preview, iPhone, iPad and iCloud are trademarks of Apple Inc. Google, Chrome, Gmail, Google Docs, Google Sheets, Google Slides, Google Drive, Google Meet and YouTube are trademarks of Google LLC. Firefox is a trademark of the Mozilla Foundation. Orion is a trademark of Kagi Inc., SigmaOS is a trademark of SigmaOS, Inc., and Search is a product of Office Commun. Microsoft Edge and Outlook are trademarks of Microsoft Corporation. Yahoo is a trademark of Yahoo. Opera, Vivaldi, Brave and Helium are names or trademarks of their respective owners. The browser logos are trademarks of their respective companies. All other product names, logos and brands are the property of their respective owners. JFMedia is an independent developer and is not affiliated with, endorsed by or sponsored by Apple, Google, Microsoft, Kagi, SigmaOS, Office Commun or any other browser maker. Use of these names is for identification only.</p>
 </footer>
+<script>
+(function () {
+  var names = ["safari", "chrome", "firefox"];
+  function show(b) {
+    document.querySelectorAll("[data-b]").forEach(function (el) { el.hidden = el.dataset.b !== b; });
+    document.querySelectorAll("[data-pick]").forEach(function (el) { el.setAttribute("aria-pressed", el.dataset.pick === b); });
+  }
+  function fromAddress() { var h = location.hash.slice(1); if (names.indexOf(h) > -1) show(h); return names.indexOf(h) > -1; }
+  var ua = navigator.userAgent;
+  if (!fromAddress()) show(/Firefox\//.test(ua) ? "firefox" : /Chrome\//.test(ua) ? "chrome" : "safari");
+  document.querySelectorAll("[data-pick]").forEach(function (el) {
+    el.addEventListener("click", function () { history.replaceState(null, "", "#" + el.dataset.pick); show(el.dataset.pick); });
+  });
+  addEventListener("hashchange", fromAddress);
+})();
+</script>
 </body>
 </html>
