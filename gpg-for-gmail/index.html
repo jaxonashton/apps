@@ -81,7 +81,7 @@ section{padding:64px 0}
 h1{margin:0;max-width:900px;font:900 72px/1.02 Lato,system-ui,sans-serif;letter-spacing:-0.045em}
 h1 .in{display:block}
 #hero-title{position:relative}
-#browser .w,.roll-out{display:inline-block;white-space:nowrap;will-change:transform,opacity;backface-visibility:hidden}
+#mail .w,#browser .w,.roll-out{display:inline-block;white-space:nowrap;will-change:transform,opacity;backface-visibility:hidden}
 .roll-out{position:absolute;pointer-events:none}
 #browser img,.roll-out img{width:.86em;height:.86em;margin:0 .14em 0 .04em;vertical-align:-.1em;border-radius:22%}
 h1 em{font-style:normal;background:linear-gradient(90deg,#19d9ff,#8a7bff 55%,#e43fd8);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -137,7 +137,7 @@ footer p{font-size:13px;color:#A8A9B0;max-width:900px;margin-top:8px}
 <div class="wrap hero">
 <div class="hero-text">
 <div class="eyebrow" style="line-height:1.6"><span style="display:inline-block">Chrome and Firefox: Public release ·</span> <span style="display:inline-block">Safari: Public beta</span></div>
-<h1 id="hero-title" aria-label="Read encrypted Gmail, right in Safari, Google Chrome and other browsers.">Read encrypted Gmail,<span class="in" aria-hidden="true"><em class="grad">right in</em> <span id="browser"><span class="w"><img width="256" height="256" src="img/safari.png" alt=""><em class="grad">Safari.</em></span></span></span></h1>
+<h1 id="hero-title" aria-label="Read encrypted email in Gmail, iCloud Mail, Outlook and Yahoo Mail, right in Safari, Google Chrome and other browsers.">Read encrypted <span id="mail"><span class="w">Gmail,</span></span><span class="in" aria-hidden="true"><em class="grad">right in</em> <span id="browser"><span class="w"><img width="256" height="256" src="img/safari.png" alt=""><em class="grad">Safari.</em></span></span></span></h1>
 <p class="lede">GPG for All decrypts PGP-encrypted messages and PGP/MIME email in Gmail, iCloud Mail, Outlook and Yahoo Mail with one click, and encrypts and signs in Gmail. Your private key stays out of the email page, and decrypted text is always shown as plain text.</p>
 <div style="display:flex;flex-wrap:wrap;gap:12px;padding-top:8px">
 <a class="btn primary" href="https://chromewebstore.google.com/detail/gpg-for-gmail/bjifnfneiohpgcjndhiomgjehfpllfhn">Add to Chrome</a>
@@ -322,7 +322,8 @@ footer p{font-size:13px;color:#A8A9B0;max-width:900px;margin-top:8px}
 <script>
 (function () {
   var list = [["Safari","safari"],["Google Chrome","chrome"],["Chromium","chromium"],["Microsoft Edge","edge"],["Opera","opera"],["Vivaldi","vivaldi"],["Brave","brave"],["Helium","helium"],["Ungoogled Chromium","chromium"],["Safari Technology Preview","safari-technology-preview"],["Search","search"],["SigmaOS","sigmaos"],["Orion","orion"]];
-  var title = document.getElementById("hero-title"), box = document.getElementById("browser"), i = 0;
+  var mails = ["Gmail","iCloud Mail","Outlook","Yahoo Mail"];
+  var title = document.getElementById("hero-title"), box = document.getElementById("browser"), mailBox = document.getElementById("mail"), i = 0, m = 0;
 
   // One inline box per word, so the line can break between words. The icon stays with the first.
   function show(n) {
@@ -337,6 +338,14 @@ footer p{font-size:13px;color:#A8A9B0;max-width:900px;margin-top:8px}
     });
     paint();
   }
+  function showMail(n) {
+    mailBox.textContent = "";
+    (mails[n] + ",").split(" ").forEach(function (word, k) {
+      var w = document.createElement("span"); w.className = "w"; w.textContent = word;
+      if (k) mailBox.appendChild(document.createTextNode(" "));
+      mailBox.appendChild(w);
+    });
+  }
   // One gradient across the whole headline, not a new one on every word.
   function paint() {
     var left = title.getBoundingClientRect().left, width = title.clientWidth;
@@ -350,7 +359,11 @@ footer p{font-size:13px;color:#A8A9B0;max-width:900px;margin-top:8px}
   function reserve() {
     title.style.minHeight = "";
     var tallest = 0;
-    list.forEach(function (_, n) { show(n); tallest = Math.max(tallest, title.offsetHeight); });
+    mails.forEach(function (_, k) {
+      showMail(k);
+      list.forEach(function (_, n) { show(n); tallest = Math.max(tallest, title.offsetHeight); });
+    });
+    showMail(m);
     show(i);
     title.style.minHeight = tallest + "px";
   }
@@ -367,23 +380,26 @@ footer p{font-size:13px;color:#A8A9B0;max-width:900px;margin-top:8px}
   function spin() {
     if (document.hidden) return setTimeout(spin, 1800);
     var origin = title.getBoundingClientRect();
-    var ghosts = [].map.call(box.querySelectorAll(".w"), function (w) {
+    var words = function () { return title.querySelectorAll("#mail .w, #browser .w"); };
+    var ghosts = [].map.call(words(), function (w) {
       var r = w.getBoundingClientRect(), g = w.cloneNode(true);
       g.className = "w roll-out";
       g.style.left = (r.left - origin.left) + "px"; g.style.top = (r.top - origin.top) + "px";
       return g;
     });
     i = (i + 1) % list.length;
+    m = (m + 1) % mails.length;
+    showMail(m);
     show(i);
     ghosts.forEach(function (g) {
       title.appendChild(g);
       g.animate([REST, { opacity: 0, offset: .6 }, side(-1)], ROLL).onfinish = function () { g.remove(); };
     });
     var last;
-    box.querySelectorAll(".w").forEach(function (w) { last = w.animate([side(1), { opacity: 0, offset: .3 }, REST], ROLL); });
+    words().forEach(function (w) { last = w.animate([side(1), { opacity: 0, offset: .3 }, REST], ROLL); });
     // Drop the fill once it lands, so the text is drawn sharply again.
     last.onfinish = function () {
-      box.querySelectorAll(".w").forEach(function (w) { w.getAnimations().forEach(function (x) { x.cancel(); }); });
+      words().forEach(function (w) { w.getAnimations().forEach(function (x) { x.cancel(); }); });
       setTimeout(spin, 2200);
     };
   }
