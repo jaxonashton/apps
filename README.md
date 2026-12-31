@@ -41,7 +41,7 @@ Focused native Mac apps that feel like they belong on your device.
 | <img src="img/hotline.png" alt="" width="44"> | [**Hotline**](https://jfmedia.app/hotline/) | Your Mac is calling. A softphone for Google Voice. *Private beta* |
 | <img src="img/worksuite.png" alt="" width="44"> | [**WorkSuite**](https://jfmedia.app/worksuite/) | Google Docs, Sheets and Slides, as a Mac app. *Coming soon for private beta* |
 | <img src="img/carson.png" alt="" width="44"> | [**Carson**](https://jfmedia.app/carson/) | Google Meet, on your Mac. *Coming soon for private beta* |
-| <img src="img/gpg-for-gmail.png" alt="" width="44"> | [**GPG for Gmail**](https://jfmedia.app/gpg-for-gmail/) | Decrypt PGP email in Gmail. A free, open-source Safari extension. *Private beta* |
+| <img src="img/gpg-for-gmail.png" alt="" width="44"> | [**GPG for All**](https://jfmedia.app/gpg-for-gmail/) | Decrypt PGP email in Gmail. A free, open-source Safari extension. *Private beta* |
 
 ## Let’s make something
 
