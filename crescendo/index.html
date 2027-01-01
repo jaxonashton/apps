@@ -168,6 +168,13 @@
   .mini .sk { width: 11px; height: 11px; background: #bbb; clip-path: polygon(0 0, 100% 50%, 0 100%); } .mini .sk.l { transform: scaleX(-1); }
 
   /* devices */
+  .handheld { margin: 56px auto 0; max-width: 980px; }
+  .handheld .row { display: flex; align-items: center; justify-content: center; gap: 24px; }
+  .handheld img { display: block; min-width: 0; height: auto; border: 6px solid #1c1d21; box-shadow: 0 0 0 1px rgba(255,255,255,.16), 0 30px 60px rgba(0,0,0,.45); }
+  .handheld .ph { flex: 46 1 0; width: 0; border-radius: 30px; }
+  .handheld .tab { flex: 69 1 0; width: 0; border-radius: 24px; }
+  .handheld figcaption { color: var(--sub); font-size: 14px; text-align: center; margin-top: 22px; }
+  @media (max-width: 640px) { .handheld .row { flex-wrap: wrap; gap: 14px; } .handheld .ph { flex: 1 1 calc(50% - 7px); border-width: 4px; border-radius: 22px; } .handheld .tab { flex: 1 1 100%; border-width: 4px; border-radius: 18px; } }
   .devices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 56px; }
   .device { background: var(--panel); border-radius: 20px; padding: 32px; }
   .device h3 { font-size: 28px; letter-spacing: -.02em; margin-bottom: 10px; }
@@ -424,7 +431,7 @@
       <div class="device"><h3>On the radar <span class="tag">Exploring</span></h3><p>Ideas we like. No promises yet.</p><!-- roadmap:radar --><ul><li>Last.fm scrobbling</li><li>Widgets for macOS and iOS/iPadOS</li></ul><!-- /roadmap:radar --></div>
     </div>
     <!-- known-issues -->
-    <div class="device" id="known-issues" style="margin-top:20px"><h3>Known issues <span class="tag">Updated December 26</span></h3><p>We already know about these, either because another user has already reported it or we’ve discovered an issue ourselves. There’s no need to report them again unless you have something new to add.</p><ul><li>With two displays, Crescendo can reopen on your main screen instead of where you left it. (#27)</li></ul></div>
+    <div class="device" id="known-issues" style="margin-top:20px"><h3>Known issues <span class="tag">Updated December 31</span></h3><p>We already know about these, either because another user has already reported it or we’ve discovered an issue ourselves. There’s no need to report them again unless you have something new to add.</p><ul><li>With two displays, Crescendo can reopen on your main screen instead of where you left it. (#27)</li></ul></div>
     <!-- /known-issues -->
     <div style="text-align:center;margin-top:44px"><a class="btn ghost" href="changelog">View the Changelog</a></div>
   </div>
@@ -437,6 +444,14 @@
       <h2>Mac today.<br>iPhone and iPad next.</h2>
       <p>One app, built natively for each device. The Mac version is in private beta now.</p>
     </div>
+    <figure class="handheld">
+      <div class="row">
+        <img class="ph" src="crescendo-iphone-explore.webp" width="640" height="1392" loading="lazy" alt="Crescendo on iPhone: the Explore screen, with new releases, charts, moods and genres, and new albums, above a tab bar.">
+        <img class="ph" src="crescendo-iphone-settings.webp" width="640" height="1392" loading="lazy" alt="Crescendo on iPhone: Settings, with separate streaming quality for Wi-Fi and cellular.">
+        <img class="tab" src="crescendo-ipad-home.webp" width="1200" height="1742" loading="lazy" alt="Crescendo on iPad in dark mode: the Home screen, with rows of playlists and songs and their cover art.">
+      </div>
+      <figcaption>A preview of the iPhone and iPad app, still in development. Captured in Apple’s Simulator, signed out; the design may change.</figcaption>
+    </figure>
     <div class="devices">
       <div class="device"><h3>Mac <span class="tag r">Private beta</span></h3><p>The full desktop experience.</p><ul><li>Ten-band equalizer for each output</li><li>Mini player and menu-bar now-playing</li><li>Dock menu controls</li><li>Updates itself</li></ul></div>
       <div class="device"><h3>iPhone <span class="tag">Coming later</span></h3><p>Your library in your pocket.</p><ul><li>Home and Lock Screen widgets</li><li>Separate Wi-Fi and cellular quality</li><li>Handoff from your Mac, CarPlay and Siri</li></ul></div>
