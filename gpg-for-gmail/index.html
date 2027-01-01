@@ -82,6 +82,11 @@ h1{margin:0;max-width:900px;font:900 72px/1.02 Lato,system-ui,sans-serif;letter-
 h1 .in{display:block}
 #mail{display:block}
 #browser{display:inline-block}
+/* Each mail service in its own colour */
+.c0{color:#FF5A4D}.c1{color:#6EC1FF}.c2{color:#2F8CFF}.c3{color:#CC2229}.c5{color:#A970FF}
+.c4a,.c4b{-webkit-background-clip:text;background-clip:text;color:transparent}
+.c4a{background-image:linear-gradient(90deg,#F25022,#FFB900 60%,#7FBA00)}
+.c4b{background-image:linear-gradient(90deg,#7FBA00,#00A4EF)}
 @media (min-width:761px) and (max-width:1200px){h1{font-size:58px}}
 #hero-title{position:relative}
 #mail .w,#browser .w,.roll-out{display:inline-block;white-space:nowrap;will-change:transform,opacity;backface-visibility:hidden}
@@ -140,7 +145,7 @@ footer p{font-size:13px;color:#A8A9B0;max-width:900px;margin-top:8px}
 <div class="wrap hero">
 <div class="hero-text">
 <div class="eyebrow" style="line-height:1.6"><span style="display:inline-block">Chrome and Firefox: Public release ·</span> <span style="display:inline-block">Safari: Public beta</span></div>
-<h1 id="hero-title" aria-label="Read encrypted email in Gmail, iCloud Mail, Outlook, Hotmail, Microsoft 365 and Yahoo Mail, right in Safari, Google Chrome and other browsers.">Read encrypted <span id="mail"><span class="w">Gmail,</span></span><span class="in" aria-hidden="true"><em class="grad">right in</em> <span id="browser"><span class="w"><img width="256" height="256" src="img/safari.png" alt=""><em class="grad">Safari.</em></span></span></span></h1>
+<h1 id="hero-title" aria-label="Read encrypted email in Gmail, iCloud Mail, Outlook, Hotmail, Microsoft 365 and Yahoo Mail, right in Safari, Google Chrome and other browsers.">Read encrypted <span id="mail"><span class="w"><span class="c0">Gmail</span>,</span></span><span class="in" aria-hidden="true">right in <span id="browser"><span class="w"><img width="256" height="256" src="img/safari.png" alt="">Safari.</span></span></span></h1>
 <p class="lede">GPG for All decrypts PGP-encrypted messages and PGP/MIME email in Gmail, iCloud Mail, Outlook and Yahoo Mail with one click, and encrypts and signs in Gmail. Your private key stays out of the email page, and decrypted text is always shown as plain text.</p>
 <div style="display:flex;flex-wrap:wrap;gap:12px;padding-top:8px">
 <a class="btn primary" href="https://chromewebstore.google.com/detail/gpg-for-gmail/bjifnfneiohpgcjndhiomgjehfpllfhn">Add to Chrome</a>
@@ -335,27 +340,23 @@ footer p{font-size:13px;color:#A8A9B0;max-width:900px;margin-top:8px}
     words.forEach(function (word, k) {
       var w = document.createElement("span"); w.className = "w";
       if (!k) { var img = document.createElement("img"); img.src = "img/" + list[n][1] + ".png"; img.alt = ""; w.appendChild(img); }
-      var t = document.createElement("em"); t.className = "grad"; t.textContent = word; w.appendChild(t);
+      w.appendChild(document.createTextNode(word));
       if (k) box.appendChild(document.createTextNode(" "));
       box.appendChild(w);
     });
-    paint();
   }
   function showMail(n) {
     mailBox.textContent = "";
-    (mails[n] + ",").split(" ").forEach(function (word, k) {
-      var w = document.createElement("span"); w.className = "w"; w.textContent = word;
+    var words = mails[n].split(" ");
+    words.forEach(function (word, k) {
+      var w = document.createElement("span"); w.className = "w";
+      var c = document.createElement("span"); c.textContent = word;
+      // Microsoft 365 runs one gradient over its two words; the comma stays white.
+      c.className = mails[n] === "Microsoft 365" ? (k ? "c4b" : "c4a") : "c" + n;
+      w.appendChild(c);
+      if (k === words.length - 1) w.appendChild(document.createTextNode(","));
       if (k) mailBox.appendChild(document.createTextNode(" "));
       mailBox.appendChild(w);
-    });
-  }
-  // One gradient across the whole headline, not a new one on every word.
-  function paint() {
-    var left = title.getBoundingClientRect().left, width = title.clientWidth;
-    title.querySelectorAll(".grad").forEach(function (el) {
-      if (el.closest(".roll-out")) return;
-      el.style.backgroundSize = width + "px 100%";
-      el.style.backgroundPosition = (left - el.getBoundingClientRect().left) + "px 0";
     });
   }
   // Room for the longest name, so the page below never jumps.
